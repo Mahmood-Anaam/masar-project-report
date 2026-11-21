@@ -1,0 +1,17 @@
+% Editable vector figure. Coordinates are in centimetres.
+\begin{tikzpicture}[font=\small\sffamily,
+ layer/.style={rounded corners=2pt,draw=blue!40!black,fill=blue!4,
+ text width=8cm,align=center,inner sep=6pt},
+ side/.style={rounded corners=2pt,draw=teal!65!black,fill=teal!6,
+ text width=3.45cm,align=center,inner sep=5pt},
+ flow/.style={->,>=stealth,thick,draw=blue!45!black}]
+\node[layer] (web) at (0,0) {\textbf{Web workspace}\\Assessment forms and portfolio views};
+\node[layer] (api) at (0,-1.7) {\textbf{Application services}\\Access control, validation, publication};
+\node[layer] (core) at (0,-3.4) {\textbf{TDRP rule engine}\\Impact, targets, priority and explanation};
+\node[side] (import) at (6.55,0) {\textbf{Catalogue import}\\Staged records};
+\node[side] (store) at (6.55,-3.4) {\textbf{Versioned store}\\Inputs, runs and traces};
+\draw[flow] (web) -- (api);
+\draw[flow] (api) -- (core);
+\draw[flow] (import.south) |- ([yshift=4pt]api.east);
+\draw[flow] ([yshift=-4pt]api.east) -| (store.north);
+\end{tikzpicture}

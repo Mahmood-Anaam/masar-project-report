@@ -1,3 +1,124 @@
-\chapter{Discussion and Anticipated Apps}
+\chapter{Discussion and Anticipated Applications}
 \label{ch:discussion-anticipated-apps}
 
+Two services may have equally serious consequences after a day of disruption and still require different recovery targets. A missed filing deadline can become irreversible within hours, while a delay in issuing certificates may initially create a backlog that staff can clear. Time-Dependent Recovery Prioritization (TDRP) makes this distinction explicit. Its unit of analysis is the business service at a stated minimum operating capacity. Its principal output is an order of planning priority whose entries can be traced to judgments made by service owners. Masar is the proposed web system through which those judgments would be recorded, reviewed and applied.
+
+\section{From continuity guidance to recovery rules}
+
+The review in Chapter~\ref{ch:literaturereview} identifies three obligations relevant to the design: establish when disruption becomes unacceptable, set a recovery objective consistent with that tolerance, and identify what the service needs to resume. An organization must still decide what counts as unacceptable for its beneficiaries. For example, a filing service owner might distinguish between a queue that can be cleared within the day and the loss of a beneficiary's right to file. The latter supplies a meaningful anchor for a severity level. The number assigned to that level records its position on an ordered scale.
+
+The proposed method separates policy approval from the assessment of individual services. A continuity lead defines the assessment horizon, elapsed checkpoints, impact dimensions and descriptions for each severity level. The lead also specifies an unacceptable level, an ordered set of criticality classes and a table mapping crossing times to classes and target durations. A designated approver signs off the policy version and its organizational scope. A service owner then assesses the consequences of interruption under a stated operating assumption, identifies sources for the judgments and confirms the minimum capacity at which resumption would count. Changing that capacity can change both the assessment and the feasibility of the target.
+
+For example, a policy may define loss of a statutory entitlement as unacceptable even where financial consequences remain small. Under the proposed maximum-impact rule one decisive dimension suffices. Averaging the ratings could conceal that loss and would require a defensible interpretation of distances between ordinal levels. The maximum preserves the decisive judgment but can also amplify a single erroneous rating. For that reason the reviewer must be able to open the underlying description, see who supplied it and return it for correction.
+
+\section{Impact over time and recovery requirements}
+
+Let $T=(t_1,\ldots,t_n)$ be strictly increasing positive elapsed times measured from the onset of interruption. Let $r_{s,d}(t)$ denote the owner's rating for service $s$ on dimension $d$ at checkpoint $t$. All dimensions use the same ordered severity scale, with dimension-specific descriptions. For a complete assessment under one approved policy, TDRP computes
+\[
+ A_s(t)=\max_d r_{s,d}(t),\qquad
+ \widehat{\mathrm{MTPD}}_s=\min\{t\in T : A_s(t)\geq u\},
+\]
+where $u$ is the first unacceptable level. The engine records every dimension attaining the decisive maximum. Equality with the threshold counts as a crossing. A subsequent lower assessment leaves the first observed crossing intact and invites review of the assumption that reduced harm is possible, for example through a temporary workaround.
+
+The candidate is the earliest \emph{assessed} time with unacceptable consequences. If the last acceptable checkpoint was at two hours and the first unacceptable one at eight hours, the assessments do not locate the transition within those six hours. Even an RTO below eight hours may fall after the actual transition. A reviewer can request a finer checkpoint, verify a known deadline or seek a more conservative target. An unacceptable first checkpoint also warrants examination of the unobserved interval from onset. A candidate becomes an organizational tolerance only after review.
+
+The recovery table must cover each configured crossing time exactly once. Its row supplies a class and a proposed RTO expressed in the same unit. Masar checks $0<\mathrm{RTO}_s<\widehat{\mathrm{MTPD}}_s$ and preserves the margin between them. The owner also documents whether staff, systems and validation activities could restore the minimum capacity by that target. A positive margin meets the numerical rule alone. Where an existing approved objective differs, Masar retains both values and refers the discrepancy to the owner. A change to the effective requirement needs a recorded decision and a new approved version.
+
+\begin{table}[htbp]
+\centering\small\singlespacing
+\caption{Decision states before publication of a service priority.}
+\label{tab:states}
+\begin{tabularx}{\linewidth}{@{}L{3.55cm}YY@{}}
+\toprule
+Condition & Recorded result & Required disposition\\
+\midrule
+Missing rating or evidence & Incomplete assessment & Request the missing entry. An empty cell has no severity.\\
+No crossing in horizon & No observed tolerance candidate & Retain the assessed horizon. Review later checkpoints if needed.\\
+Invalid or conflicting mapping & Policy exception & Identify the conflicting row or existing target and route it for approval.\\
+Valid candidate and target & Awaiting approval & Confirm the operating assumptions and feasibility before publication.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Relative priority and its explanation}
+
+Within a common approved policy and assessment scope, the service with the more urgent class precedes the less urgent class. Within a class, the shorter RTO comes first. If both agree, the earlier tolerance candidate comes first. Services with equal values on all three comparisons share a rank. A stable display order by service name helps readers find entries within a tie. Adding a service can change displayed ranks, so each published ranking identifies the assessed cohort as well as the policy version. Table~\ref{tab:states} accounts for services omitted from the ranked cohort. A reader can distinguish outstanding assessments from services assigned a low priority.
+
+Consider a synthetic policy with checkpoints at 2, 8 and 24 hours. Severity levels range from 1 (minor) to 4 (unacceptable). Crossings at 2, 8 and 24 hours map respectively to urgent, urgent and planned classes, with RTOs of 1, 4 and 12 hours. Table~\ref{tab:worked} records the underlying ordinal ratings. These illustrative values describe a policy decision for this example and carry no institutional authority.
+
+\begin{table}[htbp]
+\centering\small\singlespacing
+\caption{Synthetic impact assessments at three elapsed checkpoints.}
+\label{tab:worked}
+\begin{tabularx}{\linewidth}{@{}Y L{3cm}rrr@{}}
+\toprule
+Service & Impact dimension & 2 h & 8 h & 24 h\\
+\midrule
+Deadline filing & Beneficiary & 2 & 3 & 4\\
+ & Legal & 2 & 4 & 4\\
+Certificate issue & Beneficiary & 1 & 2 & 4\\
+ & Legal & 1 & 2 & 3\\
+Emergency notices & Beneficiary & 4 & 4 & 4\\
+ & Legal & 2 & 3 & 4\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Emergency notices rank first. Beneficiary impact reaches level 4 at two hours and activates the one-hour RTO. Deadline filing ranks second. Its legal impact reaches level 4 at eight hours, giving it the same urgent class but a four-hour RTO. Certificate issue ranks third because its first crossing occurs at 24 hours and assigns the planned class. The comparison between the first two services is decided by RTO. The comparison between filing and certificate issue is already decided by class.
+
+The explanation for filing would show the legal-impact cell, its description, the eight-hour checkpoint, threshold 4, the matched policy row and the comparison with emergency notices. A reviewer questioning the result can identify the premise that matters. If new evidence justifies reducing filing's eight-hour legal impact to level 3, its first crossing moves to 24 hours. Under the same policy, filing would then share the class, target and rank of certificate issue. Masar should retain the previous assessment and explanation so that the reason for the change can be reconstructed.
+
+\section{Dependencies and technical-system requirements}
+
+For each service the owner identifies its direct prerequisites for the assessed operating capacity. Each link records a consumer, a supporting item, its type, an owner and the circumstances in which it is required. A service can consume another service, and several services can consume the same application. Direction matters. Searching from the service reveals its prerequisites. Searching from a technical system reveals the business outcomes that justify planning for its recovery.
+
+\begin{figure}[htbp]\centering
+\input{figures/masar-dependencies}
+\caption{Direct supporting relationships in the worked example. Arrows run from a service to a required system.}
+\label{fig:direct-links}
+\end{figure}
+
+Figure~\ref{fig:direct-links} shows why counting links alone is inadequate. The identity platform inherits the more urgent class of filing and certificate issue. The certificate register inherits the class of certificate issue. The technical-system list groups approved direct links by system identifier and retains each contributing service, target and link owner. A system shared by two services appears once, with both business justifications accessible. If a linked service awaits approval, the entry identifies partial coverage. With no approved contributing assessment the inherited class is undetermined.
+
+When one business service supports another, its independently assessed service priority and its role as a prerequisite remain separate fields. For instance, staff might need an identity-verification service before filing can resume even if its own assessment permits a longer interruption. Masar flags that timing conflict for the two owners, who can examine fallback arrangements or revise the supporting commitment. Direct inheritance makes no recursive updates around a mutual dependency. Coordinators must resolve sequencing, staff availability and minimum viable capacity when preparing a recovery plan.
+
+\section{Masar architecture and data integration}
+
+Figure~\ref{fig:masar-architecture} assigns responsibility for each decision to a component. The proposed implementation uses a modular web application with one rule engine for form submissions, imported assessments and repeat evaluations. Keeping the engine independent of storage and presentation enables direct comparison with hand-calculated cases. It also prevents a dashboard filter or the order of an import from changing a service's recovery requirements.
+
+\begin{figure}[htbp]\centering
+\input{figures/masar-architecture}
+\caption{Logical architecture of Masar. The application services mediate access to the rule engine and persistent records.}
+\label{fig:masar-architecture}
+\end{figure}
+
+The application layer checks the user's role and organizational scope before accepting a command. Service owners maintain assessments, continuity specialists maintain proposed policies, approvers authorize publication and designated readers consult released results. For each calculation the application selects the policy version, cohort, approved assessment revisions and dependency snapshot. The engine returns derived values, exceptions and rule traces to the application. The application commits this result set as one run, then exposes the complete approved run to readers. An interrupted calculation leaves the preceding published run available. A later approval can supersede it while preserving the historical record.
+
+A relational store would link each service to its owner and assessment revisions. A rating belongs to one revision, dimension and checkpoint. A policy version owns its scale, thresholds and mappings. A run references these inputs and stores the rank, decisive cells and supporting links used to explain each output. Unique service and system identifiers permit the same dependency to be shared without copying its description across assessments. The audit history records who changed or approved an input, the reason and the effective date.
+
+An existing catalogue could supply service identifiers, owners and technical-system records. The import adapter stages each batch, maps identifiers and units, and flags duplicates, unknown dependencies and conflicting ownership. Re-importing an unchanged source revision must leave the approved record intact. An accepted change becomes a proposed revision for the responsible owner. Data integration thus reduces repeated entry while keeping authority over impact ratings and recovery policy with those accountable for them.
+
+\section{Dashboard and anticipated organizational use}
+
+The workplace reference material illustrates a practical progression from an assessment matrix to a BIA summary, impact-level counts and a list of technical systems. Its aggregate views also raise a design question: a count of entries in a severity class is meaningful only if the reader knows what is being counted. Masar would label the unit as a business service, show the policy and assessment date, and report eligible, ranked and pending services separately. Table~\ref{tab:views} defines the screens through the decisions they support.
+
+\begin{table}[htbp]
+\centering\singlespacing\small
+\caption{Proposed Masar screens and their decision responsibilities.}
+\label{tab:views}
+\begin{tabularx}{\linewidth}{@{}L{3.4cm}YY@{}}
+\toprule
+Screen & Information shown & User action\\
+\midrule
+Policy workspace & Descriptors, checkpoints, threshold and target mappings & Compare revisions and approve a policy for a scope.\\
+Service assessment & Owner, minimum capacity, impact matrix and evidence & Enter ratings and resolve missing or disputed cells.\\
+Portfolio dashboard & Ranked cohort, ties, review counts and publication date & Filter by unit or class and open a service explanation.\\
+Service decision record & Decisive cells, mapping row, RTO margin and rank comparison & Verify the derivation and request reassessment.\\
+Dependency register & Required systems and services, owners and inherited classes & Inspect shared prerequisites and conflicting targets.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+During a planning review, a continuity lead could open the urgent cohort, identify the shared identity platform and ask its owner whether verification and service restart fit the filing target. During a tabletop exercise, participants could compare the consequences of a delayed identity service with the documented assumptions. During an interruption, an authorized reader could look up the last approved filing assessment, its age, the target and the responsible owners. In each case the decision record supplies an auditable starting point. The incident lead must still establish which resources are available and decide the order in which teams will act.
+
+The proposed design also gives the organization a means to challenge its policy. If a modest change in a checkpoint moves many services into the urgent class, the specialist can compare two versioned runs and identify the decisive cells. The review then concerns a substantive choice about tolerated consequences. Whether users can make that distinction reliably, and whether the assigned targets can be achieved, remain questions for the implementation and evaluation phase.

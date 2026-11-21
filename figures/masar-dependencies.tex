@@ -1,0 +1,14 @@
+\begin{tikzpicture}[font=\small\sffamily,
+ service/.style={rounded corners=2pt,draw=blue!45!black,fill=blue!4,
+ text width=4.45cm,align=center,inner sep=5pt},
+ resource/.style={rounded corners=2pt,draw=teal!65!black,fill=teal!6,
+ text width=5.55cm,align=center,inner sep=5pt},
+ flow/.style={->,>=stealth,thick,draw=black!65}]
+\node[service] (filing) at (0,0) {\textbf{Deadline filing}\\Urgent};
+\node[service] (cert) at (0,-1.55) {\textbf{Certificate issue}\\Planned};
+\node[resource] (id) at (8,0) {\textbf{Identity platform}\\Inherited class: urgent};
+\node[resource] (reg) at (8,-1.55) {\textbf{Certificate register}\\Inherited class: planned};
+\draw[flow] (filing.east) -- (id.west);
+\draw[flow] (cert.east) -- ([yshift=-5pt]id.west);
+\draw[flow] (cert.east) -- (reg.west);
+\end{tikzpicture}
