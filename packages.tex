@@ -1,0 +1,74 @@
+% Core layout & fonts
+\usepackage{geometry}
+\usepackage{mathptmx}          % Times New Roman
+\usepackage{setspace}          % line-spacing control
+
+% Graphics & figures
+\usepackage{graphicx}
+\graphicspath{{figures/}}      % look for images in ./figures/
+\usepackage{float}             % [H] placement specifier
+\usepackage{caption}
+\usepackage{subcaption}
+
+% Tables
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{rotating}    % sidewaystable
+\usepackage{tikz}        % schematic figures
+
+% Mathematics
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{nicefrac}    % \nicefrac{1}{320}
+
+% Algorithms & code
+\usepackage{listings}
+\lstset{basicstyle=\small\ttfamily, breaklines=true}
+
+% Colours & hyperlinks
+\usepackage{xcolor}
+\usepackage[colorlinks=true,
+            linkcolor=black,
+            citecolor=blue,
+            urlcolor=blue]{hyperref}
+
+% Bibliography
+\usepackage[numbers,sort&compress]{natbib}
+
+% Appendices
+\usepackage[toc,page]{appendix}
+
+% Misc
+\usepackage{pdfpages}
+
+\usepackage{enumitem}
+
+% Custom commands
+\newcommand{\eat}[1]{}
+\newcommand{\red}[1]{{\color{red}#1}}
+\newcommand{\blue}[1]{\textbf{\color{blue}#1}}
+
+\renewcommand{\bibname}{References}
+\renewcommand{\contentsname}{Contents}
+\newgeometry{left=3.0cm,right=2.5cm,top=2.5cm,bottom=2.5cm} % setting of margins
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+% Avoid isolated lines and improve URL wrapping in the reference list.
+\usepackage{xurl}
+\widowpenalty=10000
+\clubpenalty=10000
+\emergencystretch=1em
+
+\hypersetup{
+  pdftitle={A Decision Support System for Business Continuity and Critical Service Recovery Prioritization},
+  pdfauthor={Gharam Bati Alshahrani},
+  pdfsubject={IS595 Research Seminar Report},
+  pdfkeywords={Business continuity, BIA, TDRP, Masar, recovery prioritization}
+}

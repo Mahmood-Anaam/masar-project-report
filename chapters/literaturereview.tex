@@ -1,0 +1,263 @@
+\chapter{Literature Review}
+\label{ch:literaturereview}
+
+Business continuity decisions connect organizational obligations with the time available to sustain or restore essential services. This chapter reviews the concepts, analytical methods, and information systems that support those decisions. Its central concern is the transformation of business impact analysis (BIA) into defensible recovery requirements and relative service priorities, together with the interpretation of supporting dependencies. The review provides the basis for assessing the contribution of Time-Dependent Recovery Prioritization (TDRP) and its implementation in Masar, within the scope established in Chapter~\ref{ch:introduction}.
+
+Section~\ref{sec:lr_bcm} establishes the management context and relevant guidance. Section~\ref{sec:lr_bia} examines impact assessment and recovery parameters. Section~\ref{sec:lr_prioritization} compares prioritization and scheduling approaches, and Section~\ref{sec:lr_dependencies} examines dependency models. Section~\ref{sec:lr_dss} reviews decision support and comparable software. Section~\ref{sec:lr_methods} evaluates the research methods used in related work. Section~\ref{sec:lr_gap} synthesizes the evidence and positions the research contribution, followed by the chapter summary in Section~\ref{sec:lr_summary}.
+
+The review is a focused thematic synthesis rather than an exhaustive systematic review. Sources were selected for their relevance to continuity management, temporal BIA, service or asset criticality, dependencies, and decision-support evaluation. The evidence comprises research articles, government guidance, public standards descriptions, and product documentation. Foundational contributions are considered alongside recent applications; methodological relevance, rather than publication date alone, determines inclusion. Research findings are distinguished from normative guidance and advertised capabilities. Public ISO catalogue records support statements about scope, but not clause-level interpretations of the full standards. Product documentation establishes disclosed functions rather than independently measured effectiveness. These distinctions constrain the conclusions drawn from the review.
+
+\section{Business Continuity Management}
+\label{sec:lr_bcm}
+
+\subsection{Continuity, Recovery, and Organizational Resilience}
+\label{sec:lr_context}
+
+Business continuity concerns the sustained delivery of prioritized products and services at an acceptable capacity when normal operations are disrupted. BCM organizes the responsibilities, assessments, plans, exercises, and improvement activities through which that capability is maintained. A business continuity management system (BCMS) formalizes these activities within an organizational management system. The scope of ISO 22301 places continuity within such a system rather than treating it as an isolated technical plan \cite{iso22301catalogue}. This distinction is consequential for information systems: an application may support selected BCM activities without constituting the organization's entire BCMS.
+
+Continuity and disaster recovery overlap, but their decision objects differ. Continuity planning is concerned with the delivery of required business outcomes, potentially through temporary arrangements or reduced operating levels. Information-system recovery concerns the restoration of the technical resources that enable those outcomes. NIST SP 800-34 distinguishes information-system contingency planning from business continuity, crisis communications, incident response, and other related plans \cite{nist2010contingency}. A successfully restored server therefore does not, by itself, demonstrate that a business service has resumed at its required capacity. Personnel, data reconciliation, facilities, suppliers, and procedural prerequisites may remain unavailable.
+
+Organizational resilience supplies a wider context. Sahebjamnia et al. connect continuity and recovery planning through the loss of operating capability over time and the resources needed to regain it \cite{sahebjamnia2015integrated}. Their analysis shows why short-term continuity and longer-term recovery should not be treated as independent demands on unlimited resources. However, resilience encompasses more than recovery speed. The asset-criticality framework of Aghabegloo et al., for example, considers absorptive, adaptive, and restorative capacities alongside sustainability criteria \cite{assetcriticality2023}. These broader perspectives help explain the significance of service recovery without implying that a prioritization method measures resilience in its entirety.
+
+Risk assessment and BIA also answer related but different questions. Risk assessment examines uncertain events and their consequences; BIA establishes the significance of disrupted activities or assets in relation to organizational objectives. NIST IR 8286D connects BIA results to enterprise risk prioritization, distinguishing availability-related criticality from sensitivity associated with confidentiality and integrity \cite{quinn2025bia}. A service can have severe consequences if unavailable even when the probability of a particular initiating event is low. Combining likelihood and impact into a risk score should not silently replace the analysis of tolerable disruption duration.
+
+\subsection{International Standards and Guidance}
+\label{sec:lr_standards}
+
+ISO 22301:2019 identifies requirements for establishing and maintaining a BCMS, while ISO 22313:2020 provides guidance on applying those requirements. ISO/TS 22317:2021 focuses on a documented BIA adapted to organizational needs, objectives, resources, and constraints \cite{iso22301catalogue,iso22313catalogue,iso22317catalogue}. The public description of ISO/TS 22317 explicitly allows different BIA processes. This adaptability supports contextual assessment, but it should not be interpreted as evidence that all computational procedures are equally appropriate. Organizations still need to justify the relationship between assessment criteria, tolerability, and recovery requirements.
+
+\begin{table}[!t]
+\centering
+\caption{Standards and guidance documents compared by scope, treatment of business impact analysis, and nature of the requirements.}
+\label{tab:lr_standards}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.7cm}}
+\toprule
+\textbf{Document} & \textbf{Scope} & \textbf{Business impact analysis and recovery parameters} & \textbf{Nature of the text} \\
+\midrule
+ISO 22301:2019 \cite{iso22301catalogue} & Establishing and maintaining a business continuity management system suited to the organizational context. & Not stated in the published scope description. & Requirements standard. \\
+ISO 22313:2020 \cite{iso22313catalogue} & Guidance on applying ISO 22301 to organizations of different types and contexts, so that delivery is sustained at a predefined acceptable capacity. & Not stated in the published scope description. & Guidance. \\
+ISO/TS 22317:2021 \cite{iso22317catalogue} & Guidance on conducting a documented business impact analysis. & Adapts the analysis to organizational needs, objectives, resources, and constraints, and explicitly does not impose a single uniform process. & Technical specification (guidance). \\
+NIST SP 800-34 Rev.~1 \cite{nist2010contingency} & Contingency planning for federal information systems; comprehensive business-process continuity is outside its scope. & Three analysis tasks (process criticality, resources, recovery priorities). Defines MTD, RTO, and RPO, and states that the RTO should normally be shorter than the MTD. Times and costs in the guide are illustrative. & Guidance with templates and examples. \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\footnotesize Note: The entries for the ISO documents are based on their public catalogue descriptions.
+\end{table}
+
+NIST SP 800-34 provides a more operational account for federal information systems. Its BIA identifies process criticality, supporting resources, and resource recovery priorities. Maximum tolerable downtime (MTD) expresses the outage a business process can accept, whereas RTO expresses the recovery target for a supporting system resource. RTO should normally be shorter than MTD because resumption may also require work recovery after technical restoration. RPO concerns the acceptable point to which data can be recovered; it is not an additional forward-running component of the outage budget \cite{nist2010contingency}. These definitions prevent a common conceptual error: treating every recovery-related time quantity as interchangeable.
+
+The distinction between guidance and algorithm is equally important. NIST supplies a process, terminology, and examples through which an organization can establish requirements. Its illustrative durations do not constitute universal thresholds. Similarly, public ISO scope descriptions cannot establish that the complete standards either prescribe or omit a particular formula. The justified conclusion is narrower: the reviewed guidance supports organization-specific BIA and the explicit identification of recovery requirements, while the detailed computation used by a DSS remains an object requiring its own specification and assessment.
+
+Research on BCM frameworks reinforces this need for interpretation. Russo et al. compare continuity-related frameworks and discuss the difficulty of operationalizing organizational maturity assessment \cite{russo2023maturity}. Arias-Aranda et al. identify a reference set of BCMS processes through standards analysis and practitioner verification \cite{bcms2026reference}. Such studies clarify the management activities within which a BIA tool operates. They do not demonstrate the correctness of a particular impact-to-RTO calculation. Agreement that BIA belongs in a BCMS is evidence about process relevance, not validation of every method implementing that process.
+
+\subsection{Saudi National and Digital-Government Guidance}
+\label{sec:lr_saudi}
+
+The Saudi National Framework for Risk, Emergency and Business Continuity Management situates continuity within a broader organizational capability for managing disruption. Its BCM material connects essential services and products with enabling processes, impact assessment, recovery requirements, resources, and dependencies \cite{nrcnationalframework}. This service-oriented structure is directly relevant to the thesis: technical-resource importance is interpreted in relation to the organizational outcomes that resources enable.
+
+The framework allows data collection through interviews, workshops, and questionnaires. Impact categories extend beyond direct financial loss to legal, operational, reputational, beneficiary, health and safety, and contractual consequences. Assessment times and classifications are adapted to the organization. Its example recovery classes illustrate how requirements may be expressed; they should not be adopted as universally mandatory cutoffs \cite{nrcnationalframework}. A configurable system should consequently separate the structure of an assessment from the particular parameter values approved by an organization.
+
+The DGA guidance similarly relates BIA to an approved impact matrix, time-dependent disruption assessment, and the recovery requirements of digital government. Its outputs include MTPD, RTO, RPO, minimum business continuity objective (MBCO), and necessary resources \cite{dga2025bcm,dga2025guidelineen}. The assessment horizon depends on service sensitivity. The English issue also presents platform-impact tiers with associated target recovery times and adopts the highest level where impact factors produce different classifications \cite{dga2025guidelineen}. This is substantive prior art for explicit classification and mapping rules, even though it does not by itself settle every temporal interpretation needed by TDRP.
+
+The national documents establish both a contextual basis and a constraint on the proposed contribution. Masar should accommodate approved organizational scales, but configurability is not permission to select arbitrary values without governance. A threshold represents a judgment about unacceptable consequences, and an RTO represents a target with operational implications. Their approval, ownership, and revision remain organizational responsibilities. A DSS can preserve and execute these decisions consistently; it cannot establish their appropriateness merely by producing a numerical result.
+
+\section{Business Impact Analysis and Recovery Requirements}
+\label{sec:lr_bia}
+
+Business impact analysis (BIA) is the point at which continuity principles become specific recovery requirements. It identifies the services or activities whose disruption matters, evaluates the consequences of that disruption, and records how those consequences change with time. The result is not simply a list of important systems. It is an evidence base that explains what must be recovered, how quickly recovery is needed, and which supporting resources are required. National guidance, DGA guidance, and NIST all treat the relationship among business outcomes, time, and enabling resources as central to the analysis \cite{nrcnationalframework,dga2025bcm,quinn2025bia}.
+
+\subsection{The BIA Process}
+\label{sec:lr_bia_process}
+
+The Saudi National Framework describes BIA as a sequence that begins with impact criteria and the identification of essential services and products. The organization then identifies the processes and activities that support those services, assesses impact over time, establishes priorities and recovery time frames, identifies required resources and dependencies, and approves the results \cite{nrcnationalframework}. Figure~\ref{fig:bia_process} presents this sequence in a compact form. Data may be gathered through interviews, workshops, questionnaires, or existing records. Whatever collection method is used, service owners and continuity specialists must validate the results because the assessment expresses organizational judgments rather than facts that can be observed automatically.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{bia-process.pdf}
+    \caption{A consolidated business impact analysis process based on the reviewed national and international guidance.}
+    \label{fig:bia_process}
+\end{figure}
+
+The unit of analysis must be stated clearly. An organization may assess a public service, a business process, an activity, an information system, or an asset. These objects are related, but they are not interchangeable. A business service expresses an outcome delivered to a beneficiary or stakeholder. Activities contribute to that outcome, and systems and other resources enable those activities. Starting from systems alone can obscure the reason a resource matters. A service-first analysis instead provides a traceable path from organizational outcome to supporting dependency.
+
+Impact criteria also require clear definitions. Common dimensions include operational disruption, financial loss, legal or regulatory consequences, reputational harm, health and safety, contractual effects, and effects on beneficiaries. Each dimension should have an approved scale with descriptions that help assessors distinguish one level from another. A label such as \emph{high} has little analytical value unless the organization has defined what it means. Descriptive criteria also reduce the risk that two assessors apply the same label to materially different situations.
+
+\subsection{Impact over Time}
+\label{sec:lr_time_impact}
+
+The effect of an interruption is rarely constant. A service may tolerate a short outage with little harm, yet become critical when a backlog grows, a statutory deadline is missed, or dependent services can no longer operate. BIA therefore assesses impact at successive time periods rather than assigning one timeless score. DGA guidance explicitly connects service classification and recovery targets to time-dependent impact, while NIST relates mission-essential functions and enabling assets to impact values and protection requirements \cite{dga2025bcm,dga2025guidelineen,quinn2025bia}.
+
+Assessment periods should reflect the service context. Fixed intervals such as four hours, one day, three days, one week, and one month may be useful, but they are not universal. A highly time-sensitive service may require shorter early intervals, whereas another service may change materially only over days. Configurability is therefore necessary, but the configured periods must remain comparable across services assessed within the same organizational scope.
+
+Time-dependent assessment also requires an explicit aggregation rule. Several impact dimensions may be rated at each period. One organization may classify a period according to the highest applicable dimension because a severe legal or safety effect should not be diluted by lower financial or operational ratings. Another may require additional review when dimensions conflict. The important requirement for decision support is that the chosen rule is declared, consistently executed, and visible in the result. A system should not hide the rule behind an unexplained total.
+
+
+\subsection{Data Quality and Governance}
+\label{sec:lr_bia_governance}
+
+BIA results are only as reliable as the information and judgments recorded during the assessment. Missing service ownership, inconsistent impact descriptions, outdated dependency records, or unsupported recovery targets can produce a precise-looking result that is not decision-ready. NIST emphasizes the connection among mission objectives, enabling assets, impact values, and responsible risk decisions \cite{quinn2025bia}. The national and DGA guidance likewise require organizational participation and approval rather than treating BIA as a calculation performed by the continuity team alone \cite{nrcnationalframework,dga2025bcm}.
+
+Governance should therefore identify who may create an assessment, who validates it, who approves the recovery requirements, and when reassessment is required. A practical record includes the assessment date, responsible service owner, evidence or rationale, reviewer, approval status, and next review date. Material changes to a service, dependency, regulatory obligation, or impact criterion should trigger review before the normal cycle ends. Version history is particularly important when a changed threshold alters the priority of several services.
+
+Completeness checks should be separated from substantive approval. A system can determine whether required periods and dimensions have values, but it cannot decide whether the values are credible. Automated validation may flag an RTO that is not shorter than the MTPD, a critical service without a responsible owner, or a dependency without a type. The reviewer must then resolve the issue. This division keeps automation useful without presenting data validation as professional judgment.
+
+These requirements explain the supporting role of data integration. Importing service catalogues or asset inventories can reduce duplication, but imported records still require ownership and semantic alignment. Integration is therefore an enabler of TDRP rather than its main contribution. The core research question remains how approved assessment evidence is translated into recovery requirements and explainable priorities.
+
+\subsection{MTPD, RTO, and Related Recovery Parameters}
+\label{sec:lr_recovery_parameters}
+
+MTPD represents the duration after which the consequences of disruption become unacceptable. It is therefore an organizational tolerance boundary. RTO is the target time for resuming the service, activity, or supporting resource. It should allow a reasonable margin before the tolerable boundary is reached. NIST uses related terminology, including maximum tolerable downtime, and emphasizes that technical restoration may need to occur before the business process can resume fully \cite{nist2010contingency}. The terms used by an organization must be defined in the report and applied consistently.
+
+RPO answers a different question: how much data loss, expressed as a point in time, can be accepted. MBCO describes the minimum level of products or services that must continue during disruption. Neither parameter should be combined mechanically with RTO or MTPD. They describe different aspects of continuity. For Masar, the core temporal logic concerns MTPD and RTO; RPO and MBCO may be stored where relevant but do not determine service priority unless an approved organizational rule explicitly uses them.
+
+A defensible rule for determining MTPD identifies the earliest assessment period at which an impact reaches the organization's unacceptable threshold. A corresponding RTO is then selected from an approved mapping that places the recovery target before that period. The rule also needs defined outcomes for incomplete assessments, thresholds that are never reached, and services that already have an approved recovery requirement. These cases should trigger a visible status or validation decision rather than an invented value.
+
+Research shows that recovery requirements can be approached from different angles. Torabi et al. use a multi-criteria BIA framework to examine process criticality and continuity requirements \cite{torabi2014framework}. Podaras et al. propose Business Continuity Testing Points, adapting Use Case Points to estimate the effort required to recover IT-supported business functions \cite{podaras2016bctp}. The first emphasizes structured criticality assessment, while the second emphasizes recovery-test complexity and effort. TDRP differs by focusing on a configurable and traceable translation from time-dependent service impacts to recovery requirements.
+
+\section{Service Criticality and Recovery Prioritization}
+\label{sec:lr_prioritization}
+
+Criticality indicates how important timely recovery is to the organization. It should follow from approved impact evidence rather than from technical size, cost, or visibility alone. A small service can be highly critical when interruption creates immediate legal or safety consequences, while a large system may support services with longer tolerances. This distinction supports the service-first scope established in Chapter~\ref{ch:introduction}.
+
+\subsection{From Criticality to Relative Priority}
+\label{sec:lr_priority_logic}
+
+Criticality classes simplify the interpretation of assessment results. They can group services whose impacts cross similar thresholds within similar time periods. A priority ranking goes one step further by ordering services for planning attention. A transparent rule may first compare criticality and then use RTO or MTPD to distinguish services within the same class. Ties should remain visible where the available evidence does not justify a finer distinction.
+
+A relative priority is not an operational recovery schedule. Scheduling requires information about incident conditions, available teams, technical sequencing, safety constraints, resource capacity, and changing dependencies. Shahverdi et al. demonstrate the additional complexity involved when mathematical optimization coordinates restoration across power, water, transportation, and dependent societal services \cite{shahverdi2025lifeline}. Such work is relevant because it shows why a BIA-derived order cannot be presented as a guaranteed execution plan. Masar supports preparedness and decision making; incident command remains responsible for operational choices.
+
+Rule-based prioritization offers advantages for the present project. It can be inspected, tested against examples, and changed when an organization approves new criteria. The same inputs processed under the same configuration should produce the same result. However, consistency alone is not evidence that the policy is appropriate. Thresholds, mappings, and tie-breaking rules require review by continuity specialists and service owners.
+
+\subsection{The TDRP Reasoning Flow}
+\label{sec:lr_tdrp_flow}
+
+Figure~\ref{fig:tdrp_workflow} summarizes the proposed reasoning boundary. Organizational configuration defines impact dimensions, assessment periods, thresholds, and recovery mappings. Service owners provide assessment evidence for successive periods. Declared rules derive criticality, MTPD, and RTO; the resulting values then determine relative priorities. The result includes both the output and the rule path that produced it.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{tdrp-workflow.pdf}
+    \caption{Conceptual flow of the Time-Dependent Recovery Prioritization methodology.}
+    \label{fig:tdrp_workflow}
+\end{figure}
+
+Explainability is necessary because recovery requirements affect plans, resources, and accountability. A result should show the decisive impact level and time period, the applicable threshold, the recovery mapping, and any tie-breaking rule. This enables a reviewer to distinguish a correctly executed rule from an appropriate organizational decision. It also supports controlled scenario analysis: when a configuration changes, the system can show why outputs changed rather than only replacing the previous ranking.
+
+\section{Dependency Modeling and Supporting-Resource Criticality}
+\label{sec:lr_dependencies}
+
+Services rely on people, processes, information, applications, infrastructure, facilities, suppliers, and other services. Recording these relationships helps the organization understand what is required to deliver a priority service. It also reveals shared dependencies whose failure could affect several outcomes. The national framework and NIST guidance both include supporting resources and dependencies within continuity analysis \cite{nrcnationalframework,nist2010contingency}.
+
+\subsection{Service and Dependency Relationships}
+\label{sec:lr_dependency_relationships}
+
+A dependency model should remain understandable to business and technical users. At minimum, it needs the assessed service, the supporting item, the type of relationship, and responsible ownership. More detailed models can represent direction, strength, substitution, and cascading effects, but these additions require evidence that may not be available during IS595. The appropriate model for Masar is therefore deliberately bounded: it records approved relationships needed to explain service delivery and recovery requirements.
+
+Rinaldi et al. distinguish several forms of infrastructure interdependency and show that failures can propagate through physical, cyber, geographic, and logical relationships \cite{rinaldi2001interdependencies}. Raptaki et al. extend this concern to cybersecurity BIA by using process mining and event logs to construct business dependency graphs and identify high-risk paths \cite{raptaki2025propagation}. Their approach demonstrates the value of richer dependency evidence, but it also depends on detailed historical logs and automated discovery. Masar does not assume that such data are available. It records relationships supplied and validated by authorized users.
+
+\subsection{Assigning Criticality to Supporting Dependencies}
+\label{sec:lr_dependency_criticality}
+
+A supporting dependency should not receive a criticality class without reference to the services it enables. Figure~\ref{fig:dependency_model} illustrates a simple rule: a dependency shared by several services receives the highest criticality of those services. The rule is conservative and easy to explain. It ensures that a shared platform supporting a highly critical service is not classified only according to a less critical service that also uses it.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{service-dependency-model.pdf}
+    \caption{Service-first assignment of criticality to supporting dependencies.}
+    \label{fig:dependency_model}
+\end{figure}
+
+This inherited classification has limits. It does not establish the dependency's repair sequence, identify a single point of failure, or measure the effect of partial capacity. It also does not prove that every component within a platform needs the same recovery target. Those questions require technical analysis and operational planning. The inherited class is best interpreted as a business signal that helps technical teams identify why the dependency requires attention.
+
+\section{Decision Support Systems and Comparable Applications}
+\label{sec:lr_dss}
+
+A DSS combines data, analytical logic, and presentation to support decisions that remain under human responsibility. In BCM, this role includes maintaining service information, structuring assessments, applying approved rules, and presenting recovery requirements. The value of the system depends on the quality of its information and logic, not simply on the presence of a dashboard.
+
+\subsection{Research Prototypes}
+\label{sec:lr_research_systems}
+
+Idrees et al. propose a business continuity information system for educational institutions and use association rules to identify patterns in BCM data \cite{idrees2019mining}. The study demonstrates how an information system can organize continuity activities and add analytical support. Its domain, data-mining method, and organizational survey differ from TDRP. Masar does not discover association rules; it applies explicit recovery rules approved by the organization.
+
+Podaras et al. connect analytical logic with continuity practice through recovery scenarios and effort estimation \cite{podaras2016bctp}. Raptaki et al. automate dependency discovery from process data \cite{raptaki2025propagation}. Together, these systems show three different forms of decision support: estimating recovery effort, discovering patterns, and analyzing impact propagation. TDRP contributes a fourth form: explaining how temporal service impacts lead to recovery requirements and relative priorities.
+
+\subsection{Commercial Continuity Platforms}
+\label{sec:lr_commercial_tools}
+
+Commercial platforms disclose capabilities such as questionnaires, configurable BIA calculations, dependency records, dashboards, workflow, and plan management. ServiceNow documents BIA functions and configurable RTO and RPO calculations \cite{servicenow2025bia,servicenow2025rto}. Fusion and Riskonnect describe broader BCM workflows and program management \cite{fusion2026bcm,riskonnect2026bcm}. GlobalSuite, GRASP, and verinice provide further examples of structured assessment and BCM records \cite{globalsuite2025prebia,grasp2025bia,verinice2025bcm}.
+
+These sources are useful for identifying expected functions, but product documentation is not independent evidence of effectiveness. Table~\ref{tab:lr_system_comparison} therefore focuses on disclosed analytical emphasis rather than declaring one product superior.
+
+\begin{table}[H]
+\centering
+\caption{High-level comparison of continuity decision-support approaches}
+\label{tab:lr_system_comparison}
+\small
+\begin{tabularx}{\textwidth}{L{2.6cm}YY}
+\toprule
+\textbf{Approach} & \textbf{Primary emphasis} & \textbf{Relationship to Masar} \\
+\midrule
+Commercial BCM platforms & BCM workflow, records, questionnaires, dashboards, and plan management & Establish common functional expectations; proprietary calculation details are not assumed \\
+Mining-based BCIS & Pattern discovery in BCM data through association rules & Demonstrates analytical support, but data mining is outside scope \\
+Process-mining BIA & Automated dependency graph and cyber-impact propagation from event logs & Demonstrates richer dependency analysis, but Masar uses validated declared relationships \\
+BCTP & Recovery-test complexity and recovery effort for IT-supported functions & Complements but does not replace time-dependent impact logic \\
+TDRP in Masar & Rules connecting temporal impact, recovery requirements, priorities, and dependency criticality & Proposed contribution of this project \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Masar is therefore not positioned as a replacement for a complete commercial BCMS. Its narrower purpose is research-relevant: to make one important reasoning process explicit, configurable, reproducible, and testable. Data integration supports this purpose by supplying assessment and dependency records; it is not the main research contribution. The dashboard communicates results, but the methodology determines their meaning.
+
+\section{Research Methods and Evaluation Evidence}
+\label{sec:lr_methods}
+
+Design science is appropriate when research creates and evaluates an artifact intended to address an identified organizational problem. Hevner et al. describe design science as a problem-solving paradigm in which knowledge is developed through building and applying artifacts \cite{hevner2004design}. Peffers et al. organize this work into problem identification, solution objectives, design and development, demonstration, evaluation, and communication \cite{peffers2007dsrm}. TDRP is a method artifact, while Masar is the information-system artifact through which the method can be demonstrated.
+
+
+
+Evaluation must match the claims made for the artifact. Correctness tests whether the software executes the specified rules. Consistency tests whether equivalent inputs under the same configuration receive equivalent treatment. Traceability tests whether each output can be linked to its assessments, configuration, and applied rule. Usefulness concerns whether intended users can interpret and apply the information. These properties do not prove that actual incident recovery will be faster; that would require operational evidence beyond a prototype study.
+
+The DeLone and McLean IS Success Model distinguishes system quality, information quality, service quality, use, user satisfaction, and net benefits \cite{delone2003update}. For Masar, system and information quality can inform measures such as usability, clarity, reliability, and the usefulness of explanations. The model should not be treated as a substitute for domain-rule verification. Likewise, the FEDS framework distinguishes evaluation strategies and settings in design-science research \cite{venable2016feds}. A balanced evaluation can therefore combine rule-based test cases with expert review and structured user feedback.
+
+
+Table~\ref{tab:lr_study_synthesis} summarizes the studies emphasized by the project stakeholder. The comparison focuses on the problem, analytical contribution, and relevance to Masar rather than repeating each paper in isolation.
+
+\begin{sidewaystable}
+\centering
+\caption{Synthesis of stakeholder-supplied studies}
+\label{tab:lr_study_synthesis}
+\small
+\begin{tabularx}{0.92\textheight}{L{3.2cm}L{4.0cm}L{5.2cm}Y}
+\toprule
+\textbf{Source} & \textbf{Problem focus} & \textbf{Main contribution} & \textbf{Use in this project} \\
+\midrule
+Podaras et al. \cite{podaras2016bctp} & Recovery effort for critical IT-supported functions & Business Continuity Testing Points derived from Use Case Points and recovery scenarios & Contrasts effort estimation with TDRP's time-dependent impact rules \\
+Idrees et al. \cite{idrees2019mining} & BCM information support in educational institutions & Framework using association rules and organizational BCM data & Demonstrates BCM information-system support; mining is outside scope \\
+NIST IR 8286D-upd1 \cite{quinn2025bia} & Linking mission impact, assets, and risk response & BIA-informed asset criticality, impact values, and risk prioritization & Supports service-to-asset traceability and consistent prioritization \\
+Raptaki et al. \cite{raptaki2025propagation} & Cyber-impact propagation through business processes & Event-log-based dependency graphs and high-risk path analysis & Supports dependency importance while defining a more data-intensive boundary \\
+Shahverdi et al. \cite{shahverdi2025lifeline} & Coordinated restoration of lifelines and critical services & Mathematical optimization for restoration scheduling & Clarifies why service priority is not an executable recovery schedule \\
+DeLone and McLean \cite{delone2003update} & Evaluation of information-system success & Multidimensional IS Success Model & Informs anticipated usability and information-quality evaluation \\
+Hevner et al. \cite{hevner2004design} & Rigor and relevance in IS artifact research & Design-science framework and evaluation guidance & Establishes the research paradigm for TDRP and Masar \\
+Peffers et al. \cite{peffers2007dsrm} & Repeatable conduct of design-science research & Six-stage DSRM process & Structures development and evaluation across IS595 and IS597 \\
+\bottomrule
+\end{tabularx}
+\end{sidewaystable}
+
+The studies collectively support the project's direction, but none provides the exact procedure proposed here. Some automate data discovery, some estimate recovery effort, some optimize restoration schedules, and others provide research or evaluation frameworks. The unresolved need is a transparent procedure that uses organization-approved time-dependent impact criteria to derive recovery requirements, relative service priorities, and interpretable dependency criticality in one coherent information model.
+
+\section{Comparative Synthesis and Research Gap}
+\label{sec:lr_gap}
+
+The reviewed standards and national guidance agree on several principles. BIA should be adapted to the organization; impacts should be assessed in relation to time; recovery requirements should follow from business needs; and supporting resources should be connected to the services they enable. Research offers more specialized methods for multi-criteria scoring, recovery-effort estimation, dependency discovery, impact propagation, and restoration scheduling. Commercial systems provide workflow and data-management functions. What remains less explicit is the transparent rule path connecting successive impact assessments to MTPD, RTO, relative priority, and supporting-dependency criticality.
+
+TDRP addresses this gap through five bounded contributions. First, it represents service impacts at organization-defined time periods and across approved dimensions. Second, it applies visible threshold and mapping rules to derive criticality, MTPD, and RTO. Third, it establishes relative service priorities without claiming to generate an operational recovery schedule. Fourth, it assigns criticality to supporting dependencies through a documented service-first rule. Fifth, it preserves explanations that allow users to inspect the evidence and configuration behind every result.
+
+This contribution is intentionally narrower than an enterprise BCMS, a process-mining platform, or a disaster-restoration optimizer. The bounded scope makes the methodology feasible to specify and evaluate. It also prevents the dashboard or web implementation from being mistaken for the research contribution. Masar is the delivery mechanism; TDRP is the central method being studied.
+
+\section{Chapter Summary}
+\label{sec:lr_summary}
+
+This chapter established the foundation for a configurable approach to recovery prioritization. BCM and BIA connect organizational objectives with time-dependent disruption consequences. MTPD expresses the point beyond which consequences become unacceptable, while RTO defines the target for resumption. Service criticality and relative priority should follow from approved impact evidence, and supporting dependencies should be interpreted through the services they enable.
+
+The literature also defines clear boundaries. Recovery priority is not a restoration schedule, dependency criticality is not proof of failure propagation, and consistent rule execution is not evidence that an organization's policy is appropriate. Design-science research provides the means to build and evaluate the proposed artifacts while keeping these claims explicit. On this basis, the next chapter can present TDRP and the anticipated application of Masar without introducing unnecessary algorithmic complexity.
