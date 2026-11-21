@@ -1,0 +1,13 @@
+flowchart TB
+  %% Masar / TDRP proposed logical architecture
+  ACTORS[Service owners · continuity analysts · administrators · approvers · decision-makers]
+  PORTAL[Secure web portal with role-based access]
+  APP[Application services<br/>BIA capture · service and dependency registry · governed rules · validated imports]
+  ENGINE[TDRP domain service<br/>impact over time → MTPD/RTO → relative priority → dependency context]
+  DATA[Versioned data store<br/>services · assessments · configuration · results]
+  AUDIT[Append-only audit and approval history]
+  VIEWS[Dashboard · service explanations · reports and exports]
+
+  ACTORS --> PORTAL --> APP --> ENGINE --> DATA --> VIEWS
+  APP --> AUDIT
+  ENGINE --> AUDIT

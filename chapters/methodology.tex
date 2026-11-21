@@ -1,3 +1,112 @@
-\chapter{Discussion and Anticipated Apps}
+\chapter{Discussion and Anticipated Applications}
 \label{ch:discussion-anticipated-apps}
 
+This chapter specifies the proposed Time-Dependent Recovery Prioritization (TDRP) method and its implementation in Masar, a web-based decision support system. TDRP is the principal contribution: a traceable procedure connecting time-dependent business impact analysis (BIA) to service criticality, maximum tolerable period of disruption (MTPD), recovery time objective (RTO), and relative recovery priority. Masar is the means to configure, apply, review, and present that procedure. The method and system are design proposals for implementation and evaluation, not claims of completed deployment or validated operational performance.
+
+The supplied workplace screenshots informed requirements at a functional level: an impact matrix, BIA results across time periods, summary views, technical-system records, and dashboards by impact class or organizational unit. Masar adopts these general information patterns but uses its own service-oriented records and transparent rules; workplace-specific records and identifiers are not reproduced.
+
+\section{Methodological Contribution and Configuration}
+\label{sec:discussion-contribution}
+
+TDRP makes the path from BIA evidence to recovery priority explicit and repeatable, while leaving organizational policy choices with the organization. Services are the primary analysis objects; supporting systems are interpreted in relation to the services they enable. The procedure uses ordered time horizons, approved impact scales and thresholds, versioned recovery mappings, and visible exception states. It is not an opaque composite score, a complete business continuity management system, or an operational incident schedule.
+
+For each service, an authorized assessor records impact ratings at configured horizons $t_1 < t_2 < \cdots < t_n$. At each horizon, applicable dimensions—such as operational, financial, legal, reputational, beneficiary, contractual, or safety effects—are rated on an organization-approved ordinal scale with descriptions and a rationale. Units, labels, and definitions must be consistent within an assessment scope.
+
+Table~\ref{tab:tdrp-config} summarizes configuration that must be versioned and approved before use. Numeric thresholds and recovery targets are not prescribed here. Changing policy values creates a new configuration version; each assessment result retains the version from which it was derived.
+
+\begin{table}[H]
+\centering
+\caption{Core TDRP configuration}
+\label{tab:tdrp-config}
+\small
+\begin{tabularx}{\textwidth}{L{3.2cm}Y}
+\toprule
+\textbf{Element} & \textbf{Function} \\
+\midrule
+Impact scale and horizons & Define ordered ratings, their meanings, applicable dimensions, and assessment times. \\
+Aggregation and threshold & Define the rule for combining dimensions at each time and the unacceptable-impact boundary. \\
+Criticality matrix & Map decisive impact severity and timing to an approved service class. \\
+Recovery mapping & Map the MTPD band or criticality class to an RTO target; require RTO to be earlier than MTPD. \\
+Priority and ties & Define class ordering and comparison fields; preserve genuine ties. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The proposed default aggregation at each horizon is the most severe applicable dimension. It avoids averaging ordinal labels and prevents a severe consequence in one dimension from being diluted by lower ratings elsewhere. This is a configurable policy choice, not an external requirement. Masar checks that the approved scale, horizons, threshold, classification matrix, recovery mapping, and tie policy are internally coherent before calculating results.
+
+\section{TDRP Rule Sequence}
+\label{sec:tdrp-rule-sequence}
+
+Figure~\ref{fig:tdrp_pipeline} summarizes the proposed decision path. Structural validation confirms completeness and consistency, not the truth of the assessor's judgments. Candidate outputs therefore remain subject to service-owner and continuity-authority review.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth,height=0.55\textheight,keepaspectratio]{tdrp-decision-pipeline.png}
+    \caption{Core TDRP pipeline; incomplete assessments and invalid mappings are returned for review rather than ranked.}
+    \label{fig:tdrp_pipeline}
+\end{figure}
+
+Let $A(t_i)$ be the aggregated severity at horizon $t_i$, and $U$ the approved unacceptable-impact threshold. For a complete assessment that reaches the threshold, TDRP defines the discrete MTPD estimate as the earliest observed crossing:
+\[
+  \widehat{\mathrm{MTPD}} = \min\{t_i : A(t_i) \geq U\}.
+\]
+The result identifies the observed horizon and decisive dimension or dimensions. It does not claim an exact continuous crossing time or interpolate between observations. If the threshold is met at the first horizon, the output is flagged as an early crossing for review. A later lower rating does not erase an earlier crossing; the full sequence remains visible for examination.
+
+Two non-results must remain distinct. If required observations are missing, the assessment is incomplete: the system identifies the missing dimension and horizon, infers no value, and withholds a normal final priority. If all configured observations are present but none reaches $U$, MTPD is “not reached within the assessed horizon” (right-censored), meaning greater than the final observed horizon—not unlimited tolerance. An authorized reviewer must extend the horizon or record an approved disposition before ordinary recovery derivation. Missing or unapproved rule configuration is a separate error state.
+
+Criticality is selected from an approved matrix using decisive impact severity and its timing, not a hidden weighted score. The result shows the matrix entry and its version. The RTO is selected through an approved mapping whose governing inputs must be stated. For a crossing at $t_k$, the configured RTO must be strictly earlier than $t_k$. Masar flags a missing mapping, an RTO equal to or later than MTPD, or an infeasible approved target; it must not silently adjust the value. Any recovery margin is part of the approved mapping. RPO, minimum business continuity objective (MBCO), and procedures may be recorded but are outside the priority calculation unless a separately approved rule includes them.
+
+For complete, approved values, the proposed deterministic ordering is lexicographic: higher criticality class first, then shorter RTO, then shorter MTPD. If all three fields are equal, services share a priority group; a stable identifier may control display order but not substantive precedence. The list guides preparedness and planning, not incident-time execution. Actual restoration sequence also depends on event conditions, resources, safety, technical prerequisites, and authorized operational decisions.
+
+\section{Dependency Analysis}
+\label{sec:discussion-dependencies}
+
+Masar records directed relationships between a service and a supporting item, such as another service, an application, infrastructure, a facility, a supplier, a process, or a resource. Each link has a type, source or rationale, validation state, owner where known, and review date. Users can inspect either the service and its supports or a technical system and the services it enables.
+
+For a dependency linked to several assessed services, the proposed default assigns the highest criticality class among those explicitly supported services. The record shows the links and which service determines that inherited class. This is a business-significance indicator; it does not assign the dependency the same MTPD or RTO, prove failure propagation, identify a single point of failure, or prescribe a repair sequence. The initial scope uses validated direct links. Cycles, duplicate or contradictory records, and unowned items are flagged for review; automatic transitive propagation is not assumed.
+
+\section{Proposed Masar Architecture and Screens}
+\label{sec:masar-architecture}
+
+Figure~\ref{fig:masar_architecture} presents the logical architecture. A secure portal serves service owners, continuity analysts, administrators, approvers, and decision-makers. Application services manage BIA capture, the service and dependency registry, governed configuration, and validated imports. The TDRP domain service evaluates impacts, resolves MTPD/RTO, orders services, assesses dependency criticality, and builds explanations. Versioned storage retains services, assessments, rules, and results; an append-only audit history records material changes and approvals. Dashboard and report views present results from this shared rule service rather than recalculating priorities independently.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{masar-architecture.png}
+    \caption{High-level logical architecture of the proposed Masar decision support system.}
+    \label{fig:masar_architecture}
+\end{figure}
+
+The planned system screens are:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Service catalogue:} searchable services, owners, organizational units, status, assessment currency, and links to dependencies.
+  \item \textbf{BIA workspace:} a matrix of impact dimensions by time horizon with scale descriptions, rating rationale, and draft/complete status.
+  \item \textbf{Rules and review:} versioned scales, thresholds, criticality matrices and RTO mappings, plus validation, approval, return-for-correction, and exception handling.
+  \item \textbf{Service result and dependency register:} source ratings, decisive crossing, criticality, MTPD/RTO, priority/tie group, explanation, and validated supporting items.
+  \item \textbf{Dashboard and audit/export:} filtered summaries by service unit, impact class, assessment/approval state, and unresolved exceptions, with drill-down and dated, versioned reports.
+\end{enumerate}
+
+A typical workflow moves from service-owner assessment through automated completeness checks and candidate calculation to analyst review and authorized approval. Approved results appear on the dashboard with their configuration version and evidence path. Material changes to a service, impact criteria, obligations, or dependencies trigger reassessment. During an incident, Masar provides recorded recovery context but does not infer live conditions, command teams, or dictate an execution sequence. Stale or incomplete records are marked prominently.
+
+\section{Governance, Explainability, and Data Integration}
+\label{sec:discussion-governance}
+
+Every result should expose the assessment and rule versions, time-by-dimension ratings, aggregation rule, crossing horizon and decisive dimension, criticality-matrix entry, MTPD status, RTO mapping and constraint check, priority fields, ties, and supporting dependencies. This allows a reviewer to reproduce why a service received its result. Owners, assessment dates, evidence notes, reviewers, approvals, and review dates are retained. Overrides record the original and changed value, approver, time, rationale, and subsequent rule version.
+
+Automated checks can find missing values, invalid scales, out-of-order horizons, absent owners, unapproved rules, invalid RTO mappings, or incomplete dependency links. They cannot judge whether an impact rating is factually correct or a target operationally feasible. Role-based access should separate proposing a rule change from approving it. Implementation should address least privilege, secure transport and storage, audit monitoring, backups, and data minimization; these are requirements to implement and assess, not claims of completed security testing.
+
+Data integration is an enabler, not the main contribution. The initial boundary can be a controlled file import with field mapping, preview, duplicate detection, validation, rejected-row reporting, and an import history. Imported records require owner review where source meanings differ from Masar's service/dependency model. Automated discovery and broad live synchronization are later possibilities, not prerequisites for evaluating TDRP.
+
+\section{Anticipated Applications, Evaluation, and Limitations}
+\label{sec:anticipated-applications}
+
+If implemented and validated, Masar could help continuity teams find stale or incomplete assessments, compare the growth of impacts across time, and explain why services receive different recovery requirements. Dependency views could reveal shared platforms for further technical analysis; dashboards could summarize services by criticality, assessment currency, MTPD/RTO exception, or organizational unit. These uses may focus review and planning, but the project has not established user adoption, cost savings, improved recovery, or service-continuity benefits.
+
+Evaluation should use pre-specified synthetic or authorized de-identified cases covering threshold crossings, simultaneous dimensions, first-horizon crossing, non-monotonic ratings, missing data, no crossing within the horizon, invalid RTO mappings, ties, shared dependencies, and rule-version changes. Tests should verify deterministic outputs, correct earliest crossing, appropriate unresolved states, strict RTO-before-MTPD, declared priority ordering, dependency inheritance, and traceability to source evidence. System tests should cover validation, permissions, import handling, persistence, and audit events. Expert or user review can assess whether the matrix and explanations are understandable for the studied context. These are planned checks; no outcomes are claimed here.
+
+The method remains dependent on sound organizational judgments and maintained data. Discrete horizons provide a sampled boundary, not a precise prediction; a consistent RTO mapping does not prove target feasibility; and inherited dependency criticality does not model technical propagation. The ranking does not optimize scarce resources or adapt automatically to incident conditions. TDRP and Masar are bounded decision-support artifacts whose appropriateness depends on approved policy, validated relationships, responsible governance, and evaluation in the intended setting.
+
+\section{Chapter Summary}
+\label{sec:discussion-summary}
+
+TDRP proposes a transparent connection between time-dependent BIA, service criticality, MTPD, RTO, relative priority, and dependency context. Masar provides a proposed architecture and workflow to capture, review, explain, and report those results. Implementation and evaluation remain future work; operational decisions remain with authorized personnel.

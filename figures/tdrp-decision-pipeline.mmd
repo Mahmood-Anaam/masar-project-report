@@ -1,0 +1,8 @@
+flowchart TB
+  INPUT[Service and approved BIA observations]
+  VALIDATE[Validate completeness and aggregate impact by horizon]
+  MTPD[Identify first unacceptable crossing and estimate MTPD]
+  RECOVERY[Apply approved criticality matrix and RTO mapping]
+  PRIORITY[Rank by class, then shorter RTO and MTPD]
+  OUTPUT[Relate dependencies; publish explanation and rule version]
+  INPUT --> VALIDATE --> MTPD --> RECOVERY --> PRIORITY --> OUTPUT
