@@ -1,0 +1,27 @@
+% Internal modules in one application; arrows indicate processing order.
+\begin{tikzpicture}[masar canvas]
+\path[use as bounding box] (0,0) rectangle (1000,610);
+\masarPanel{15}{15}{970}{145}{APPLICATION LAYER}{masarPanel}
+\masarPanel{15}{195}{970}{265}{TDRP DOMAIN}{masarDomain}
+\masarPanel{15}{495}{970}{100}{ADAPTERS}{masarPanel}
+\masarComponent{workflow}{50}{70}{280}{65}{Assessment\\Workflow}{catalogue}{masarNavy}
+\masarComponent{coordinator}{360}{70}{280}{65}{Run\\Coordinator}{server}{masarNavy}
+\masarComponent{publication}{670}{70}{280}{65}{Review and\\Publication}{shield}{masarNavy}
+\masarComponent{validation}{50}{250}{270}{65}{Input\\Validation}{check}{masarTeal}
+\masarComponent{impact}{365}{250}{270}{65}{Impact\\Analysis}{chart}{masarTeal}
+\masarComponent{requirements}{680}{250}{270}{65}{Recovery\\Requirements}{clock}{masarTeal}
+\masarComponent{priority}{680}{365}{270}{65}{Service\\Prioritization}{rank}{masarTeal}
+\masarComponent{dependency}{365}{365}{270}{65}{Dependency\\Classification}{network}{masarTeal}
+\masarComponent{explanation}{50}{365}{270}{65}{Explanation\\Builder}{trace}{masarTeal}
+\draw[masar arrow] (workflow.east)--(coordinator.west);
+\draw[masar arrow] (coordinator.east)--(publication.west);
+\draw[masar arrow] (coordinator.south)--(500,178)-|(validation.north);
+\draw[masar arrow] (validation.east)--(impact.west);
+\draw[masar arrow] (impact.east)--(requirements.west);
+\draw[masar arrow] (requirements.south)--(priority.north);
+\draw[masar arrow] (priority.west)--(dependency.east);
+\draw[masar arrow] (dependency.west)--(explanation.east);
+% Adapter contracts are listed separately from the ordered domain stages.
+\foreach \x/\label in {50/Repositories,300/Identity,490/Imports,690/Audit and Exports}
+  \node[anchor=west,inner sep=0pt,text=masarNavy] at (\x,565) {\label};
+\end{tikzpicture}

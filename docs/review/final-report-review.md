@@ -51,8 +51,8 @@ The report specifies a method and application design. It does not claim that Mas
 
 ## Figures and reproducibility
 
-The report's architecture figures are original vector drawings with component icons, stored as SVG and PDF under `figures/`. `scripts/generate_figures.py` regenerates them using Inkscape. The architecture is split into a system view and an internal processing view. No dashboard screen images were created.
+The two architecture figures now use native TikZ sources under `figures/`, with a shared style and icon definition file. The report compiles both directly through `\input`; there are no pre-rendered architecture PDFs or SVGs to become stale. Named component anchors and orthogonal connectors keep relationships explicit. The earlier SVG generator and its exports were removed. The literature-review figures remain unchanged.
 
-A companion overview was created in [FigJam](https://www.figma.com/board/GVNm9RG6qO5mgRgyMOgUHL). The Figma plan's tool limit prevented exporting it; therefore the report uses the independently generated publication vectors. They describe the same deployment boundaries, with an additional view of the domain components.
+After the TikZ conversion, the main report was rebuilt, the architecture pages were rendered and visually inspected, and the structural checks were rerun. Chapter lengths remain 20, 10, and 3 pages; the complete report remains 52 pages. The updated production check also verifies that the LaTeX recorder includes both TikZ source files. No diagram renderer or shell escape is required.
 
 The local TeX installation initially lacked generated format/font-map configuration and some packages. Local setup supplied the missing bibliography style and bidi package and initialized formats and font maps. These environment repairs do not alter the report sources; the repository build script targets a normally configured TeX Live installation with the dependencies listed in the README.

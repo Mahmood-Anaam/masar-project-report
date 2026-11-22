@@ -27,7 +27,7 @@ for name in ('discussion', 'conclusion'):
     require(not re.search(r'\\(?:\w*cite\w*|nocite)\b', text), f'Citation in {name}')
     require(len(re.findall(r'\\chapter\{', text)) == 1, f'Chapter structure: {name}')
 
-for ext in ('pdf', 'log', 'toc', 'bbl'):
+for ext in ('pdf', 'log', 'toc', 'bbl', 'fls'):
     require((build / f'main.{ext}').exists(), f'Missing main.{ext}')
 if errors:
     raise SystemExit('\n'.join(errors))
@@ -62,8 +62,11 @@ for pattern, description in [
     require(not re.search(pattern, log, re.M), description)
 require((build / 'main.pdf').read_bytes().startswith(b'%PDF-'), 'Invalid PDF header')
 for name in ('system-architecture', 'decision-components'):
-    for ext in ('svg', 'pdf'):
-        require((ROOT / f'figures/{name}.{ext}').exists(), f'Missing figure {name}.{ext}')
+    require((ROOT / f'figures/{name}.tex').exists(), f'Missing TikZ figure {name}')
+require((ROOT / 'figures/architecture-styles.tex').exists(), 'Missing shared TikZ styles')
+fls = (build / 'main.fls').read_text()
+for name in ('system-architecture', 'decision-components'):
+    require(f'figures/{name}.tex' in fls, f'TikZ source not compiled: {name}')
 if errors:
     raise SystemExit('\n'.join(errors))
 print('Report production checks passed. Visual review remains required.')

@@ -1,0 +1,78 @@
+% Shared native TikZ primitives. No raster artwork or external renderer is used.
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{masarNavy}{HTML}{16324F}
+\definecolor{masarTeal}{HTML}{147D86}
+\definecolor{masarSlate}{HTML}{607286}
+\definecolor{masarBorder}{HTML}{D5DFE8}
+\definecolor{masarPanel}{HTML}{F5F8FB}
+\definecolor{masarDomain}{HTML}{F1F8F8}
+\newlength{\masarUnit}
+\setlength{\masarUnit}{0.0155cm}
+\tikzset{
+  masar canvas/.style={x=\masarUnit,y=-\masarUnit,
+    font=\sffamily\setstretch{1}\fontsize{9}{10.5}\selectfont},
+  masar arrow/.style={draw=masarSlate,line width=.7pt,
+    -{Stealth[length=2mm,width=1.5mm]},rounded corners=2pt},
+  masar external/.style={masar arrow,dash pattern=on 3pt off 2pt},
+  masar icon/.style={line width=.65pt,line cap=round,line join=round},
+  pics/masar/browser/.style={code={
+    \draw[rounded corners=1pt] (2,3) rectangle (30,26);
+    \draw (2,10)--(30,10) (7,6)--(8,6) (11,6)--(12,6);}},
+  pics/masar/shield/.style={code={
+    \draw (16,2)--(28,7)--(28,15) .. controls (28,23) and (20,28) .. (16,30)
+      .. controls (12,28) and (4,23) .. (4,15)--(4,7)--cycle;
+    \draw (10,16)--(14,20)--(22,11);}},
+  pics/masar/server/.style={code={
+    \draw[rounded corners=1pt] (3,3) rectangle (29,14) (3,18) rectangle (29,29);
+    \draw (8,8)--(9,8) (13,8)--(23,8) (8,23)--(9,23) (13,23)--(23,23);}},
+  pics/masar/database/.style={code={
+    \draw (16,6) ellipse[x radius=12,y radius=4];
+    \draw (4,6)--(4,25) .. controls (4,30) and (28,30) .. (28,25)--(28,6);
+    \draw (4,15) .. controls (4,20) and (28,20) .. (28,15);}},
+  pics/masar/folder/.style={code={
+    \draw (2,8)--(13,8)--(17,12)--(30,12)--(30,28)--(2,28)--cycle;
+    \draw (2,8)--(2,5)--(13,5)--(17,9)--(27,9)--(27,12);}},
+  pics/masar/identity/.style={code={
+    \draw (16,9) circle[radius=5];
+    \draw (5,29)--(5,24) .. controls (5,14) and (27,14) .. (27,24)--(27,29)--cycle;}},
+  pics/masar/catalogue/.style={code={
+    \draw[rounded corners=1pt] (5,2) rectangle (27,30);
+    \draw (10,9)--(22,9) (10,16)--(22,16) (10,23)--(18,23);}},
+  pics/masar/check/.style={code={
+    \draw[rounded corners=1pt] (3,3) rectangle (29,29);
+    \draw (8,16)--(14,22)--(25,9);}},
+  pics/masar/chart/.style={code={
+    \draw (4,2)--(4,29)--(30,29) (9,23)--(9,17)
+      (17,23)--(17,9) (25,23)--(25,3);}},
+  pics/masar/clock/.style={code={
+    \draw (16,16) circle[radius=13]; \draw (16,7)--(16,17)--(23,21);}},
+  pics/masar/rank/.style={code={
+    \draw (13,7)--(30,7) (13,16)--(25,16) (13,25)--(20,25)
+      (5,3)--(5,29) (2,25)--(5,29)--(8,25);}},
+  pics/masar/network/.style={code={
+    \draw (11,2) rectangle (21,10) (1,22) rectangle (11,30) (21,22) rectangle (31,30);
+    \draw (16,10)--(16,17)--(6,17)--(6,22) (16,17)--(26,17)--(26,22);}},
+  pics/masar/trace/.style={code={
+    \draw (5,2)--(21,2)--(27,8)--(27,30)--(5,30)--cycle;
+    \draw (21,2)--(21,9)--(27,9) (10,15)--(22,15)
+      (10,21)--(22,21) (10,26)--(17,26);}}
+}
+% Panel: x, y, width, height, heading, fill colour.
+\newcommand{\masarPanel}[6]{%
+  \path[fill=#6,draw=masarBorder,line width=.5pt,rounded corners=4pt]
+    (#1,#2) rectangle ++(#3,#4);
+  \node[anchor=west,inner sep=0pt,text=masarSlate,
+    font=\sffamily\bfseries\fontsize{8}{9.5}\selectfont]
+    at ({#1+20},{#2+30}) {#5};
+}
+% Component: stable node ID, x, y, width, height, label, icon, colour.
+% Edges connect to named anchors, so labels and icons remain independent.
+\newcommand{\masarComponent}[8]{%
+  \node[anchor=north west,draw=#8,fill=white,rounded corners=3pt,
+    line width=.8pt,inner sep=0pt,outer sep=0pt,
+    minimum width=#4\masarUnit,minimum height=#5\masarUnit]
+    (#1) at (#2,#3) {};
+  \node[anchor=west,align=left,inner sep=0pt,text=#8]
+    at ($(#1.west)+(63,0)$) {#6};
+  \pic[masar icon,draw=#8] at ($(#1.west)+(16,-16)$) {masar/#7};
+}

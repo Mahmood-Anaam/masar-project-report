@@ -29,14 +29,14 @@ python3 scripts/check_report.py
 
 ## Architecture figures
 
-Editable SVG sources and print-ready vector PDFs are stored in `figures/`. The architecture and backend component diagrams use original vector icons. Regenerate them with Python 3 and Inkscape:
+The two architecture diagrams are native TikZ sources, compiled directly into the report:
 
-```bash
-python3 scripts/generate_figures.py
-```
+- `figures/system-architecture.tex`: presentation, access, application, persistence, and organizational interfaces.
+- `figures/decision-components.tex`: application coordination and the ordered TDRP domain stages.
+- `figures/architecture-styles.tex`: shared colours, component styles, vector icons, and connectors.
 
-The [companion FigJam architecture](https://www.figma.com/board/GVNm9RG6qO5mgRgyMOgUHL) provides a separate editable overview. The report uses the locally generated vector figures; no dashboard mock-up images are included.
+Edit the `.tex` sources and rebuild `main.tex`; no SVG conversion, Inkscape, draw.io, Figma export, shell escape, or external diagram renderer is required. Components have named anchors for connector routing. The report includes the diagrams using `\input` inside its figure environments, so source edits are reflected in each build. No dashboard mock-up images are included.
 
 ## Validation scope
 
-`scripts/check_report.py` checks chapter structure, page ranges, bibliography size, citation restrictions, course-code removal, missing glyphs, unresolved references, and overflow warnings. These are document-production checks, not tests of an implemented Masar system. Review the rendered PDF after changes, particularly tables, diagrams, Arabic text, and page transitions.
+`scripts/check_report.py` checks chapter structure, page ranges, bibliography size, citation restrictions, course-code removal, missing glyphs, unresolved references, overflow warnings, and direct compilation of the TikZ sources. These are document-production checks, not tests of an implemented Masar system. Review the rendered PDF after changes, particularly tables, diagrams, Arabic text, and page transitions.

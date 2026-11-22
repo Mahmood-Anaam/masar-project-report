@@ -1,0 +1,23 @@
+% System deployment view: editable TikZ, compiled directly by main.tex.
+\begin{tikzpicture}[masar canvas]
+\path[use as bounding box] (0,0) rectangle (1000,600);
+\masarPanel{15}{15}{630}{115}{PRESENTATION}{masarPanel}
+\masarPanel{15}{155}{630}{115}{ACCESS}{masarPanel}
+\masarPanel{15}{295}{630}{115}{APPLICATION}{masarPanel}
+\masarPanel{15}{435}{630}{145}{PERSISTENCE}{masarPanel}
+\masarPanel{700}{155}{285}{425}{EXTERNAL SYSTEMS}{masarPanel}
+\masarComponent{web}{195}{62}{270}{54}{Masar Web Client}{browser}{masarNavy}
+\masarComponent{proxy}{195}{202}{270}{54}{Reverse Proxy}{shield}{masarNavy}
+\masarComponent{app}{175}{342}{310}{54}{Masar Application}{server}{masarTeal}
+\masarComponent{db}{40}{492}{280}{66}{Relational\\Database}{database}{masarNavy}
+\masarComponent{documents}{350}{492}{270}{66}{Document\\Storage}{folder}{masarNavy}
+\masarComponent{identity}{720}{232}{245}{72}{Identity\\Provider}{identity}{masarNavy}
+\masarComponent{catalogue}{720}{430}{245}{72}{Service\\Catalogue}{catalogue}{masarNavy}
+\draw[masar arrow] (web.south)--(proxy.north)
+  node[midway,right=4pt,text=masarSlate,font=\sffamily\scriptsize]{HTTPS};
+\draw[masar arrow] (proxy.south)--(app.north);
+\draw[masar arrow] ($(app.south)+(-60,0)$)--(270,454)-|(db.north);
+\draw[masar arrow] ($(app.south)+(60,0)$)--(390,454)-|(documents.north);
+\draw[masar external] ($(app.east)+(0,-11)$)--(675,358)|-(identity.west);
+\draw[masar external] ($(app.east)+(0,11)$)--(665,380)|-(catalogue.west);
+\end{tikzpicture}
