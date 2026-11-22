@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#607286"/></marker></defs>
+<rect width="1000" height="600" fill="white"/>
+<rect x="15" y="15" width="630" height="115" rx="12" fill="#f5f8fb" stroke="#d5dfe8" stroke-width="1.5"/>
+<text x="35" y="45" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="600" fill="#607286" text-anchor="start">PRESENTATION</text>
+<rect x="195" y="62" width="270" height="54" rx="9" fill="white" stroke="#16324f" stroke-width="2"/>
+<g transform="translate(211,73.0)" fill="none" stroke="#16324f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="28" height="23" rx="3"/><path d="M2 10h28M7 6h1m3 0h1"/></g>
+<text x="258" y="96.0" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500" fill="#16324f" text-anchor="start">Masar Web Client</text>
+<rect x="15" y="155" width="630" height="115" rx="12" fill="#f5f8fb" stroke="#d5dfe8" stroke-width="1.5"/>
+<text x="35" y="185" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="600" fill="#607286" text-anchor="start">ACCESS</text>
+<rect x="195" y="202" width="270" height="54" rx="9" fill="white" stroke="#16324f" stroke-width="2"/>
+<g transform="translate(211,213.0)" fill="none" stroke="#16324f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2 28 7v8c0 8-12 15-12 15S4 23 4 15V7Z"/><path d="m10 16 4 4 8-9"/></g>
+<text x="258" y="236.0" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500" fill="#16324f" text-anchor="start">Reverse Proxy</text>
+<rect x="15" y="295" width="630" height="115" rx="12" fill="#f5f8fb" stroke="#d5dfe8" stroke-width="1.5"/>
+<text x="35" y="325" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="600" fill="#607286" text-anchor="start">APPLICATION</text>
+<rect x="175" y="342" width="310" height="54" rx="9" fill="white" stroke="#147d86" stroke-width="2"/>
+<g transform="translate(191,353.0)" fill="none" stroke="#147d86" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="26" height="11" rx="2"/><rect x="3" y="18" width="26" height="11" rx="2"/><path d="M8 8h1m4 0h10M8 23h1m4 0h10"/></g>
+<text x="238" y="376.0" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500" fill="#147d86" text-anchor="start">Masar Application</text>
+<rect x="15" y="435" width="630" height="145" rx="12" fill="#f5f8fb" stroke="#d5dfe8" stroke-width="1.5"/>
+<text x="35" y="465" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="600" fill="#607286" text-anchor="start">PERSISTENCE</text>
+<rect x="40" y="492" width="280" height="66" rx="9" fill="white" stroke="#16324f" stroke-width="2"/>
+<g transform="translate(56,509.0)" fill="none" stroke="#16324f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="16" cy="6" rx="12" ry="4"/><path d="M4 6v19c0 5 24 5 24 0V6M4 15c0 5 24 5 24 0"/></g>
+<text x="103" y="520.0" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500" fill="#16324f" text-anchor="start">Relational</text>
+<text x="103" y="544.0" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500" fill="#16324f" text-anchor="start">Database</text>
+<rect x="350" y="492" width="270" height="66" rx="9" fill="white" stroke="#16324f" stroke-width="2"/>
+<g transform="translate(366,509.0)" fill="none" stroke="#16324f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11l4 4h13v16H2ZM2 8V5h11l4 4h10v3"/></g>
+<text x="413" y="520.0" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500" fill="#16324f" text-anchor="start">Document</text>
+<text x="413" y="544.0" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500" fill="#16324f" text-anchor="start">Storage</text>
+<rect x="700" y="155" width="285" height="425" rx="12" fill="#f5f8fb" stroke="#d5dfe8" stroke-width="1.5"/>
+<text x="720" y="185" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="600" fill="#607286" text-anchor="start">ORGANIZATIONAL SYSTEMS</text>
+<rect x="720" y="232" width="245" height="72" rx="9" fill="white" stroke="#16324f" stroke-width="2"/>
+<g transform="translate(736,252.0)" fill="none" stroke="#16324f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="9" r="5"/><path d="M5 29v-5c0-10 22-10 22 0v5Z"/></g>
+<text x="783" y="263.0" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500" fill="#16324f" text-anchor="start">Identity</text>
+<text x="783" y="287.0" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500" fill="#16324f" text-anchor="start">Provider</text>
+<rect x="720" y="430" width="245" height="72" rx="9" fill="white" stroke="#16324f" stroke-width="2"/>
+<g transform="translate(736,450.0)" fill="none" stroke="#16324f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="22" height="28" rx="2"/><path d="M10 9h12M10 16h12M10 23h8"/></g>
+<text x="783" y="461.0" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500" fill="#16324f" text-anchor="start">Service</text>
+<text x="783" y="485.0" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="500" fill="#16324f" text-anchor="start">Catalogue</text>
+<polyline points="330,116 330,202" fill="none" stroke="#607286" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="345" y="149" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#607286" text-anchor="start">HTTPS</text>
+<polyline points="330,256 330,342" fill="none" stroke="#607286" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="270,396 270,454 180,454 180,492" fill="none" stroke="#607286" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="390,396 390,454 485,454 485,492" fill="none" stroke="#607286" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="485,358 675,358 675,268 720,268" fill="none" stroke="#607286" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<polyline points="485,380 665,380 665,466 720,466" fill="none" stroke="#607286" stroke-width="2" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+</svg>

@@ -3,10 +3,16 @@
 \begin{tabularx}{\textwidth}{lX}
 $s$ & Assessed business service\\
 $t$ & Elapsed time after interruption\\
-$A_s(t)$ & Highest assessed impact severity for service $s$ at time $t$\\
-$d$ & Impact dimension\\
+$d$, $D$ & Impact dimension and set of required dimensions\\
 $r_{s,d}(t)$ & Assessed severity for service $s$, dimension $d$, at time $t$\\
+$A_s(t)$ & Highest assessed impact severity for service $s$ at time $t$\\
 $T$ & Ordered set of elapsed assessment times\\
-$\widehat{\mathrm{MTPD}}_s$ & Discrete tolerance candidate for service $s$\\
 $u$ & Approved unacceptable-impact threshold\\
+$\widehat{\mathrm{MTPD}}_s$ & Discrete tolerance candidate for service $s$\\
+$b_s$ & Minimum planning margin required by policy\\
+$C_s$ & Service criticality class; higher values indicate greater urgency\\
+$K_s$ & Ordered comparison key used to assign service priority groups\\
+$E$ & Set of approved direct service-to-support relationships\\
+$v$ & Supporting resource or service\\
+$C^{\mathrm{dep}}_v$ & Inherited criticality of supporting item $v$\\
 \end{tabularx}

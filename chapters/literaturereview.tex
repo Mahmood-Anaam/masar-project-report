@@ -152,7 +152,7 @@ Services rely on people, processes, information, applications, infrastructure, f
 \subsection{Service and Dependency Relationships}
 \label{sec:lr_dependency_relationships}
 
-A dependency model should remain understandable to business and technical users. At minimum, it needs the assessed service, the supporting item, the type of relationship, and responsible ownership. More detailed models can represent direction, strength, substitution, and cascading effects, but these additions require evidence that may not be available during IS595. The appropriate model for Masar is therefore deliberately bounded: it records approved relationships needed to explain service delivery and recovery requirements.
+A dependency model should remain understandable to business and technical users. At minimum, it needs the assessed service, the supporting item, the type of relationship, and responsible ownership. More detailed models can represent direction, strength, substitution, and cascading effects, but these additions require evidence that may not be available at the design stage. The appropriate model for Masar is therefore deliberately bounded: it records approved relationships needed to explain service delivery and recovery requirements.
 
 Rinaldi et al. distinguish several forms of infrastructure interdependency and show that failures can propagate through physical, cyber, geographic, and logical relationships \cite{rinaldi2001interdependencies}. Raptaki et al. extend this concern to cybersecurity BIA by using process mining and event logs to construct business dependency graphs and identify high-risk paths \cite{raptaki2025propagation}. Their approach demonstrates the value of richer dependency evidence, but it also depends on detailed historical logs and automated discovery. Masar does not assume that such data are available. It records relationships supplied and validated by authorized users.
 
@@ -239,7 +239,7 @@ Raptaki et al. \cite{raptaki2025propagation} & Cyber-impact propagation through 
 Shahverdi et al. \cite{shahverdi2025lifeline} & Coordinated restoration of lifelines and critical services & Mathematical optimization for restoration scheduling & Clarifies why service priority is not an executable recovery schedule \\
 DeLone and McLean \cite{delone2003update} & Evaluation of information-system success & Multidimensional IS Success Model & Informs anticipated usability and information-quality evaluation \\
 Hevner et al. \cite{hevner2004design} & Rigor and relevance in IS artifact research & Design-science framework and evaluation guidance & Establishes the research paradigm for TDRP and Masar \\
-Peffers et al. \cite{peffers2007dsrm} & Repeatable conduct of design-science research & Six-stage DSRM process & Structures development and evaluation across IS595 and IS597 \\
+Peffers et al. \cite{peffers2007dsrm} & Repeatable conduct of design-science research & Six-stage DSRM process & Structures progression from problem definition to artifact evaluation \\
 \bottomrule
 \end{tabularx}
 \end{sidewaystable}
