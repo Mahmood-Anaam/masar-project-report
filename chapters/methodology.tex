@@ -1,0 +1,152 @@
+\chapter{Methodology}
+\label{ch:methodology}
+
+This chapter specifies Time-Dependent Recovery Prioritization (TDRP), the proposed method for translating business impact analysis (BIA) evidence into criticality, maximum tolerable period of disruption (MTPD), recovery time objective (RTO), and relative service priorities. It also defines the logical design of Masar, the web-based decision support system intended to apply and explain the method. TDRP is the principal contribution; Masar is its software instantiation. The rules and system functions described here are a design specification and evaluation plan, not evidence that deployment or evaluation has already taken place.
+
+\section{Research Design and Scope}
+\label{sec:method_research_design}
+
+The project uses a design-science approach: it defines an organizational problem, specifies a method and supporting information-system artifact, and sets out how each should be evaluated. TDRP is the method artifact; Masar is the system artifact. The work proceeds through requirements definition, rule and data-model design, implementation, demonstration with controlled records, and evaluation. These activities are iterative, and any approved change to a rule or configuration is versioned so that earlier outputs remain reproducible.
+
+The primary unit of analysis is a business service and the consequences of its interruption over time. Activities, people, applications, infrastructure, facilities, suppliers, and other services may be recorded as dependencies, but are not interchangeable with the service. TDRP assumes that the organization approves its impact dimensions, rating scales, assessment periods, thresholds, criticality classes, and recovery mappings. Service owners and continuity specialists remain responsible for the accuracy and approval of BIA judgments. Masar can check structure and consistency; it cannot establish whether a judgment or policy is substantively appropriate.
+
+The result supports preparedness and human decision-making. It is not an incident simulator, recovery procedure generator, resource-constrained optimizer, or executable recovery schedule. The dependency model uses declared and reviewed relationships; it does not infer failure causation or cascading propagation. These boundaries keep the method focused on a traceable service-level prioritization procedure.
+
+\section{Inputs and Configuration}
+\label{sec:method_inputs}
+
+Each service record includes a stable identifier, name, accountable owner, description, lifecycle state, and assessment status. Its BIA record contains one approved ordinal impact rating for every required dimension and time period, together with evidence or rationale, assessor, assessment date, reviewer, approval state, and version. The rule configuration defines the rating scale, ordered time periods, aggregation policy, criticality mapping, unacceptable-impact threshold, RTO mapping, approval state, effective date, and version.
+
+Assessment evidence is stored separately from configuration. The same assessment can therefore be recalculated under a newly approved policy without overwriting the ratings or the former result. Each derived output identifies the assessment and configuration versions used. Configuration changes require an authorized approval; a new version does not retroactively alter a prior result without recording a recalculation.
+
+Impact ratings are ordinal categories, not quantities to be summed or averaged. The baseline aggregation selects the most severe rating across the approved dimensions at each period. This non-compensatory rule prevents a serious consequence in one dimension from being diluted by lower ratings elsewhere. An organization may approve another aggregation policy, but its semantics must be documented and versioned. The method always identifies the dimension or dimensions that determined the aggregate result.
+
+\begin{table}[!ht]
+\centering
+\caption{Core TDRP records and their purposes.}
+\label{tab:method_inputs}
+\small
+\begin{tabularx}{\textwidth}{L{3.0cm}YY}
+\toprule
+\textbf{Record} & \textbf{Core fields} & \textbf{Purpose} \\
+\midrule
+Service and BIA & Service identifier and owner; ratings by dimension and period; evidence and approval & Defines the assessed outcome and time-dependent impact evidence \\
+Rule configuration & Scales, periods, thresholds, mappings, approver and version & Makes organizational policy explicit and reproducible \\
+Dependency & Service, supporting item, type, owner and review status & Explains the resources and relationships supporting delivery \\
+Decision trace & Input versions, rules applied, output and calculation time & Supports explanation, audit and recalculation comparison \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Impact Analysis and Recovery Rules}
+\label{sec:method_rules}
+
+\subsection{Validation and impact over time}
+\label{subsec:method_validation}
+
+Before calculation, Masar checks that the service and assessment are eligible, the configuration is approved, periods are unique and strictly ordered, all required ratings are present and valid, and the criticality and recovery mappings cover the configured cases. Structural errors produce an exception status—such as incomplete assessment, invalid mapping, or review required—and prevent publication of a final priority. The system does not impute missing ratings or infer values from other services.
+
+Let $D$ be the configured impact dimensions and $T=(t_1,\ldots,t_n)$ the ordered assessment periods. For service $s$, the rating for dimension $d$ at period $t$ is $I_{s,d,t}$. Under the baseline policy, aggregate impact is:
+\[
+A_s(t)=\max_{d\in D} I_{s,d,t}.
+\]
+The maximum is over approved ordinal categories, not arithmetic values. The decisive dimension is retained in the trace. A different aggregation policy may be used only when it is explicitly approved and versioned.
+
+\subsection{Criticality, MTPD, and RTO}
+\label{subsec:method_recovery}
+
+An approved mapping $K(A_s(t),t)$ assigns an impact-and-time combination to a criticality class. Service criticality $C_s$ is the most critical class reached over the assessment horizon. Classes have an explicit order, with rank 1 indicating the highest criticality. Their labels and meanings remain organization-specific.
+
+Let $U$ be the approved unacceptable-impact threshold. MTPD is the earliest assessed period at which aggregate impact reaches that threshold:
+\[
+\operatorname{MTPD}_s=\min\{t\in T:A_s(t)\geq U\}.
+\]
+The result records the crossing period, the preceding observation, and the decisive rating. Because the assessment is discrete, it does not claim that the real-world impact changes at the exact boundary between observations. If no period reaches $U$, MTPD is marked unresolved or beyond the assessed horizon—not set equal to the final period. Missing evidence at a possible crossing likewise requires review. An independently approved MTPD may be shown, but is distinguished from a value derived by TDRP.
+
+RTO is selected from an approved mapping indexed by applicable criticality and MTPD; it is not estimated from ratings or repair history. A valid mapping must return an RTO strictly shorter than MTPD. If the mapping is absent, conflicts with an approved service-specific target, or returns an invalid value, no substitute is inferred. The record is flagged for authorized review. RPO and minimum business continuity objective describe different requirements and do not enter the core priority calculation.
+
+\subsection{Relative recovery priority}
+\label{subsec:method_priority}
+
+Eligible services are ordered lexicographically: (1) higher criticality first; (2) within a class, shorter MTPD first; and (3) when MTPD is equal, shorter valid RTO first. Services equal on these attributes share a priority band. A stable identifier may order display rows but is not treated as a substantive priority difference. Records without resolved criticality or valid recovery requirements appear in an exception queue rather than at the bottom of the ranked list.
+
+This comparator creates a repeatable planning order from approved evidence. It does not incorporate live incident conditions, team availability, safety constraints, technical sequencing, or resource contention. Users remain responsible for operational decisions and may need to change a plan as circumstances evolve.
+
+Figure~\ref{fig:tdrp_method_flow} summarizes the impact-to-priority sequence and exception path. Dependency criticality is derived separately from approved service relationships.
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.96\textwidth]{tdrp-method-flow.pdf}
+\caption{TDRP impact-to-priority processing sequence and exception path.}
+\label{fig:tdrp_method_flow}
+\end{figure}
+
+\section{Dependency Analysis and Explainability}
+\label{sec:method_dependencies}
+
+A dependency is a directed, reviewable relationship from a service to an item that supports delivery. Its record identifies the service and supporting item, relationship type, owner, validation state, and review date. A service may have several dependencies, and one dependency may support multiple services. Masar can display shared dependencies and the services associated with a selected item.
+
+For dependency $x$, inherited criticality is the highest criticality among its directly supported, assessed services. With rank 1 denoting highest criticality, this is the minimum contributing rank. If no assessed service is linked, the dependency remains unclassified. The result lists the contributing services and exposes unresolved or stale relationships. This is a transparent proposed rule for review; it does not measure technical fragility, substitutability, failure probability, or propagation through a graph.
+
+Every service result includes a decision trace: assessment and configuration versions; aggregate and decisive impact ratings; criticality mapping; MTPD threshold crossing; selected RTO mapping and validity check; and comparator attributes used for priority. Dependency results identify their contributing services and relationship records. Changes preserve prior versions and indicate which outputs changed. Explanations are rule steps tied to evidence, not generated rationales, so reviewers can reproduce and challenge the result.
+
+\section{System Architecture and User Workflow}
+\label{sec:method_architecture}
+
+Masar separates presentation, application services, decision logic, governed data, and integration. Role-appropriate web views connect to application services for authorization, validation, workflow, and audit. The decision domain contains the TDRP engine, dependency analysis, priority calculation, and explanation trace. Persistent records include services, versioned assessments, approved configurations, dependencies, results, and audit history. Integration adapters stage organizational service catalogues, BIA files, and asset or supplier records for validation before approval. The diagram is a logical design and does not assert a particular deployed technology stack.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.94\textwidth]{system-architecture.pdf}
+\caption{Logical Masar architecture showing user roles, application and decision layers, governed records, and controlled integration.}
+\label{fig:system_architecture}
+\end{figure}
+
+The anticipated workflow is: configure approved rules; register or import services; complete and review BIA assessments; resolve validation exceptions; approve eligible evidence; execute the versioned rules; and inspect the results and trace. Material changes to a service, assessment, dependency, or policy initiate review and controlled recalculation.
+
+The dashboard is planned around these functional screens:
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Portfolio overview:} services by criticality and priority band, pending reviews, unresolved mappings, overdue assessments, and active configuration version.
+  \item \textbf{Service register and BIA workspace:} searchable service records, time-by-dimension assessments, evidence, validation messages, approval state, and history.
+  \item \textbf{Priority board and service detail:} ranked or tied services, impact timeline, threshold crossing, MTPD, RTO, decision trace, and governing versions.
+  \item \textbf{Dependency explorer:} supporting items, shared relationships, affected services, owners, review status, and inherited criticality rationale.
+  \item \textbf{Configuration, integration, and audit:} approved rule versions, mapping comparisons, import errors, unmatched records, permissions, and change history.
+\end{enumerate}
+
+Values are shown with provenance and status. Derived values are distinguished from manually approved values, and unresolved records are not represented as low priority. The interface does not claim to select or execute a recovery sequence.
+
+\section{Data Integration}
+\label{sec:method_integration}
+
+Integration supports TDRP but is not its main contribution. Controlled file imports or authenticated interfaces may receive service catalogue, asset, supplier, or BIA information where such sources are available. A staging step maps source fields, detects missing or ambiguous mappings and duplicates, and records source and import time. Authorized personnel review exceptions and approve eligible records. Imported BIA ratings remain subject to the same completeness, scale, ownership, and approval checks as manually entered data. Lineage identifies the source of each imported attribute; integration cannot silently alter the rule configuration or bypass the decision logic.
+
+\section{Evaluation Design and Limitations}
+\label{sec:method_evaluation}
+
+Evaluation separates rule correctness from policy suitability and user interpretability. The rule engine is tested against cases with predefined expected outcomes. The system is assessed for deterministic execution, exception handling, version traceability, and the ability to explain results. No successful test alone proves that organizational thresholds are appropriate or that real recovery outcomes will improve.
+
+\begin{table}[!ht]
+\centering
+\caption{Evaluation dimensions and evidence to retain.}
+\label{tab:method_evaluation}
+\small
+\begin{tabularx}{\textwidth}{L{2.6cm}YY}
+\toprule
+\textbf{Dimension} & \textbf{Test} & \textbf{Evidence} \\
+\midrule
+Rule correctness & Threshold boundaries, earliest crossing, criticality mapping, and RTO shorter than MTPD & Expected and actual outputs, test identifiers, configuration and defect log \\
+Exception handling & Missing ratings, invalid periods, unresolved horizon, invalid mappings, and unmatched records & Status, validation messages, and confirmation that unsupported priority is withheld \\
+Consistency & Recalculate identical inputs under the same rule version; change one approved parameter at a time & Repeated outputs and version comparison explaining changes \\
+Dependency treatment & Shared items, multiple services, unassessed services, and stale links & Inherited class, contributing services, and unresolved status \\
+Interpretability & Structured walkthrough to trace a priority to evidence and rules & Review checklist and recorded comprehension issues \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Boundary cases include impact exactly at and just below the threshold, crossings at the first and last periods, no crossing, missing ratings near a possible crossing, and an RTO equal to or longer than MTPD. Dependency tests include shared and unlinked items. If intended users are available, a structured walkthrough can ask them to locate a priority, explain its basis, identify unresolved evidence, inspect a shared dependency, and compare versions. Participant roles, procedure, consent, and data handling should be documented. User feedback complements rather than replaces rule-level tests; findings are reported only after the evaluation is conducted.
+
+The method depends on human judgments and may inherit incomplete or stale assessments and relationships. Ordinal categories and discrete periods limit precision, while the most-severe aggregation may emphasize one impact dimension. The dependency model does not capture all technical structures or propagation, and the comparator excludes operational resource constraints. A controlled or prototype-scale evaluation can test specified behavior and interpretability, but cannot establish performance in real incidents. Reproducibility is supported by retaining assessment, configuration, rule, and test-case versions.
+
+\section{Chapter Summary}
+\label{sec:method_summary}
+
+TDRP provides an explicit path from approved time-dependent impacts to service criticality, MTPD, RTO, and relative priority, with unresolved cases withheld from ranking and explanations linked to evidence. Masar is designed to apply that path through governed records, controlled integration, role-based screens, and audit history. The evaluation plan tests the artifact without conflating consistent rule execution with policy approval or operational effectiveness.

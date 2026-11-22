@@ -2,7 +2,24 @@
 \label{ch:conclusion-future-work}
 
 \section{Conclusion}
+\label{sec:conclusion}
 
+This project addresses the need for a transparent method to translate time-dependent business impact assessments into recovery requirements and relative priorities for business services. It specifies Time-Dependent Recovery Prioritization (TDRP) as the principal methodological contribution and Masar as the web-based decision support system intended to configure, apply, and explain it. The method begins with service-level evidence and connects derived decisions to declared supporting dependencies.
+
+TDRP defines an auditable decision path: validate approved inputs; aggregate ordinal impact ratings under an explicit policy; map impact and time to service criticality; identify the earliest observed crossing of an unacceptable-impact threshold as MTPD; select an approved RTO that is shorter than MTPD; and order eligible services by criticality, MTPD, and RTO. Tied services remain tied, while missing evidence, an unobserved threshold crossing, or an invalid mapping is reported for review rather than replaced by an inferred value. Shared-dependency criticality is derived from the most critical assessed service that the dependency supports, with the contributing relationships visible to reviewers.
+
+Masar is designed to support these rules through governed records, a rule-processing layer, controlled integration, an explanation trace, and task-oriented screens for portfolio monitoring, BIA assessment, priority review, dependency inspection, configuration, and audit. The system is a decision-support artifact, not a replacement for continuity professionals or operational command. A priority is not a recovery schedule, and inherited dependency criticality does not establish technical failure propagation.
+
+The report specifies the method, logical architecture, workflow, dashboard content, and evaluation design. It does not claim measured implementation results or user-study findings that have not been produced. This distinction matters: software can execute an approved rule consistently while the rule itself still requires organizational validation. Likewise, testing a prototype does not establish improved performance during real disruptions.
+
+\section{Limitations}
+\label{sec:conclusion_limitations}
+
+The quality of outputs depends on approved thresholds and mappings, complete and credible BIA judgments, and current service-dependency records. Ordinal scales and discrete assessment periods constrain the precision of comparisons and MTPD. The bounded dependency model does not represent all technical topologies, substitutability, resource constraints, or cascading effects. The proposed evaluation can verify specified behavior and assess interpretability, but cannot alone establish organization-wide or incident-level effectiveness.
 
 \section{Future Work}
+\label{sec:future_work}
 
+Future work should first implement the specified records, rules, validation, explanations, and role-based workflows, then verify them using automated tests for threshold boundaries, missing data, recovery-time constraints, ties, and shared dependencies. The next stage is review with service owners and continuity specialists to approve the impact scales, periods, aggregation policy, criticality mapping, and RTO rules. A pilot using authorized organizational data can then assess workflow fit, traceability, and users' ability to explain the results.
+
+Further work may extend dependency analysis or integrate service catalogues and asset registers, provided imports remain governed and traceable and any propagation logic is separately specified and validated. RPO or minimum service objectives should be added only if organizational requirements justify extending the current scope. Longitudinal or exercise-based evaluation could investigate adoption and decision usefulness; claims about operational benefit would require a suitable study and evidence from use beyond software tests.

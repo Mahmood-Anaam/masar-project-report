@@ -1,0 +1,41 @@
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,shapes.geometric}
+\definecolor{navy}{HTML}{17365D}
+\definecolor{blue}{HTML}{DCEAF7}
+\definecolor{teal}{HTML}{DDEFEA}
+\definecolor{gold}{HTML}{F8EBCB}
+\definecolor{rose}{HTML}{F7E2E1}
+\definecolor{linegray}{HTML}{68788A}
+\tikzset{
+  inputbox/.style={draw=navy!75,fill=white,rounded corners=2pt,minimum height=13mm,text width=28mm,align=center,font=\small,inner sep=5pt},
+  rule/.style={draw=navy,fill=blue,rounded corners=2pt,minimum height=14mm,text width=31mm,align=center,font=\small\bfseries,inner sep=5pt},
+  output/.style={draw=navy,fill=teal,rounded corners=2pt,minimum height=13mm,text width=29mm,align=center,font=\small\bfseries,inner sep=5pt},
+  exception/.style={draw=red!65!black,fill=rose,rounded corners=2pt,text width=32mm,align=center,font=\scriptsize,inner sep=4pt},
+  flow/.style={-{Stealth[length=2.3mm]},draw=linegray,line width=.85pt},
+  note/.style={font=\scriptsize,text=linegray,align=center}
+}
+\begin{document}
+\begin{tikzpicture}[node distance=8mm and 9mm]
+\node[inputbox] (cfg) {Approved policy\\configuration};
+\node[inputbox,right=of cfg] (bia) {Time-based service\\BIA ratings};
+\node[rule,right=of bia] (valid) {Validate inputs\\and approval state};
+\node[rule,right=of valid] (aggregate) {Aggregate impacts\\by period};
+\node[output,below=21mm of aggregate] (criticality) {Service criticality\\and MTPD};
+\node[output,left=of criticality] (rto) {Mapped RTO\\checked against MTPD};
+\node[rule,left=of rto] (priority) {Relative service\\priority with ties};
+\node[inputbox,below=of priority] (trace) {Decision trace\\and dashboard review};
+\node[exception,below=of valid] (review) {Incomplete or invalid evidence\\No final priority; request review};
+
+\draw[flow] (cfg) -- (bia);
+\draw[flow] (bia) -- (valid);
+\draw[flow] (valid) -- (aggregate);
+\draw[flow] (aggregate.south) -- ++(0,-5mm) -| (criticality.north);
+\draw[flow] (criticality.west) -- (rto.east);
+\draw[flow] (rto.west) -- (priority.east);
+\draw[flow] (priority.south) -- (trace.north);
+\draw[flow] (criticality.south) -- ++(0,-7mm) -| (trace.east);
+\draw[flow,red!65!black] (valid.south) -- (review.north);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,69 @@
+\documentclass[tikz,border=7pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,shapes.geometric,calc}
+\definecolor{navy}{HTML}{17365D}
+\definecolor{blue}{HTML}{DCEAF7}
+\definecolor{teal}{HTML}{DDEFEA}
+\definecolor{gold}{HTML}{F8EBCB}
+\definecolor{graybg}{HTML}{F3F5F7}
+\definecolor{linegray}{HTML}{68788A}
+\tikzset{
+  card/.style={draw=navy!70,fill=white,rounded corners=2pt,minimum height=9mm,text width=34mm,align=center,font=\small,inner sep=4pt},
+  core/.style={draw=navy,fill=blue,rounded corners=2pt,minimum height=10mm,text width=38mm,align=center,font=\small\bfseries,inner sep=5pt},
+  band/.style={draw=navy!25,fill=none,rounded corners=3pt,inner sep=6pt},
+  bandtitle/.style={font=\footnotesize\bfseries,text=navy,anchor=west},
+  flow/.style={-{Stealth[length=2.2mm]},draw=linegray,line width=.8pt},
+  bidir/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]},draw=navy!65,line width=.65pt}
+}
+\begin{document}
+\begin{tikzpicture}[node distance=7mm and 7mm]
+% Authorized users
+\node[card] (owner) {\tikz[baseline=-.6ex,scale=.34]{\draw[navy,line width=1.3pt] (0,.1) circle (.22);\draw[navy,line width=1.3pt] (-.42,-.42) arc (210:330:.48);}\quad Service owner};
+\node[card,right=of owner] (analyst) {\tikz[baseline=-.6ex,scale=.34]{\draw[navy,line width=1.3pt] (0,.1) circle (.22);\draw[navy,line width=1.3pt] (-.42,-.42) arc (210:330:.48);}\quad Continuity analyst};
+\node[card,right=of analyst] (leader) {\tikz[baseline=-.6ex,scale=.34]{\draw[navy,line width=1.3pt] (0,.1) circle (.22);\draw[navy,line width=1.3pt] (-.42,-.42) arc (210:330:.48);}\quad Decision-maker};
+
+% Presentation
+\node[card,below=14mm of owner] (dash) {Portfolio dashboard};
+\node[card,right=of dash] (bia) {Service and BIA workspace};
+\node[card,right=of bia] (explore) {Priority and dependency views};
+
+% Application services
+\node[card,below=14mm of dash] (access) {Identity, roles and workflow};
+\node[card,below=14mm of explore] (api) {Application API, validation and audit};
+
+% Decision domain
+\node[core,below=14mm of access] (rules) {TDRP rule engine\\Impact, criticality, MTPD and RTO};
+\node[core,below=14mm of api] (dep) {Dependency analysis\\Priority and explanation trace};
+
+% Governed data
+\node[card,below=14mm of rules] (records) {Services and BIA assessments};
+\node[card,right=of records] (policy) {Versioned policy and recovery mappings};
+\node[card,right=of policy] (history) {Dependencies, results and audit history};
+
+% Controlled integration
+\node[card,below=14mm of records] (catalog) {Service catalogue};
+\node[card,right=of catalog] (biafiles) {Approved BIA records};
+\node[card,right=of biafiles] (assets) {Asset and supplier registers};
+
+% Layer boundaries are transparent so component cards remain in the foreground.
+\node[band,fit=(owner)(leader),label={[bandtitle]north west:AUTHORIZED USERS}] {};
+\node[band,fit=(dash)(explore),label={[bandtitle]north west:PRESENTATION LAYER}] {};
+\node[band,fit=(access)(api),label={[bandtitle]north west:APPLICATION SERVICES}] {};
+\node[band,fill=none,fit=(rules)(dep),label={[bandtitle]north west:DECISION DOMAIN}] {};
+\node[band,fit=(records)(history),label={[bandtitle]north west:GOVERNED DATA}] {};
+\node[band,fill=none,fit=(catalog)(assets),label={[bandtitle]north west:CONTROLLED INTEGRATION}] {};
+
+% Primary request and decision paths
+\foreach \a/\b in {owner/dash,analyst/bia,leader/explore,dash/access,explore/api,access/rules,api/dep} {
+  \draw[flow] (\a.south) -- (\b.north);
+}
+\draw[flow] (rules.east) -- (dep.west);
+\draw[bidir] (rules.south) -- (records.north);
+\draw[bidir] (rules.south east) -- (policy.north west);
+\draw[bidir] (dep.south) -- (history.north);
+\draw[flow] (catalog.north) -- (records.south);
+\draw[flow] (biafiles.north) -- ++(0,4mm) -| (records.south east);
+\draw[flow] (assets.north) -- (history.south);
+\end{tikzpicture}
+\end{document}
