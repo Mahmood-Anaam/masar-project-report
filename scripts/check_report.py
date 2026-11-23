@@ -22,10 +22,16 @@ for path in [ROOT / 'main.tex', ROOT / 'packages.tex', ROOT / 'titlepage.tex',
     text = path.read_text()
     require(not re.search(r'IS\s*59[57]', text), f'Course code in {path.name}')
 
-for name in ('discussion', 'conclusion'):
+for name in ('methodology', 'conclusion'):
     text = (ROOT / f'chapters/{name}.tex').read_text()
     require(not re.search(r'\\(?:\w*cite\w*|nocite)\b', text), f'Citation in {name}')
     require(len(re.findall(r'\\chapter\{', text)) == 1, f'Chapter structure: {name}')
+
+methodology = (ROOT / 'chapters/methodology.tex').read_text()
+opening = methodology.split(r'\section{', 1)[0]
+require(bool(re.search(r'\n\n[A-Z]', opening)), 'Methodology opening paragraph missing')
+sections = re.findall(r'\\section\{([^}]+)\}', methodology)
+require(sections and sections[-1] == 'Chapter Summary', 'Methodology must end with Chapter Summary')
 
 for ext in ('pdf', 'log', 'toc', 'bbl', 'fls'):
     require((build / f'main.{ext}').exists(), f'Missing main.{ext}')
@@ -35,7 +41,7 @@ if errors:
 toc = (build / 'main.toc').read_text()
 chapters = re.findall(r'\\contentsline \{chapter\}\{\\numberline \{(\d+)\}([^}]*)\}\{(\d+)\}', toc)
 require([int(c[0]) for c in chapters] == [1, 2, 3, 4], 'Expected exactly four report chapters')
-required_titles = ['Introduction', 'Literature Review', 'Discussion and Anticipated Apps', 'Conclusion and Future Work']
+required_titles = ['Introduction', 'Literature Review', 'Methodology', 'Conclusion and Future Work']
 require([c[1] for c in chapters] == required_titles, 'Unexpected chapter titles')
 ref = re.search(r'\\contentsline \{chapter\}\{References\}\{(\d+)\}', toc)
 require(ref is not None, 'References missing from contents')

@@ -1,0 +1,27 @@
+{
+  "source_chapters": [
+    "methodology",
+    "conclusion"
+  ],
+  "body_nodes": 83,
+  "native_math_objects": 28,
+  "tables": 3,
+  "figures": 2,
+  "removed_entry_spacer_paragraphs": 19,
+  "unchanged_prefix_nodes": 225,
+  "unchanged_suffix_nodes": 34,
+  "modified_existing_parts": [
+    "word/_rels/document.xml.rels",
+    "word/document.xml",
+    "word/numbering.xml"
+  ],
+  "added_media": [
+    "media/masar-chapter3-1.png",
+    "media/masar-chapter3-2.png"
+  ],
+  "styles_and_section_settings": "preserved",
+  "text_math_and_table_content": "matched source conversion",
+  "outside_scope": "Front matter, cached contents, earlier chapters and references preserved.",
+  "baseline_sha256": "e32ffdd672e09a666c4d5deedc195d2a16833a4aff792c96d650d2c66928ce26",
+  "output_sha256": "d65edf128539a78114a137f01461088a2e1c24425311ba9b7fb8f787cedf5e14"
+}

@@ -1,58 +1,62 @@
 # Final report review
 
-Reviewed on 22 November 2026. Base branch: `main`, starting commit `b12865d`. Working branch: `final`.
+Reviewed on 23 November 2026. Base branch: `main`, starting commit `b12865d`. Working branch: `final`.
 
-## Deliverable and scope
+## Deliverables and scope
 
-The complete report is `docs/reports/masar-final.pdf`. It contains 52 physical PDF pages: the cover, eight preliminary pages, and 43 numbered body/reference pages. The two previously empty chapters are complete. The introduction is unchanged. Changes to the literature review remove two course-stage references without changing its substantive argument or bibliography. The title page, PDF metadata, bilingual abstracts, and symbol list are aligned with the completed report.
+`docs/reports/masar-final.pdf` contains 52 physical pages: the cover, eight preliminary pages, and 43 numbered body/reference pages. Chapter 3 is **Methodology**, with an opening paragraph and a closing **Chapter Summary**. Chapter 4 is **Conclusion and Future Work**. The introduction and bibliography remain unchanged. The earlier literature-review edit only removed two course-stage references.
 
-The report specifies a method and application design. It does not claim that Masar has been implemented, that participants were recruited, or that empirical recovery improvements were measured.
+The research specifies a method and application design. Implementation, practitioner studies, and empirical recovery benefits are not presented as completed work.
 
-## University format checks
+`masar-project-report.docx` contains the same final chapter 3 and 4 text, table contents, equations, and architecture diagrams. The existing Word template is retained. Only the chapter replacement interval and its empty entry spacers are changed; the earlier chapter content, references, front matter, styles, headers, footers, and section settings are preserved.
 
-| Requirement | Evidence in the compiled report |
+## University format and requested structure
+
+| Requirement | Evidence |
 | --- | --- |
-| Title page and abstract | Cover, English abstract on i, Arabic abstract on ii |
-| Introduction | Chapter 1, pages 1–7; existing motivation, scope, problem, importance, objectives |
+| Title and bilingual abstracts | Completed in the LaTeX PDF |
+| Introduction | Chapter 1, pages 1–7 |
 | Literature review: 20–30 pages | Chapter 2, pages 8–27: 20 pages |
-| Discussion and anticipated applications: 5–10 pages | Chapter 3, pages 28–37: 10 pages |
+| Methodology, discussion and anticipated applications: 5–10 pages | Chapter 3, pages 28–37: 10 pages; title updated at the author's request |
 | Conclusion and future work: 2–3 pages | Chapter 4, pages 38–40: 3 pages |
-| References: 20–30 | 29 bibliography entries, pages 41–43 |
-| Only the two requested additional chapters | Four chapters overall; no extra methodology or implementation chapter |
-| No citations in the new chapters | No citation commands in `discussion.tex` or `conclusion.tex` |
-| No course codes in report content | Verified in included LaTeX sources and extracted PDF text |
+| References: 20–30 entries | 29 entries, pages 41–43 |
+| Only two additional chapters | Four chapters overall |
+| No citations in chapters 3 and 4 | Checked in `methodology.tex` and `conclusion.tex` |
+| Methodology opening and summary | Opening before 3.1; final section 3.6 Chapter Summary |
+| No course-stage codes | Checked in included LaTeX sources and PDF text |
 
-## Content coverage
+## Editorial and technical review
 
-| Focus | Report location |
-| --- | --- |
-| Research method and bounded contribution | 3.1 Research Approach |
-| Executable interpretation of continuity concepts | 3.2 Recovery Rules |
-| Temporal impact, ordinal severity, missing evidence | 3.3 Impact Analysis |
-| Candidate versus approved MTPD, RTO validation and capability gaps | 3.4 Recovery Requirements |
-| Criticality, priority groups, ties, and direct dependency inheritance | 3.5 Recovery Prioritization and Dependencies |
-| Evidence provenance and synthetic demonstration | 3.6 Explainability and Worked Example |
-| System architecture, authorization, persistence, internal domain boundaries | 3.7 System Architecture and 3.7.1 Application Components |
-| Versioned entities and controlled integration | 3.8 Information Model and Data Integration |
-| Screen contents, permitted operations, dashboard interpretation | 3.9 Web System and Dashboard |
-| Anticipated applications, prospective evaluation and limitations | 3.10 Anticipated Applications and Evaluation |
-| Contribution, limitations and staged future work | Chapter 4 |
+The chapter now progresses through research design, a single ordered methodological sequence, a worked example, system architecture, evaluation, and summary. Policy validation, impact analysis, recovery requirements, priorities, dependencies, and explanations are grouped under the method rather than scattered across unrelated top-level sections. Architecture, information objects, integration, screens, and anticipated uses follow the method. The conclusion separates the completed contribution, limitations, and future work.
 
-## Production verification
+The impact threshold produces a discrete candidate, not an automatically approved tolerance. The temporal bracket is explicitly conditional on non-decreasing impact; sampled observations cannot exclude an earlier unobserved crossing otherwise. Criticality is derived from approved MTPD, so a refined tolerance requires recalculation. RTO validation remains distinct from demonstrated recovery capability. Candidate analysis and publication use separate approval states. Equal ordering keys remain ties, unresolved services are not classified as low priority, and direct dependency inheritance is not a restoration schedule.
 
-- Rebuilt the Arabic abstract with XeLaTeX and the main report with pdfLaTeX, BibTeX, and latexmk.
-- Ran `scripts/build_report.sh` successfully using the prepared TeX environment; the main build stabilized.
-- Ran `scripts/check_report.py`: all structural, page-range, reference-count, citation, and overflow checks passed.
-- No undefined citations or cross-references, missing glyphs, or overfull boxes in the final main-document log.
-- Inspected rendered pages, including both architecture diagrams, the example table, information model, screen specifications, conclusion, bilingual front matter, and references.
-- Verified that all PDF fonts are embedded and internal PDF destinations point to existing pages.
-- Independently recalculated the synthetic example: A precedes the tied B/C group, D is unresolved, and the platform supporting A/B inherits class 3. This is a check of the illustrative arithmetic, not evaluation of implemented software.
-- Confirmed that the introduction and bibliography are unchanged and `git diff --check` passes.
+The example was checked independently: service A precedes tied services B/C; D remains unresolved. A platform directly supporting A/B inherits class 3, determined by A. Linking unresolved D marks coverage incomplete. The example demonstrates declared rules, not empirical system performance.
 
-## Figures and reproducibility
+## LaTeX production verification
 
-The two architecture figures now use native TikZ sources under `figures/`, with a shared style and icon definition file. The report compiles both directly through `\input`; there are no pre-rendered architecture PDFs or SVGs to become stale. Named component anchors and orthogonal connectors keep relationships explicit. The earlier SVG generator and its exports were removed. The literature-review figures remain unchanged.
+- Main PDF rebuilt with pdfLaTeX, BibTeX, and latexmk; references stabilized.
+- The unchanged Arabic abstract was compiled and reviewed in the preceding report build.
+- `scripts/check_report.py` passes chapter, page-range, bibliography, citation, opening/summary, overflow, missing-glyph, reference-resolution, and TikZ inclusion checks.
+- All 13 revised chapter pages were rendered and visually inspected, including equations, three tables, both diagrams, and chapter transitions.
+- The report has no undefined references/citations or overfull boxes in its final build log.
+- Both architecture figures compile directly from native TikZ, with shared vector icons and short component labels. Their Word copies are 300-dpi renders of the same sources.
+- `git diff --check` passes. PDF fonts are embedded.
 
-After the TikZ conversion, the main report was rebuilt, the architecture pages were rendered and visually inspected, and the structural checks were rerun. Chapter lengths remain 20, 10, and 3 pages; the complete report remains 52 pages. The updated production check also verifies that the LaTeX recorder includes both TikZ source files. No diagram renderer or shell escape is required.
+## Word synchronization and verification
 
-The local TeX installation initially lacked generated format/font-map configuration and some packages. Local setup supplied the missing bibliography style and bidi package and initialized formats and font maps. These environment repairs do not alter the report sources; the repository build script targets a normally configured TeX Live installation with the dependencies listed in the README.
+`scripts/sync_word_chapters.py` converts the two LaTeX sources through Pandoc and merges only their body elements into the existing document. It resolves cross-references from the final LaTeX `.aux`, converts equations into editable Office Math, uses the existing Calibri body and Heading 1–3/Caption styles, and matches the earlier chapter's table style. It creates a separate chapter-numbering instance beginning at 3 without changing previous numbering definitions.
+
+The transfer contains 83 paragraph/table body elements, 28 native math objects, three tables, and two architecture figures. All converted prose and mathematical content is checked before and after formatting; table cell content is checked independently. Nineteen empty paragraphs immediately before chapter 3 were removed as chapter-entry spacers and replaced by the chapter heading's page break. This prevents an extra blank page without editing the preceding literature-summary text.
+
+The prefix and suffix outside the replacement interval are compared using canonical XML. Existing package parts other than `document.xml`, its relationship list, and `numbering.xml` remain byte-identical. Only the two architecture image parts are added. Styles, headers, footers, section geometry, original media, and reference entries remain unchanged. The generated verification manifest is recorded alongside this review.
+
+The isolated revised chapters rendered successfully to 13 pages using the original styles and geometry; every page was inspected. A contextual preview including the preceding literature summary and following references was also rendered to check chapter boundaries and pagination. The local LibreOffice exporter terminates with exit 137 when converting the complete original Word file, and likewise the complete updated file; both direct and ODT fallback were attempted. Therefore whole-file Word pagination has not been certified. The changed chapters and their boundary context were verified through the successful scoped renders.
+
+## Remaining Word front-matter work outside the requested edit
+
+The original Word file contains placeholder text in its English/Arabic abstracts, acknowledgements, and abbreviation instructions, plus cached contents/list fields. These were deliberately preserved under the instruction to edit chapters 3 and 4 only. The entire Word file must not be described as submission-ready until those pre-existing front-matter items are finalized and its fields are refreshed. The delivered LaTeX PDF has completed front matter and current contents.
+
+## Reproducibility
+
+Use a configured TeX Live installation and `scripts/build_report.sh`. For Word synchronization, compile LaTeX first, then run `scripts/sync_word_chapters.py` with a baseline template; Pandoc, lxml and PyMuPDF are required in addition to pdfLaTeX/TikZ. Local temporary TeX format/font-map repairs are environment setup, not repository content. Render and review after any content or layout changes.

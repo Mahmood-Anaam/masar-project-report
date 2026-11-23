@@ -1,0 +1,190 @@
+\chapter{Methodology}
+\label{ch:methodology}
+
+This chapter develops Time-Dependent Recovery Prioritization (TDRP), the method through which Masar connects service impact over time to recovery requirements and explainable priority groups. It specifies the decision rules, demonstrates their behavior, and describes the architecture and user operations needed to apply them. The chapter concludes with an evaluation strategy and a summary of the methodological contribution.
+
+\section{Research Design}
+The research progresses from problem analysis and literature synthesis to specification, design, demonstration, and evaluation planning. TDRP is the research artifact; the web system applies it, and integration supplies its input data. Implementation and empirical evaluation remain subsequent activities.
+
+The unit of analysis is an organizational service at a documented minimum delivery level. Service owners provide impact evidence, continuity specialists define policy, and authorized reviewers approve requirements. The method addresses service-level recovery planning. It does not select recovery procedures, allocate teams, or simulate incident progression.
+
+\section{Recovery Prioritization Method}
+TDRP validates policy and impact evidence, reviews tolerance and recovery requirements, orders services, and classifies supporting resources. The following stages distinguish candidate values from approved requirements.
+
+\subsection{Recovery Rules}
+\label{sec:recovery_rules}
+TDRP translates continuity concepts into an organizational policy, without claiming that a standard prescribes its algorithm. Each approved policy version defines assessment times, dimensions, severity levels, an unacceptable-impact threshold, criticality bands, and recovery mappings. Rules retain identifiers, conditions, outcomes, rationales, and ownership.
+
+Policy validation precedes assessment processing. Times must be positive and strictly increasing, mappings must cover the approved tolerance range, and criticality bands must not overlap. Shorter approved tolerances must not receive less urgent classes or longer mapped recovery targets. Invalid configurations block approval. Policy changes require a new version, recalculation, and review.
+
+\subsection{Impact Analysis}
+\label{sec:impact_analysis}
+For service $s$, the assessment records severity $r_{s,d}(t)$ for each required impact dimension $d$ at every elapsed time $t$ in the ordered set $T$. Ratings include rationales and evidence references. Time starts at service interruption, not incident registration. Ranked assessments must share policy, units, service scope conventions, and severity meanings.
+
+The default aggregation preserves the most severe assessed consequence:
+\begin{equation}
+A_s(t)=\max_{d\in D} r_{s,d}(t).
+\label{eq:impact}
+\end{equation}
+Here $D$ contains the required dimensions, whose descriptions must map to common ordered severity levels. Ordinal ratings are not averaged: a severe consequence cannot be offset by low ratings elsewhere. All dimensions attaining the maximum remain contributing evidence.
+
+The first assessed unacceptable period is identified by
+\begin{equation}
+\widehat{\mathrm{MTPD}}_s=\min\{t\in T:A_s(t)\geq u\},
+\label{eq:mtpd}
+\end{equation}
+where $u$ is the approved unacceptable-impact threshold. This value is a discrete tolerance candidate. Under a non-decreasing impact assumption, a crossing at $t_j$ places onset after the preceding acceptable observation and at or before $t_j$. For a first-period crossing, the lower boundary is interruption. Without that assumption, sampled values cannot exclude an earlier unobserved crossing. Ordinal evidence is not linearly interpolated.
+
+Missing ratings block a decision-ready result rather than becoming zero. A decline in severity prompts review of the rationale; a cumulative-impact policy rejects such a profile until corrected, whereas an explicitly approved non-monotonic profile retains its earliest crossing. If no threshold is reached, the status is \emph{threshold not observed}; no finite MTPD is inferred and no claim of unlimited tolerance is made. Additional assessment times or explicit organizational evidence are then required.
+
+\subsection{Recovery Requirements}
+\label{sec:recovery_requirements}
+The candidate initiates review. The owner confirms the delivery level, and the reviewer checks temporal resolution. A crossing interval too broad for planning requires finer assessment or documented evidence. Approved MTPD and its rationale are stored separately from the candidate. Existing requirements are compared with new evidence, never silently overwritten.
+
+The approved tolerance, rather than the unreviewed crossing time, determines criticality $C_s$ through policy bands; higher classes indicate greater urgency. Refining MTPD therefore requires recalculating the class. A second mapping returns an RTO candidate using this class and approved tolerance. RTO concerns usable service resumption at documented acceptable capacity, not merely component repair.
+
+The acceptance conditions are $0<\mathrm{RTO}_s<\mathrm{MTPD}_s$ and, where a policy specifies a minimum planning margin $b_s>0$, $\mathrm{MTPD}_s-\mathrm{RTO}_s\geq b_s$. These checks enforce the chosen policy; they do not demonstrate that recovery is feasible. A target earlier than the sampled crossing alone is insufficient: the tolerance interpretation must be approved before a result is eligible for publication.
+
+Existing RTOs remain separate requirements and are validated against tolerance and policy. Conflicts display both values for review. Stricter targets require rationale; invalid targets and missing mappings block approval. Achievable recovery time is recorded separately: capability gaps require organizational action, not automatic relaxation of business requirements.
+
+RPO records permissible data loss; MBCO defines minimum acceptable delivery. Both remain contextual requirements, excluded from the outage budget and default ordering key.
+
+\subsection{Service Priorities and Dependencies}
+\label{sec:priority_dependencies}
+Services with approved requirements under one policy are ordered by descending criticality, then ascending RTO and MTPD. Their comparison key is $K_s=(-C_s,\mathrm{RTO}_s,\mathrm{MTPD}_s)$. Equal keys share a priority group; identifiers stabilize display only. Unresolved services enter a review queue, not the ranked list. Policy changes produce separate runs; incompatible policy versions are not merged.
+
+Dependency analysis then associates each service with the resources and other services it directly requires. An edge $s\rightarrow v$ means that service $s$ relies on supporting item $v$. Each relationship records its type, owner, scope, validation date, and relevance to the assessed delivery level. Inherited criticality is $C^{\mathrm{dep}}_v=\max_{s:(s,v)\in E}C_s$, where $E$ contains approved direct relationships. The explanation identifies every service attaining this maximum. Where a linked service is unresolved, the displayed maximum is provisional and explicitly marked as incomplete. An item without assessed supporting relationships remains unclassified.
+
+A service that also supports another service retains its own BIA-derived class separately from its inherited supporting role. Direct relationships are not recursively propagated by this default rule. Reciprocal relationships are flagged for review; they neither cause infinite traversal nor imply a recovery sequence. Shared dependencies are highlighted by listing the services exposed to them, without interpreting a relationship alone as proof that failure will propagate.
+
+Dependency criticality does not alter service ranking or assign resource RTOs. Prerequisites, capacity, substitutes, and lead times require operational analysis. The output is a planning priority, not a restoration schedule.
+
+\subsection{Explainability}
+Every run preserves assessment and policy versions, the selected service set, relationship snapshot, engine version, and creation time. Each result records decisive impact cells, the threshold comparison, tolerance approval, RTO mapping, ordering key, ties, and exceptions. Explanations are generated from this execution trace rather than reconstructed from the final rank. Repeating a run with identical versioned inputs must reproduce the same semantic outputs.
+
+\section{Worked Example}
+\label{sec:worked_example}
+Table~\ref{tab:worked_example} uses synthetic services and hypothetical aggregate severities on a scale from 1 to 5, with $u=4$ and assessment times of 4, 8, and 24 hours. For approved tolerances up to 24 hours, the illustrative bands are $(0,4]$, $(4,8]$, and $(8,24]$, assigned classes 3, 2, and 1. Their RTO candidates are 2, 4, and 12 hours, subject to the validity checks above. Assume, only for demonstration, that independent evidence and reviewer approval establish MTPDs equal to those crossing times. These assumptions are not inferred from the three sampled ratings.
+
+\begin{table}[!htbp]
+\centering
+\caption{Synthetic rule demonstration; all durations are in hours.}
+\label{tab:worked_example}
+\begin{singlespace}\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{Yccc c c c}
+\toprule
+\textbf{Service} & $A(4)$ & $A(8)$ & $A(24)$ & \textbf{MTPD} & \textbf{RTO} & \textbf{Group}\\
+\midrule
+A: urgent requests & 4 & 5 & 5 & 4 & 2 & 1\\
+B: permit processing & 2 & 4 & 5 & 8 & 4 & 2\\
+C: payment reporting & 2 & 4 & 4 & 8 & 4 & 2\\
+D: archive enquiries & 1 & 2 & 3 & --- & --- & Review\\
+\bottomrule
+\end{tabularx}\end{singlespace}
+\end{table}
+
+A precedes B and C because its class is more urgent. B and C remain tied: their different impacts at 24 hours do not alter the declared ordering key. D has no observed crossing and receives no fabricated tolerance or rank. A platform directly supporting A and B inherits class 3, with A identified as the determining service. If D also relies on that platform, the class based on A remains visible but coverage is marked incomplete.
+
+\section{System Architecture}
+\label{sec:system_architecture}
+Masar uses a modular backend and relational persistence (Figure~\ref{fig:system_architecture}). One application deployment coordinates assessment, calculation, approval, and audit consistently. 
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/system-architecture.tex}}
+\caption{System architecture. Solid arrows show application access; dashed arrows show organizational interfaces.}
+\label{fig:system_architecture}
+\end{figure}
+
+An authenticated API mediates browser access through a reverse proxy. The application enforces authorization and calculates results. The database stores versions and results; document storage holds evidence and exports. Identity and catalogue adapters support organizational integration. 
+
+Security is enforced at organizational scope and service ownership boundaries, including exports and evidence access. Assessors cannot approve their own submissions; rule publication and result approval are recorded under accountable roles. Transport encryption, protected credentials, restricted storage, backup restoration checks, and audit retention support trustworthy use. If calculation fails, no partial result is published. During an application outage, a dated, approved export can provide a controlled reference without being presented as current live information.
+
+\subsection{Application Components}
+\label{sec:application_components}
+Figure~\ref{fig:decision_components} expands the backend into internal modules. Application coordination surrounds domain stages for validation, impact, requirements, priorities, dependencies, and explanations. Domain components consume immutable inputs and return results and review conditions without accessing storage or external systems directly.
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/decision-components.tex}}
+\caption{Backend components and the ordered processing stages within the TDRP engine.}
+\label{fig:decision_components}
+\end{figure}
+
+Interfaces separate policy retrieval, assessment storage, identity, and export generation from domain rules. Single responsibility and dependency inversion keep changes to import formats, domain policies, and persistence independent. Rules remain typed, bounded policies rather than arbitrary executable scripts supplied through a configuration screen.
+
+The workflow separates candidate analysis from publication. Candidate runs expose tolerance and requirement exceptions for review. A publication run selects approved assessment, policy, and requirement versions, validates their consistency, and stores results and explanations atomically. Duplicate requests cannot create duplicate publications, and approval fails if its input versions have changed. Corrections create a new run; published results remain immutable.
+
+\subsection{Information Model and Data Integration}
+\label{sec:information_model}
+Table~\ref{tab:data_model} identifies the information needed to reconstruct decisions. Stable service identifiers and versioned records preserve history. Referential and uniqueness constraints prevent orphaned records and duplicate ratings.
+
+\begin{table}[!htbp]
+\centering
+\caption{Principal information objects and traceability relationships.}
+\label{tab:data_model}
+\begin{singlespace}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{L{3.1cm}Y}
+\toprule
+\textbf{Object} & \textbf{Responsibility and relationship}\\
+\midrule
+Service & Organizational scope, owner, delivery level; one service has many assessment versions.\\
+Assessment & Policy version, approval and evidence; one assessment contains many temporal impact ratings.\\
+Policy version & Dimensions, severity definitions, times, threshold, class bands, recovery mappings and approval.\\
+Dependency link & Versioned service-to-support relationship; many services may share one supporting item.\\
+Recovery requirement & Candidate and approved MTPD/RTO, rationale, reviewer and capability-gap status.\\
+Calculation run & Frozen input references, engine version and scope; one run has many service and dependency results.\\
+Result and trace & Values, priority group, rule outcomes and evidence links belonging to one run.\\
+Audit event & Actor, action, affected version and timestamp for changes, approval and publication.\\
+\bottomrule
+\end{tabularx}\end{singlespace}
+\end{table}
+
+Controlled file imports or APIs supply input data. Staged batches retain source identifiers, extraction time, mapping version, and validation outcomes. Duplicate records, inconsistent units, missing owners, and invalid relationships require resolution before approval. Imports cannot bypass review or silently overwrite approved records.
+
+Manual entries and structured files suffice initially. Failed imports preserve approved data; evidence inherits service-level authorization.
+
+\subsection{Web System and Dashboard}
+\label{sec:web_system}
+Table~\ref{tab:screens} specifies screens and operations across registration, assessment, review, calculation, approval, and explanation. Service owners maintain evidence, continuity specialists review requirements, and decision makers inspect approved priorities.
+
+\begin{table}[!htbp]
+\centering
+\caption{Planned screens, information, and permitted operations.}
+\label{tab:screens}
+\begin{singlespace}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{L{3.0cm}YY}
+\toprule
+\textbf{Screen} & \textbf{Information} & \textbf{Operations}\\
+\midrule
+Service register & Owner, scope, delivery level and review date & Create, revise, search and submit services\\
+Impact assessment & Dimension-by-time matrix and supporting evidence & Enter ratings, validate and submit for review\\
+Policy management & Thresholds, bands, mappings and version history & Draft, compare, validate and approve policy\\
+Requirement review & Candidate and approved targets, exceptions and capability gaps & Resolve conflicts, record rationale and approve\\
+Dependencies & Supporting items, linked services and inherited criticality & Maintain links and inspect shared exposure\\
+Priority dashboard & Approved groups, RTO/MTPD, coverage and unresolved assessments & Filter, inspect, compare runs and export\\
+Result explanation & Decisive cells, rule path, versions and approval & Trace evidence and inspect reasons for change\\
+Import and audit & Batch errors, record provenance and accountable actions & Validate staged records and review history\\
+\bottomrule
+\end{tabularx}\end{singlespace}
+\end{table}
+
+The dashboard distinguishes approved results, pending review, and stale evidence. Coverage shows assessed services against the full scope. Views identify policy and run date. Filters preserve priority groups; run comparisons identify changed inputs.
+
+During disruption, users can look up affected services and approved dependencies. This does not simulate incidents or recommend recovery actions. Exports preserve run identifiers, approval status, and unresolved limitations.
+
+Continuity teams can use these views to identify time-sensitive services and resolve inconsistent assessments. Technical teams can relate shared-resource importance to business outcomes. Decision makers can compare policy revisions and direct planning attention. These are anticipated planning applications.
+
+\section{Evaluation Strategy}
+\label{sec:evaluation_strategy}
+Evaluation will distinguish rule correctness from organizational appropriateness. A reference set will contain manually calculated expected outputs for threshold equality, first-period crossings, no crossing, incomplete profiles, conflicting targets, invalid policies, ties, shared dependencies, and services with dual roles. Boundary cases will test values immediately before and at each policy cutoff. Repetition and input-order permutation must preserve outputs, while every published result must retain its input and rule provenance.
+
+Application verification will examine authorization across service scopes, separation of submission and approval, rollback after a failed calculation, duplicate-request handling, import rejection, and stale-version approval prevention. Acceptance requires agreement with all specified reference cases and no unexplained difference between displayed and stored results. Results will be assessed against these conditions before deployment.
+
+Expert walkthroughs will subsequently assess whether the policy represents credible continuity reasoning. Task-based user evaluation will examine whether practitioners can identify why a service is prioritized, recognize incomplete evidence, and distinguish a target from a demonstrated recovery capability. Task completion, interpretation errors, and feedback will be recorded. Participant roles, consent, data handling, and study conditions will be defined before data collection.
+
+\section{Chapter Summary}
+TDRP connects temporal impact, approved tolerance, recovery targets, and priority groups in a traceable process. Direct dependency classification complements service priorities. The system design translates these rules into controlled workflows and inspectable results. The worked example establishes expected behavior, while the evaluation strategy defines the evidence needed to assess implementation and practical use.

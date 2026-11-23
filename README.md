@@ -6,11 +6,12 @@ This repository contains the English LaTeX report, an Arabic abstract, bibliogra
 
 ## Final report
 
-- [Compiled PDF](docs/reports/masar-final.pdf)
+- [Compiled LaTeX PDF](docs/reports/masar-final.pdf)
+- [Word report — chapters 3 and 4 updated](masar-project-report.docx)
 - [Production and content review](docs/review/final-report-review.md)
 - [University guidelines](docs/assets/Guidlines.md)
 
-The four chapters are Introduction, Literature Review, Discussion and Anticipated Apps, and Conclusion and Future Work. The final two chapters contain no bibliographic citations.
+The four chapters are Introduction, Literature Review, Methodology, and Conclusion and Future Work. The final two chapters contain no bibliographic citations.
 
 ## Build
 
@@ -40,3 +41,17 @@ Edit the `.tex` sources and rebuild `main.tex`; no SVG conversion, Inkscape, dra
 ## Validation scope
 
 `scripts/check_report.py` checks chapter structure, page ranges, bibliography size, citation restrictions, course-code removal, missing glyphs, unresolved references, overflow warnings, and direct compilation of the TikZ sources. These are document-production checks, not tests of an implemented Masar system. Review the rendered PDF after changes, particularly tables, diagrams, Arabic text, and page transitions.
+
+## Word chapter synchronization
+
+The Word report retains its original template. Only chapters 3 and 4 are replaced with the final LaTeX content: paragraphs, headings, three tables, two architecture figures, and editable Office Math equations. Existing Calibri body text, heading and caption styles, page geometry, headers, footers, and earlier chapter content are preserved. Empty spacer paragraphs at the chapter 3 entry are replaced by a page break. The architecture images are generated at 300 dpi from the same native TikZ sources used in the PDF.
+
+After compiling LaTeX, run:
+
+```bash
+python3 scripts/sync_word_chapters.py --template /path/to/original-report.docx
+```
+
+Dependencies are Pandoc, pdfLaTeX with the report's TikZ dependencies, PyMuPDF, and lxml. The script checks paragraph, table, and math preservation and verifies that body content outside the replacement interval is unchanged. Conversion intermediates and its verification manifest go under `tmp/word-sync/`.
+
+**Scope of the Word file:** existing front-matter placeholders and cached contents/list fields are outside the requested chapter-only edit. They are retained, so the Word file as a whole still requires those front-matter items to be finalized and fields refreshed before submission. The compiled LaTeX PDF has its completed front matter and updated contents. See the review record for the Word rendering limitation and chapter-level visual checks.
