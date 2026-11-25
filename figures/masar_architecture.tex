@@ -1,0 +1,379 @@
+
+\documentclass[tikz,border=5pt]{standalone}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\usetikzlibrary{
+    positioning,
+    fit,
+    calc,
+    arrows.meta,
+    backgrounds
+}
+
+% ==================================================
+% Visual Palette
+% ==================================================
+
+\definecolor{ink}{HTML}{344054}
+
+\definecolor{clientBorder}{HTML}{64748B}
+\definecolor{clientFill}{HTML}{F1F5F9}
+
+\definecolor{presentationBorder}{HTML}{24799C}
+\definecolor{presentationFill}{HTML}{E1F1F8}
+
+\definecolor{applicationBorder}{HTML}{47845C}
+\definecolor{applicationFill}{HTML}{E5F3E9}
+
+\definecolor{domainBorder}{HTML}{B68A39}
+\definecolor{domainFill}{HTML}{FFF3D9}
+
+\definecolor{infrastructureBorder}{HTML}{8973AD}
+\definecolor{infrastructureFill}{HTML}{EEE8F7}
+
+\definecolor{databaseBorder}{HTML}{AD6D79}
+\definecolor{databaseFill}{HTML}{F9E8EA}
+
+% ==================================================
+% TikZ Styles
+% ==================================================
+
+\tikzset{
+    component/.style={
+        draw,
+        fill=white,
+        rounded corners=2pt,
+        line width=.7pt,
+        minimum height=.85cm,
+        align=center,
+        inner sep=3pt,
+        text=ink,
+        font=\sffamily\footnotesize
+    },
+    fourColumn/.style={
+        component,
+        text width=2.85cm
+    },
+    threeColumn/.style={
+        component,
+        text width=4.0cm
+    },
+    group/.style={
+        draw,
+        rounded corners=4pt,
+        line width=.8pt,
+        inner sep=6pt
+    },
+    heading/.style={
+        anchor=west,
+        font=\sffamily\small\bfseries,
+        inner sep=0pt
+    },
+    flow/.style={
+        -{Latex[length=2mm,width=1.4mm]},
+        draw=ink,
+        line width=.85pt
+    },
+    exchange/.style={
+        {Latex[length=2mm]}-{Latex[length=2mm]},
+        draw=ink,
+        line width=.85pt
+    },
+    implementation/.style={
+        -{Latex[length=2mm]},
+        draw=ink,
+        dashed,
+        line width=.85pt,
+        rounded corners=2pt
+    }
+}
+
+\begin{document}
+
+\begin{tikzpicture}[font=\sffamily\small]
+
+% ==================================================
+% 1. Client Layer
+% ==================================================
+
+\node[heading,text=clientBorder]
+    (clientTitle) at (-6.35,.85)
+    {Client Layer -- Web Application};
+
+\node[fourColumn,draw=clientBorder]
+    (client1) at (-4.95,0)
+    {Policy\\Management};
+
+\node[fourColumn,draw=clientBorder]
+    (client2) at (-1.65,0)
+    {BIA\\Workspace};
+
+\node[fourColumn,draw=clientBorder]
+    (client3) at (1.65,0)
+    {Dependency\\Management};
+
+\node[fourColumn,draw=clientBorder]
+    (client4) at (4.95,0)
+    {Decision\\Dashboard};
+
+% ==================================================
+% 2. Presentation Layer
+% ==================================================
+
+\node[heading,text=presentationBorder]
+    (presentationTitle) at (-6.35,-2.05)
+    {Presentation Layer};
+
+\node[threeColumn,draw=presentationBorder]
+    (api) at (-4.4,-2.85)
+    {API Controllers};
+
+\node[threeColumn,draw=presentationBorder]
+    (requests) at (0,-2.85)
+    {Request Handling};
+
+\node[threeColumn,draw=presentationBorder]
+    (authentication) at (4.4,-2.85)
+    {Authentication};
+
+% ==================================================
+% 3. Application Layer
+% ==================================================
+
+\node[heading,text=applicationBorder]
+    (applicationTitle) at (-6.35,-4.15)
+    {Application Layer};
+
+\node[fourColumn,draw=applicationBorder]
+    (useCases) at (-4.95,-4.95)
+    {Use Case\\Services};
+
+\node[fourColumn,draw=applicationBorder]
+    (workflow) at (-1.65,-4.95)
+    {Workflow\\Orchestration};
+
+\node[fourColumn,draw=applicationBorder]
+    (validation) at (1.65,-4.95)
+    {Authorization\\and Validation};
+
+\node[fourColumn,draw=applicationBorder]
+    (interfaces) at (4.95,-4.95)
+    {Persistence\\Interfaces};
+
+% ==================================================
+% 4. Domain Layer
+% ==================================================
+
+\node[heading,text=domainBorder]
+    (domainTitle) at (-6.35,-6.25)
+    {Domain Layer};
+
+\node[
+    component,
+    draw=domainBorder,
+    text width=3.1cm,
+    minimum height=1.1cm
+] (entities) at (-4.95,-7.15)
+    {Domain Entities\\and Value Objects};
+
+\node[
+    component,
+    draw=domainBorder,
+    text width=6.0cm,
+    minimum height=1.1cm,
+    line width=1pt
+] (tdrp) at (0,-7.15)
+    {
+        \textbf{TDRP Engine}\\[3pt]
+        \scriptsize
+        Impact, Recovery, Priority, Dependencies
+    };
+
+\node[
+    component,
+    draw=domainBorder,
+    text width=3.1cm,
+    minimum height=1.1cm
+] (rules) at (4.95,-7.15)
+    {Decision Rules\\and Constraints};
+
+% ==================================================
+% 5. Infrastructure Layer
+% ==================================================
+
+\node[heading,text=infrastructureBorder]
+    (infrastructureTitle) at (-6.35,-8.55)
+    {Infrastructure Layer};
+
+\node[threeColumn,draw=infrastructureBorder]
+    (repositories) at (-4.4,-9.35)
+    {EF Core / Repositories};
+
+\node[threeColumn,draw=infrastructureBorder]
+    (identity) at (0,-9.35)
+    {Identity Services};
+
+\node[threeColumn,draw=infrastructureBorder]
+    (audit) at (4.4,-9.35)
+    {Audit Persistence};
+
+% ==================================================
+% 6. Database
+% ==================================================
+
+\node[
+    component,
+    draw=databaseBorder,
+    fill=databaseFill,
+    text width=10.0cm,
+    minimum height=1.05cm
+] (database) at (0,-11.35)
+    {
+        \textbf{PostgreSQL Database}\\[3pt]
+        \scriptsize
+        Versioned Assessments, Policies, Results,
+        and Audit Records
+    };
+
+% ==================================================
+% 7. Layer Backgrounds
+% ==================================================
+
+\begin{scope}[on background layer]
+
+    \node[
+        group,
+        draw=clientBorder,
+        fill=clientFill,
+        fit=(clientTitle)(client1)(client2)
+            (client3)(client4)
+    ] (clientGroup) {};
+
+    \node[
+        group,
+        draw=presentationBorder,
+        fill=presentationFill,
+        fit=(presentationTitle)(api)
+            (requests)(authentication)
+    ] (presentationGroup) {};
+
+    \node[
+        group,
+        draw=applicationBorder,
+        fill=applicationFill,
+        fit=(applicationTitle)(useCases)
+            (workflow)(validation)(interfaces)
+    ] (applicationGroup) {};
+
+    \node[
+        group,
+        draw=domainBorder,
+        fill=domainFill,
+        fit=(domainTitle)(entities)(tdrp)(rules)
+    ] (domainGroup) {};
+
+    \node[
+        group,
+        draw=infrastructureBorder,
+        fill=infrastructureFill,
+        fit=(infrastructureTitle)(repositories)
+            (identity)(audit)
+    ] (infrastructureGroup) {};
+
+\end{scope}
+
+% ==================================================
+% 8. Backend Deployment Boundary
+% ==================================================
+
+\node[
+    font=\sffamily\small\bfseries,
+    text=ink
+] (backendTitle) at (0,-1.40)
+    {Masar Backend -- Modular Monolith};
+
+\node[
+    draw=clientBorder,
+    dashed,
+    rounded corners=5pt,
+    line width=.9pt,
+    inner xsep=10pt,
+    inner ysep=7pt,
+    fit=(backendTitle)
+        (presentationGroup)
+        (applicationGroup)
+        (domainGroup)
+        (infrastructureGroup)
+] (backendBoundary) {};
+
+% ==================================================
+% 9. Architectural Relationships
+% ==================================================
+
+% Client-to-server communication
+\draw[exchange]
+    (clientGroup.south) --
+    node[
+        right,
+        font=\sffamily\scriptsize,
+        text=ink
+    ] {HTTPS / REST}
+    (backendBoundary.north);
+
+% Presentation depends on Application
+\draw[flow]
+    (presentationGroup.south) --
+    (applicationGroup.north);
+
+% Application depends on Domain
+\draw[flow]
+    (applicationGroup.south) --
+    (domainGroup.north);
+
+% Infrastructure implements Application interfaces
+\coordinate (interfaceRouteA)
+    at ($(infrastructureGroup.east)+(.18,0)$);
+
+\coordinate (interfaceRouteB)
+    at (interfaceRouteA |- interfaces.east);
+
+\draw[implementation]
+    (infrastructureGroup.east) --
+    (interfaceRouteA) --
+    (interfaceRouteB) --
+    (interfaces.east);
+
+% Infrastructure communicates with the database
+\draw[exchange]
+    (infrastructureGroup.south) --
+    (database.north);
+
+% ==================================================
+% 10. Legend
+% ==================================================
+
+\draw[flow]
+    (-5.3,-12.35) -- (-4.5,-12.35);
+
+\node[
+    anchor=west,
+    font=\sffamily\scriptsize,
+    text=ink
+] at (-4.35,-12.35)
+    {Interaction / dependency};
+
+\draw[implementation]
+    (.7,-12.35) -- (1.5,-12.35);
+
+\node[
+    anchor=west,
+    font=\sffamily\scriptsize,
+    text=ink
+] at (1.65,-12.35)
+    {Interface implementation};
+
+\end{tikzpicture}
+
+\end{document}

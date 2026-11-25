@@ -1,0 +1,573 @@
+
+\documentclass[tikz,border=6pt]{standalone}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\usetikzlibrary{calc,backgrounds}
+
+% ==================================================
+% Color Palette
+% ==================================================
+
+\definecolor{ink}{HTML}{344054}
+
+\definecolor{orgBorder}{HTML}{64748B}
+\definecolor{orgFill}{HTML}{F1F5F9}
+
+\definecolor{policyBorder}{HTML}{24799C}
+\definecolor{policyFill}{HTML}{E1F1F8}
+
+\definecolor{biaBorder}{HTML}{47845C}
+\definecolor{biaFill}{HTML}{E5F3E9}
+
+\definecolor{depBorder}{HTML}{B68A39}
+\definecolor{depFill}{HTML}{FFF3D9}
+
+\definecolor{resultBorder}{HTML}{8973AD}
+\definecolor{resultFill}{HTML}{EEE8F7}
+
+% ==================================================
+% TikZ Styles
+% ==================================================
+
+\tikzset{
+    entity/.style={
+        draw,
+        fill=white,
+        rounded corners=2pt,
+        line width=.75pt,
+        minimum width=3.65cm,
+        minimum height=.82cm,
+        text width=3.35cm,
+        align=center,
+        inner sep=3pt,
+        font=\sffamily\small\bfseries,
+        text=ink
+    },
+    groupbox/.style={
+        rounded corners=4pt,
+        line width=.85pt
+    },
+    heading/.style={
+        font=\sffamily\small\bfseries,
+        align=center,
+        inner sep=2pt
+    },
+    relation/.style={
+        draw=ink,
+        line width=.75pt
+    },
+    association/.style={
+        draw=orgBorder,
+        dashed,
+        line width=.8pt
+    },
+    cardinality/.style={
+        font=\sffamily\scriptsize,
+        text=ink,
+        fill=white,
+        inner sep=1pt
+    },
+    legend/.style={
+        font=\sffamily\scriptsize,
+        text=ink,
+        anchor=west,
+        inner sep=1pt
+    }
+}
+
+\begin{document}
+
+\begin{tikzpicture}[font=\sffamily\small]
+
+% ==================================================
+% 1. Group Backgrounds
+% ==================================================
+
+\begin{scope}[on background layer]
+
+    % Organizational structure
+    \draw[
+        groupbox,
+        draw=orgBorder,
+        fill=orgFill
+    ] (-7.5,-.65) rectangle (7.5,1.35);
+
+    % Policy configuration
+    \draw[
+        groupbox,
+        draw=policyBorder,
+        fill=policyFill
+    ] (-7.5,-8.5) rectangle (-2.9,-2.0);
+
+    % Impact assessment
+    \draw[
+        groupbox,
+        draw=biaBorder,
+        fill=biaFill
+    ] (-2.3,-8.5) rectangle (2.3,-2.0);
+
+    % Dependency mapping
+    \draw[
+        groupbox,
+        draw=depBorder,
+        fill=depFill
+    ] (2.9,-8.5) rectangle (7.5,-2.0);
+
+    % Calculation and decision records
+    \draw[
+        groupbox,
+        draw=resultBorder,
+        fill=resultFill
+    ] (-7.5,-12.8) rectangle (7.5,-9.7);
+
+\end{scope}
+
+% ==================================================
+% 2. Group Headings
+% ==================================================
+
+\node[
+    heading,
+    text=orgBorder
+] at (0,.95)
+    {Organizational Structure};
+
+\node[
+    heading,
+    text=policyBorder
+] at (-5.2,-2.40)
+    {Policy Configuration};
+
+\node[
+    heading,
+    text=biaBorder
+] at (0,-2.40)
+    {Impact Assessment};
+
+\node[
+    heading,
+    text=depBorder
+] at (5.2,-2.40)
+    {Dependency Mapping};
+
+\node[
+    heading,
+    text=resultBorder,
+    anchor=west
+] at (-7.25,-10.05)
+    {Calculation and Decision Records};
+
+% ==================================================
+% 3. Organizational Entities
+% ==================================================
+
+\node[
+    entity,
+    draw=orgBorder
+] (organization) at (-5.2,0)
+    {Organization};
+
+\node[
+    entity,
+    draw=orgBorder
+] (department) at (0,0)
+    {Department};
+
+\node[
+    entity,
+    draw=orgBorder
+] (service) at (5.2,0)
+    {Business Service};
+
+% ==================================================
+% 4. Policy Entities
+% ==================================================
+
+\node[
+    entity,
+    draw=policyBorder
+] (policy) at (-5.2,-3.45)
+    {Policy Version};
+
+\node[
+    entity,
+    draw=policyBorder
+] (dimension) at (-5.2,-4.95)
+    {Impact Dimension};
+
+\node[
+    entity,
+    draw=policyBorder
+] (period) at (-5.2,-6.45)
+    {Assessment Period};
+
+\node[
+    entity,
+    draw=policyBorder
+] (rules) at (-5.2,-7.85)
+    {Thresholds and\\Recovery Rules};
+
+% ==================================================
+% 5. BIA Entities
+% ==================================================
+
+\node[
+    entity,
+    draw=biaBorder
+] (assessment) at (0,-3.45)
+    {BIA Assessment};
+
+\node[
+    entity,
+    draw=biaBorder
+] (score) at (0,-5.70)
+    {Impact Score};
+
+% ==================================================
+% 6. Dependency Entities
+% ==================================================
+
+\node[
+    entity,
+    draw=depBorder
+] (serviceDependency) at (5.2,-3.45)
+    {Service Dependency};
+
+\node[
+    entity,
+    draw=depBorder
+] (dependency) at (5.2,-5.70)
+    {Supporting Dependency};
+
+% ==================================================
+% 7. Calculation Entities
+% ==================================================
+
+\node[
+    entity,
+    draw=resultBorder,
+    minimum width=4.1cm
+] (run) at (0,-10.80)
+    {Calculation Run};
+
+\node[
+    entity,
+    draw=resultBorder
+] (serviceResult) at (-5.2,-12.15)
+    {Service Result};
+
+\node[
+    entity,
+    draw=resultBorder
+] (dependencyResult) at (0,-12.15)
+    {Dependency Result};
+
+\node[
+    entity,
+    draw=resultBorder
+] (trace) at (5.2,-12.15)
+    {Decision Trace};
+
+% ==================================================
+% 8. Organizational Relationships
+% ==================================================
+
+% Organization -- Department
+
+\draw[relation]
+    (organization.east) --
+    (department.west);
+
+\node[cardinality,above]
+    at ($(organization.east)+(.20,0)$) {1};
+
+\node[cardinality,above]
+    at ($(department.west)+(-.20,0)$) {N};
+
+% Department -- Business Service
+
+\draw[relation]
+    (department.east) --
+    (service.west);
+
+\node[cardinality,above]
+    at ($(department.east)+(.20,0)$) {1};
+
+\node[cardinality,above]
+    at ($(service.west)+(-.20,0)$) {N};
+
+% Organization -- Policy Version
+% Dedicated outer-left routing channel
+
+\coordinate (orgPolicyPort)
+    at ($(organization.south)+(-.70,0)$);
+
+\coordinate (policyOrgPort)
+    at ($(policy.west)+(0,.18)$);
+
+\draw[relation]
+    (orgPolicyPort) --
+    ++(0,-.65) --
+    (-7.85,-1.06) |-
+    (policyOrgPort);
+
+\node[cardinality,right]
+    at ($(orgPolicyPort)+(0,-.18)$) {1};
+
+\node[cardinality,above]
+    at ($(policyOrgPort)+(-.25,0)$) {N};
+
+% Business Service -- BIA Assessment
+% Dedicated channel between BIA and dependencies
+
+\coordinate (serviceBiaPort)
+    at ($(service.south)+(-.65,0)$);
+
+\coordinate (biaServicePort)
+    at ($(assessment.east)+(0,.18)$);
+
+\draw[relation]
+    (serviceBiaPort) --
+    ++(0,-.95) -|
+    (2.60,-3.27) --
+    (biaServicePort);
+
+\node[cardinality,left]
+    at ($(serviceBiaPort)+(0,-.18)$) {1};
+
+\node[cardinality,above]
+    at ($(biaServicePort)+(.25,0)$) {N};
+
+% Business Service -- Service Dependency
+% Dedicated outer-right routing channel
+
+\coordinate (serviceDepPort)
+    at ($(service.south)+(.65,0)$);
+
+\coordinate (depServicePort)
+    at ($(serviceDependency.east)+(0,.18)$);
+
+\draw[relation]
+    (serviceDepPort) --
+    ++(0,-.65) --
+    (7.85,-1.06) |-
+    (depServicePort);
+
+\node[cardinality,right]
+    at ($(serviceDepPort)+(0,-.18)$) {1};
+
+\node[cardinality,above]
+    at ($(depServicePort)+(.25,0)$) {N};
+
+% ==================================================
+% 9. Policy Relationships
+% ==================================================
+
+% Policy Version -- BIA Assessment
+
+\draw[relation]
+    (policy.east) --
+    (assessment.west);
+
+\node[cardinality,above]
+    at ($(policy.east)+(.22,0)$) {1};
+
+\node[cardinality,above]
+    at ($(assessment.west)+(-.22,0)$) {N};
+
+% Policy Version -- Impact Dimension
+
+\draw[relation]
+    (policy.south) --
+    (dimension.north);
+
+\node[cardinality,right]
+    at ($(policy.south)+(0,-.16)$) {1};
+
+\node[cardinality,right]
+    at ($(dimension.north)+(0,.16)$) {N};
+
+% Policy Version -- Assessment Period
+% Independent internal-left channel
+
+\coordinate (policyPeriodPort)
+    at ($(policy.west)+(0,-.06)$);
+
+\draw[relation]
+    (policyPeriodPort) --
+    (-7.20,-3.51) |-
+    (period.west);
+
+\node[cardinality,above]
+    at ($(policyPeriodPort)+(-.14,0)$) {1};
+
+\node[cardinality,above]
+    at ($(period.west)+(-.14,0)$) {N};
+
+% Policy Version -- Recovery Rules
+% Separate channel from assessment periods
+
+\coordinate (policyRulePort)
+    at ($(policy.west)+(0,-.25)$);
+
+\draw[relation]
+    (policyRulePort) --
+    (-7.37,-3.70) |-
+    (rules.west);
+
+\node[cardinality,below]
+    at ($(policyRulePort)+(-.14,0)$) {1};
+
+\node[cardinality,above]
+    at ($(rules.west)+(-.14,0)$) {N};
+
+% ==================================================
+% 10. Impact Assessment Relationships
+% ==================================================
+
+% BIA Assessment -- Impact Score
+
+\draw[relation]
+    (assessment.south) --
+    (score.north);
+
+\node[cardinality,right]
+    at ($(assessment.south)+(0,-.20)$) {1};
+
+\node[cardinality,right]
+    at ($(score.north)+(0,.20)$) {N};
+
+% Impact Dimension -- Impact Score
+
+\coordinate (scoreDimensionPort)
+    at ($(score.west)+(0,.20)$);
+
+\draw[relation]
+    (dimension.east) --
+    (-2.60,-4.95) |-
+    (scoreDimensionPort);
+
+\node[cardinality,above]
+    at ($(dimension.east)+(.20,0)$) {1};
+
+\node[cardinality,above]
+    at ($(scoreDimensionPort)+(-.20,0)$) {N};
+
+% Assessment Period -- Impact Score
+
+\coordinate (scorePeriodPort)
+    at ($(score.west)+(0,-.20)$);
+
+\draw[relation]
+    (period.east) --
+    (-2.60,-6.45) |-
+    (scorePeriodPort);
+
+\node[cardinality,below]
+    at ($(period.east)+(.20,0)$) {1};
+
+\node[cardinality,below]
+    at ($(scorePeriodPort)+(-.20,0)$) {N};
+
+% ==================================================
+% 11. Dependency Relationships
+% ==================================================
+
+% Service Dependency -- Supporting Dependency
+
+\draw[relation]
+    (serviceDependency.south) --
+    (dependency.north);
+
+\node[cardinality,right]
+    at ($(serviceDependency.south)+(0,-.20)$) {N};
+
+\node[cardinality,right]
+    at ($(dependency.north)+(0,.20)$) {1};
+
+% ==================================================
+% 12. Versioned Calculation Inputs
+% ==================================================
+
+\coordinate (inputLeft) at (-5.2,-9.05);
+\coordinate (inputCenter) at (0,-9.05);
+\coordinate (inputRight) at (5.2,-9.05);
+
+\draw[association]
+    (-5.2,-8.5) --
+    (inputLeft) --
+    (inputRight) --
+    (5.2,-8.5);
+
+\draw[association]
+    (0,-8.5) --
+    (inputCenter) --
+    (run.north);
+
+\node[
+    font=\sffamily\scriptsize,
+    text=ink,
+    fill=white,
+    inner xsep=5pt,
+    inner ysep=2pt
+] at (inputCenter)
+    {Versioned calculation inputs};
+
+% ==================================================
+% 13. Calculation Result Relationships
+% ==================================================
+
+\coordinate (resultJunction) at (0,-11.47);
+
+\draw[relation]
+    (run.south) --
+    (resultJunction);
+
+\draw[relation]
+    (resultJunction) -|
+    (serviceResult.north);
+
+\draw[relation]
+    (resultJunction) --
+    (dependencyResult.north);
+
+\draw[relation]
+    (resultJunction) -|
+    (trace.north);
+
+\node[cardinality,right]
+    at ($(run.south)+(0,-.12)$) {1};
+
+\node[cardinality,right]
+    at ($(serviceResult.north)+(0,.12)$) {N};
+
+\node[cardinality,right]
+    at ($(dependencyResult.north)+(0,.12)$) {N};
+
+\node[cardinality,right]
+    at ($(trace.north)+(0,.12)$) {N};
+
+% ==================================================
+% 14. Legend
+% ==================================================
+
+\node[legend] at (-7.4,-13.30)
+    {1: One \qquad N: Many};
+
+\draw[relation]
+    (-3.2,-13.30) -- (-2.4,-13.30);
+
+\node[legend] at (-2.25,-13.30)
+    {Entity relationship};
+
+\draw[association]
+    (1.6,-13.30) -- (2.4,-13.30);
+
+\node[legend] at (2.55,-13.30)
+    {Versioned input association};
+
+\end{tikzpicture}
+
+\end{document}

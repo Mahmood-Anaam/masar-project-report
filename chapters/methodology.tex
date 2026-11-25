@@ -1,0 +1,967 @@
+
+\chapter{Methodology}
+\label{ch:methodology}
+
+This chapter presents the proposed methodology for deriving consistent and explainable service recovery priorities from time-dependent business impact assessments. Section~\ref{sec:research_design} outlines the research design, followed by the system requirements in Section~\ref{sec:requirements_analysis}. Section~\ref{sec:tdrp_methodology} describes the proposed Time-Dependent Recovery Prioritization (TDRP) methodology, which constitutes the primary research contribution. Section~\ref{sec:system_architecture} presents the architecture of Masar, the web-based decision support system designed to implement TDRP. The unified data model and data integration approach are discussed in Section~\ref{sec:data_model}, while Section~\ref{sec:web_application} describes the web application and its decision-support capabilities. Section~\ref{sec:evaluation_plan} outlines the planned evaluation, and Section~\ref{sec:methodology_summary} concludes the chapter.
+
+
+
+
+
+\section{Research Design}
+\label{sec:research_design}
+
+The research follows a design science approach in which an identified organizational problem is addressed through the design and evaluation of purposeful artifacts. The proposed solution consists of two complementary artifacts: TDRP, a configurable rule-based methodology for interpreting service-level business impact analysis (BIA) results, and Masar, a web-based decision support system designed to implement the methodology. This distinction separates the decision logic from the software components that manage its inputs and present its outputs.
+
+Figure~\ref{fig:research_process} outlines the research process. The initial stage defines the problem of deriving defensible recovery priorities from the changing impacts of service disruption. Requirements analysis then identifies the information, rules, and system capabilities needed to support this process. The design stage specifies the TDRP methodology and the corresponding system architecture, including policy configuration, impact assessment, recovery-time determination, service dependencies, and traceability. Implementation translates the design into a software prototype, while evaluation examines the correctness and consistency of its results and the usability of its decision-support functions.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=\textheight,
+        keepaspectratio
+    ]{research_process.pdf}
+    \caption{Proposed research design process.}
+    \label{fig:research_process}
+\end{figure}
+
+
+
+The research design emphasizes explicit, reproducible rules rather than automated operational decision-making. Organizational policies determine the applicable assessment periods, impact thresholds, and recovery parameters, while TDRP provides a common procedure for applying those settings to comparable service assessments. The planned evaluation will examine rule correctness, reproducibility, configurability, and the traceability of derived priorities to their underlying assessments. It will also assess whether intended users can understand and interpret the presented results. Masar is therefore positioned as a decision-support tool for business continuity planning, rather than a system for prescribing or executing incident recovery actions.
+
+
+\section{Requirements Analysis}
+\label{sec:requirements_analysis}
+
+The requirements of Masar are derived from the research objectives and the information needed to apply TDRP within an organizational business continuity context. The system must support a common assessment structure while allowing organizations to configure their own impact criteria, assessment periods, and recovery parameters. Its primary users include business continuity managers, service owners, assessment reviewers, system administrators, and authorized decision-makers.
+
+The functional requirements define the capabilities needed to maintain continuity information, apply the proposed methodology, and present its results. The non-functional requirements establish the quality attributes necessary to ensure that these capabilities operate consistently, securely, and transparently. Table~\ref{tab:masar_requirements} summarizes the principal requirements of the proposed system.
+
+\begin{table}[H]
+    \centering
+    \caption{Key functional and non-functional requirements of Masar.}
+    \label{tab:masar_requirements}
+    \small
+    \begin{spacing}{1.0}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\textwidth}{@{}l L{3.2cm} Y@{}}
+        \toprule
+        \textbf{ID} & \textbf{Requirement} & \textbf{Description} \\
+        \midrule
+
+        \multicolumn{3}{@{}l}{\textit{Functional requirements}} \\
+        \addlinespace[2pt]
+
+        FR-01 & Policy configuration &
+        Maintain approved impact criteria, assessment periods,
+        thresholds, and recovery-time mappings. \\
+
+        FR-02 & Service and impact assessment &
+        Maintain business services and capture time-dependent
+        impacts through a unified BIA structure. \\
+
+        FR-03 & Recovery requirements &
+        Apply TDRP rules to derive service criticality,
+        MTPD, and RTO. \\
+
+        FR-04 & Recovery prioritization &
+        Establish relative service recovery priorities
+        from criticality and recovery-time requirements. \\
+
+        FR-05 & Dependency management &
+        Maintain service-dependency relationships and
+        determine the criticality of supporting dependencies. \\
+
+        FR-06 & Decision support &
+        Present recovery priorities, impact assessments,
+        supporting dependencies, and decision explanations
+        through an operational dashboard. \\
+
+        \midrule
+        \multicolumn{3}{@{}l}{\textit{Non-functional requirements}} \\
+        \addlinespace[2pt]
+
+        NFR-01 & Configurability &
+        Accommodate approved organizational policies
+        without modifying the core decision logic. \\
+
+        NFR-02 & Reproducibility &
+        Produce identical results for identical inputs
+        under the same methodology and policy versions. \\
+
+        NFR-03 & Traceability and integrity &
+        Preserve the relationships between derived results,
+        source assessments, and applicable rule versions. \\
+
+        NFR-04 & Security and usability &
+        Restrict access according to user responsibilities
+        and provide clear, understandable interfaces. \\
+
+        \bottomrule
+    \end{tabularx}
+    \end{spacing}
+\end{table}
+
+These requirements establish the boundaries of the proposed
+system. Masar supports the interpretation and presentation of
+continuity information but does not prescribe recovery
+procedures or execute operational recovery decisions.
+The requirements provide the basis for the TDRP specification
+in Section~\ref{sec:tdrp_methodology} and the system architecture
+in Section~\ref{sec:system_architecture}.
+
+
+\section{Proposed TDRP Methodology}
+\label{sec:tdrp_methodology}
+
+Time-Dependent Recovery Prioritization (TDRP) is a
+configurable rule-based methodology that transforms
+service-level business impact assessments into recovery
+requirements and relative recovery priorities. It follows
+a service-centric approach in which the consequences of
+disruption are evaluated across successive time periods
+using organizationally approved impact criteria.
+
+As illustrated in Figure~\ref{fig:tdrp_decision_workflow},
+the methodology separates service-level analysis from
+organization-level analysis. The former evaluates disruption
+impacts and derives service criticality, MTPD, and RTO,
+whereas the latter establishes relative recovery priorities
+and determines the criticality of supporting dependencies.
+The resulting outputs are accompanied by traceable decision
+information linking each result to its underlying assessments
+and applicable policy.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=\textheight,
+        keepaspectratio
+        ]{tdrp_decision_workflow.pdf}
+    \caption{Decision-making workflow of the proposed
+        TDRP methodology.}
+    \label{fig:tdrp_decision_workflow}
+\end{figure}
+
+\subsection{Policy Configuration and Time-Dependent
+Impact Assessment}
+\label{subsec:tdrp_impact_assessment}
+
+TDRP distinguishes between its core decision rules and
+the organizational parameters governing their application.
+An approved policy defines the impact dimensions, ordinal
+severity scale, assessment periods, unacceptable impact
+thresholds, criticality boundaries, and recovery-time
+mappings. These parameters allow the methodology to
+accommodate different organizational requirements without
+altering its underlying computational procedure.
+
+Let \(S\) denote the set of business services, \(D\) the
+set of applicable impact dimensions, and
+\(T=\{t_1,t_2,\ldots,t_n\}\) an ordered set of assessment
+periods, where \(0<t_1<t_2<\cdots<t_n\).
+For each service \(s\in S\), the assessment records an
+impact score \(I_{s,d}(t)\) for every applicable dimension
+\(d\in D\) at each period \(t\in T\). Scores belong to
+a common ordered severity scale defined by the policy.
+
+The overall impact at each assessment period is determined
+using a non-compensatory maximum-impact rule:
+
+\begin{equation}
+    I_s(t)=\max_{d\in D} I_{s,d}(t).
+    \label{eq:tdrp_impact_aggregation}
+\end{equation}
+
+This rule preserves the highest assessed severity without
+allowing lower scores in other dimensions to reduce its
+significance. To accommodate differences in organizational
+tolerance across impact dimensions, the policy assigns
+an unacceptable impact threshold \(\theta_d\) to each
+dimension. The threshold condition is defined as:
+
+\begin{equation}
+    U_s(t)=
+    \begin{cases}
+        1, & \text{if } \exists\,d\in D:
+             I_{s,d}(t)\geq\theta_d,\\
+        0, & \text{otherwise}.
+    \end{cases}
+    \label{eq:tdrp_threshold_condition}
+\end{equation}
+
+Here, \(U_s(t)=1\) indicates that at least one impact
+dimension has reached its unacceptable threshold.
+The maximum-impact score summarizes overall severity,
+whereas the threshold condition determines whether the
+assessed consequences remain tolerable.
+
+Assessments must be complete and approved before entering
+the calculation process. Missing scores are not interpreted
+as negligible impacts. Decreasing impact scores across
+successive periods are flagged for review rather than
+automatically modified, preserving the integrity of the
+original assessment.
+
+
+\subsection{Service Criticality and Recovery-Time Requirements}
+\label{subsec:tdrp_recovery_requirements}
+
+TDRP derives recovery-time requirements from the temporal
+progression of unacceptable disruption impacts. Using the
+threshold condition defined in
+Equation~\eqref{eq:tdrp_threshold_condition}, the earliest
+assessment period at which a service reaches an unacceptable
+impact is determined as:
+
+\begin{equation}
+    t_s^{*} =
+    \min \left\{ t \in T \mid U_s(t)=1 \right\}.
+    \label{eq:tdrp_first_unacceptable_period}
+\end{equation}
+
+When such a period exists, the assessment-based estimate
+of the maximum tolerable period of disruption is defined as
+\(\widehat{\mathrm{MTPD}}_s=t_s^{*}\).
+Because impacts are assessed at discrete time points,
+this estimate represents the first observed unacceptable
+period rather than the exact time at which the threshold
+is crossed. The preceding acceptable assessment period
+is retained to indicate the temporal resolution of the
+estimate.
+
+Service criticality is subsequently derived through an
+organizationally approved classification function:
+
+\begin{equation}
+    C_s =
+    f_{\mathcal{P}}
+    \left(\widehat{\mathrm{MTPD}}_s\right),
+    \label{eq:tdrp_criticality}
+\end{equation}
+
+where \(\mathcal{P}\) denotes the applicable policy and
+\(C_s\) belongs to an ordered set of criticality classes.
+The classification function assigns higher criticality
+to services that reach unacceptable impacts within
+shorter disruption periods.
+
+The recovery time objective is determined through a
+policy-defined recovery-time mapping:
+
+\begin{equation}
+    \mathrm{RTO}_s =
+    g_{\mathcal{P}}
+    \left(\widehat{\mathrm{MTPD}}_s\right),
+    \qquad
+    0 < \mathrm{RTO}_s <
+    \widehat{\mathrm{MTPD}}_s.
+    \label{eq:tdrp_rto}
+\end{equation}
+
+The mapping establishes a recovery target before the
+first observed unacceptable period. Where the target
+exceeds the preceding acceptable assessment period,
+the result is flagged for review because the actual
+threshold crossing may occur earlier than the estimated
+MTPD. The derived RTO represents a business recovery
+requirement rather than a verified recovery capability.
+
+Table~\ref{tab:tdrp_policy_configuration} illustrates
+a possible policy configuration using six assessment
+periods and four criticality classes. The values are
+illustrative organizational parameters rather than
+fixed constants of the methodology.
+
+\begin{table}[H]
+    \centering
+    \caption{Illustrative TDRP policy configuration.}
+    \label{tab:tdrp_policy_configuration}
+
+    \small
+    \setlength{\tabcolsep}{6pt}
+    \renewcommand{\arraystretch}{1.15}
+
+    \begin{spacing}{1.0}
+    \begin{tabularx}{\textwidth}{
+        @{}
+        Y
+        c
+        c
+        c
+        @{}
+    }
+        \toprule
+
+        \textbf{Criticality class} &
+        \textbf{MTPD range (h)} &
+        \textbf{MTPD (h)} &
+        \textbf{RTO (h)} \\
+
+        \midrule
+
+        \multirow{3}{*}{Critical}
+            & \multirow{3}{*}{\((0,8]\)}
+            & 1  & 0.5 \\
+            & & 4  & 1 \\
+            & & 8  & 4 \\
+
+        \addlinespace[3pt]
+
+        High
+            & \((8,24]\)
+            & 24 & 8 \\
+
+        \addlinespace[3pt]
+
+        Medium
+            & \((24,48]\)
+            & 48 & 24 \\
+
+        \addlinespace[3pt]
+
+        Low
+            & \((48,72]\)
+            & 72 & 48 \\
+
+        \bottomrule
+    \end{tabularx}
+    \end{spacing}
+\end{table}
+
+If no unacceptable impact is observed within the assessment
+horizon, the MTPD remains undetermined and no definitive
+criticality class or RTO is assigned. Undefined recovery
+mappings and conflicting recovery requirements are also
+identified for review rather than resolved through
+arbitrary default values. These conditions are retained
+as explicit result statuses to support subsequent
+prioritization and decision traceability.
+
+
+
+\subsection{Recovery Prioritization and Dependency Criticality}
+\label{subsec:tdrp_prioritization}
+
+Following the determination of service criticality and
+recovery-time requirements, TDRP establishes relative
+recovery priorities across comparable business services.
+Only services with complete and approved results under
+a common policy version are eligible for prioritization.
+
+Let \(S_e \subseteq S\) denote the set of eligible services,
+and let \(q(C_s)\) represent the ordinal position of the
+criticality class \(C_s\), where higher values indicate
+greater criticality. Each eligible service is associated
+with a lexicographic ordering key:
+
+\begin{equation}
+    K_s =
+    \left(
+        -q(C_s),
+        \mathrm{RTO}_s,
+        \widehat{\mathrm{MTPD}}_s
+    \right).
+    \label{eq:tdrp_priority_key}
+\end{equation}
+
+Services are ordered lexicographically in ascending
+order of \(K_s\), giving precedence to higher criticality,
+followed by shorter RTO and shorter estimated MTPD.
+This approach preserves the ordering of the recovery
+criteria without introducing additional weighting factors.
+
+Let \(\mathcal{K}=\{K_j \mid j\in S_e\}\) denote the set
+of distinct ordering keys. The relative recovery priority
+of service \(s\) is determined using dense ranking:
+
+\begin{equation}
+    P_s =
+    1 +
+    \left|
+        \left\{
+            k \in \mathcal{K}
+            \mid k <_{\mathrm{lex}} K_s
+        \right\}
+    \right|.
+    \label{eq:tdrp_priority_rank}
+\end{equation}
+
+A lower value of \(P_s\) indicates a higher recovery
+priority. Services with identical ordering keys receive
+the same priority, while services with incomplete or
+undetermined results remain outside the ranked set.
+Table~\ref{tab:tdrp_priority_results} illustrates the
+application of this rule using the policy configuration
+presented in Table~\ref{tab:tdrp_policy_configuration}.
+
+\begin{table}[H]
+    \centering
+    \caption{Illustrative service recovery prioritization results.}
+    \label{tab:tdrp_priority_results}
+
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.2}
+
+    \begin{spacing}{1.0}
+    \begin{tabularx}{\textwidth}{
+        @{} l Y l c c c @{}
+    }
+        \toprule
+
+        \textbf{ID} &
+        \textbf{Business service} &
+        \textbf{Criticality} &
+        \textbf{MTPD (h)} &
+        \textbf{RTO (h)} &
+        \textbf{Priority} \\
+
+        \midrule
+
+        S01 &
+        Digital identity verification &
+        Critical & 4 & 1 & 1 \\
+
+        \addlinespace[3pt]
+
+        S02 &
+        Electronic payment &
+        Critical & 8 & 4 & 2 \\
+
+        \addlinespace[3pt]
+
+        S03 &
+        Document management &
+        High & 24 & 8 & 3 \\
+
+        \bottomrule
+    \end{tabularx}
+    \end{spacing}
+\end{table}
+
+Supporting dependency criticality is determined through
+a service-first inheritance rule. Let \(R\) denote the
+set of supporting dependencies and \(E\subseteq S\times R\)
+the set of approved service-dependency relationships.
+For each dependency \(r\in R\), its supported service
+set is defined as:
+
+\begin{equation}
+    S(r)=\{s\in S \mid (s,r)\in E\}.
+    \label{eq:tdrp_supported_services}
+\end{equation}
+
+Where the supported service set is non-empty and all
+associated criticality classifications are available
+and comparable, the dependency inherits the highest
+criticality among those services:
+
+\begin{equation}
+    C_r =
+    q^{-1}
+    \left(
+        \max_{s\in S(r)} q(C_s)
+    \right).
+    \label{eq:tdrp_dependency_criticality}
+\end{equation}
+
+Dependencies without associated services remain
+unclassified, while those with incomplete or unresolved
+service classifications are flagged for review.
+This prevents missing information from producing
+an understated dependency criticality.
+
+The resulting service priorities and inherited dependency
+classifications provide complementary decision-support
+information. They indicate relative recovery urgency
+and the business importance of supporting dependencies,
+respectively, without prescribing an operational
+recovery sequence or inferring failure propagation.
+
+
+\subsection{Decision Traceability and Exception Handling}
+\label{subsec:tdrp_traceability}
+
+TDRP incorporates decision traceability as an integral
+part of its rule-based procedure. Each calculation run
+retains the versions of the input assessments, applicable
+policy, methodology rules, dependency relationships,
+and service comparison set. The decision trace records
+the impact dimensions and assessment periods that
+triggered unacceptable impact conditions, the applied
+criticality and recovery-time mappings, the ordering
+criteria, and the services contributing to inherited
+dependency criticality.
+
+Approved policy versions are preserved without
+modification. Changes to assessment criteria, thresholds,
+or recovery-time mappings require a new policy version.
+Recalculation under a revised policy produces a new
+set of results without replacing historical records.
+Services assessed under non-equivalent policies are
+excluded from a common ranking unless their assessments
+can be consistently evaluated under a shared policy.
+
+Exceptional conditions are represented explicitly rather
+than resolved through implicit assumptions. Incomplete
+or unapproved assessments are excluded from calculation,
+while assessments that do not reach an unacceptable
+impact threshold retain an undetermined recovery status.
+Missing or invalid recovery-time mappings prevent the
+assignment of a definitive recovery target. Non-monotonic
+impact assessments and recovery targets with insufficient
+temporal evidence are flagged for authorized review.
+
+Where organizational governance permits an adjustment
+to a derived recovery target, the adjustment requires
+documented justification, authorized approval, and
+validation against the applicable recovery constraints.
+The original calculated result is preserved separately
+from the approved adjustment. Any affected recovery
+priorities are recalculated using the approved values,
+with the adjustment retained as part of the decision trace.
+
+These mechanisms support reproducibility, accountability,
+and transparent interpretation of the methodology's
+outputs while preserving the responsibility of authorized
+personnel for continuity planning and recovery decisions.
+
+
+\section{Masar System Architecture}
+\label{sec:system_architecture}
+
+Masar is designed as a web-based decision support system
+that operationalizes the TDRP methodology specified in
+Section~\ref{sec:tdrp_methodology}. Its architecture
+combines a client--server model with a modular monolithic
+backend organized according to Clean Architecture
+principles. This approach separates methodological logic
+from technical implementation details while maintaining
+a manageable deployment structure appropriate to the
+scope of the proposed system.
+
+As illustrated in Figure~\ref{fig:masar_architecture},
+the web application communicates with the backend
+through a REST API over HTTPS. The backend is organized
+into four logical layers:
+
+\begin{itemize}
+    \item \textbf{Presentation Layer:}
+    exposes application capabilities through API endpoints
+    and manages incoming requests, authentication
+    integration, and response formatting.
+
+    \item \textbf{Application Layer:}
+    coordinates use cases, assessment workflows,
+    authorization, input validation, and persistence
+    operations through defined interfaces.
+
+    \item \textbf{Domain Layer:}
+    contains business entities, value objects, domain
+    constraints, and the TDRP Engine responsible for
+    applying the proposed methodological rules.
+
+    \item \textbf{Infrastructure Layer:}
+    implements persistence interfaces, database access,
+    identity services, and audit record storage.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=\textheight,
+        keepaspectratio
+    ]{masar_architecture.pdf}
+    \caption{Layered architecture of the proposed
+        Masar system.}
+    \label{fig:masar_architecture}
+\end{figure}
+
+The backend is divided into functional modules covering
+organization and identity management, policy configuration,
+service management, business impact assessment, TDRP
+calculation, dependency management, decision support,
+and governance. These modules maintain explicit
+responsibilities and communicate through defined
+application contracts while sharing a single deployment
+boundary.
+
+The TDRP Engine constitutes the central domain component.
+It receives validated assessment data, approved policy
+parameters, and relevant dependency relationships,
+and produces recovery requirements, relative priorities,
+dependency classifications, and decision traces.
+Its calculation logic remains independent of database
+access, web interfaces, and infrastructure services.
+This separation supports deterministic execution,
+isolated testing, and controlled methodological evolution.
+
+The proposed implementation uses ASP.NET Core for the
+backend API, Entity Framework Core for persistence,
+and PostgreSQL for relational data storage.
+Dependency inversion allows infrastructure components
+to implement interfaces defined by the application
+layer without introducing technical dependencies
+into the domain. Role-based access control and
+versioned records support the governance and
+traceability requirements established in
+Section~\ref{sec:requirements_analysis}.
+
+The architecture provides a foundation for implementing
+and evaluating TDRP without introducing the operational
+complexity of distributed services. The underlying
+information model is described in
+Section~\ref{sec:data_model}.
+
+
+\section{Unified Data Model and Integration}
+\label{sec:data_model}
+
+Masar adopts a unified relational data model that
+integrates organizational information, business services,
+policy configurations, time-dependent impact assessments,
+supporting dependencies, and TDRP calculation results.
+The model follows a service-centric approach in which
+business services constitute the primary units of
+assessment and recovery prioritization.
+
+Figure~\ref{fig:masar_data_model} presents the conceptual
+data model of the proposed system. Organizational
+structures establish service ownership, while versioned
+policies define the impact dimensions, assessment periods,
+unacceptable impact thresholds, criticality boundaries,
+and recovery-time mappings. Each BIA assessment is
+associated with a business service and a specific policy
+version. Impact scores are recorded for each applicable
+dimension and assessment period, allowing the assessment
+structure to accommodate different policy configurations
+without requiring changes to the underlying database schema.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=\textheight,
+        keepaspectratio
+    ]{masar_data_model.pdf}
+    \caption{Conceptual data model of the proposed
+        Masar system.}
+    \label{fig:masar_data_model}
+\end{figure}
+
+Business services and their supporting dependencies
+are connected through many-to-many relationships,
+allowing shared resources to be represented without
+duplicating dependency records. Each TDRP calculation
+run references the applicable policy version, methodology
+version, selected assessment versions, and dependency
+relationship snapshot. Service recovery results,
+dependency criticality results, and decision traces
+are retained as distinct but related records.
+
+Data integration is achieved through a common assessment
+structure and controlled application interfaces.
+Authorized users maintain service information, impact
+assessments, and dependency relationships through the
+web application. Before calculation, the system validates
+assessment completeness, policy compatibility, approval
+status, and referential integrity. Only eligible records
+are included in the corresponding calculation scope.
+
+Approved assessments, policy versions, and historical
+calculation results are preserved to support reproducibility
+and auditability. Subsequent changes generate new versions
+or calculation records rather than overwriting the
+information underlying previous decisions. Organizational
+access restrictions and audit records further support
+data governance and accountability.
+
+The unified model therefore provides a consistent
+information foundation for applying TDRP and presenting
+its results through the decision-support capabilities
+described in Section~\ref{sec:web_application}.
+
+
+
+\section{Web Application and Decision Support}
+\label{sec:web_application}
+
+Masar is designed to provide a web-based environment
+through which authorized users configure, apply, and
+interpret the TDRP methodology. The application
+integrates policy management, service registration,
+business impact assessment, dependency mapping,
+and decision-support functions within a common
+organizational workspace.
+
+The assessment interface presents impact dimensions
+and assessment periods dynamically according to the
+applicable policy version. Service owners record
+disruption impacts, while authorized reviewers
+validate and approve assessments before calculation.
+This workflow supports consistent data collection
+and separates assessment responsibilities from
+result approval.
+
+The operational dashboard constitutes the primary
+decision-support interface. As illustrated in
+Figure~\ref{fig:decision_support_interaction},
+it presents the methodological outputs through
+complementary views of service recovery priorities,
+time-dependent impact profiles, supporting dependencies,
+and decision explanations. Users can examine service
+criticality, estimated MTPD, RTO, and relative recovery
+priority, together with the assessment and policy
+information underlying each result.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[
+        width=\textwidth,
+        height=\textheight,
+        keepaspectratio
+     ]{decision_support_interaction.pdf}
+    \caption{Decision-support interaction in the
+        proposed Masar system.}
+    \label{fig:decision_support_interaction}
+\end{figure}
+
+Filtering and service-level drill-down functions
+allow users to examine relevant continuity information
+according to organizational units, criticality classes,
+and recovery priorities. Undetermined results,
+unresolved dependencies, and exceptional conditions
+are explicitly identified to prevent incomplete
+information from being interpreted as definitive
+recovery guidance.
+
+During a disruption, authorized personnel can consult
+the established recovery requirements and supporting
+dependencies of affected services. The application
+provides contextual information for human decision-making
+without simulating incidents, prescribing recovery
+procedures, or executing operational recovery actions.
+The effectiveness of these decision-support functions
+will be examined through the evaluation plan presented
+in Section~\ref{sec:evaluation_plan}.
+
+
+\section{Evaluation Plan}
+\label{sec:evaluation_plan}
+
+The proposed evaluation will examine both the
+methodological properties of TDRP and the
+decision-support capabilities of Masar. It will
+combine technical verification, domain expert
+review, and scenario-based user evaluation to
+assess whether the proposed artifacts address
+the research objectives.
+
+\subsection{Technical Verification}
+\label{subsec:technical_verification}
+
+Technical verification will employ controlled
+business continuity scenarios containing predefined
+service assessments, policy configurations, and
+dependency relationships. Expected results will
+be derived independently from the methodological
+specification and compared with the outputs
+generated by Masar.
+
+The test scenarios will cover impact aggregation,
+threshold identification, MTPD estimation,
+RTO determination, recovery prioritization,
+and dependency criticality assignment. Boundary
+conditions, equivalent priorities, incomplete
+assessments, and cases in which unacceptable
+impact thresholds are not reached will also
+be examined.
+
+Reproducibility will be assessed by repeating
+calculations using identical versioned inputs.
+Configurability will be examined by applying
+alternative valid policy configurations without
+modifying the core decision logic. Decision
+traceability will be verified by examining the
+relationships between generated results, source
+assessments, policy versions, and applied rules.
+
+\subsection{User-Based Evaluation}
+\label{subsec:user_based_evaluation}
+
+The user-based evaluation will involve business
+continuity practitioners and representative
+intended users, subject to participant availability.
+Domain experts will review the methodological
+rules and the interpretation of their outputs,
+while participants will perform representative
+tasks involving impact assessment, recovery
+priority interpretation, dependency examination,
+and decision explanation.
+
+Task completion, interpretation accuracy, and
+structured questionnaire responses will be used
+to assess usability, information clarity,
+interpretability, and perceived usefulness.
+Qualitative feedback will complement these
+measures by identifying methodological limitations
+and opportunities for improving the application.
+
+Table~\ref{tab:evaluation_criteria} summarizes
+the planned evaluation criteria and corresponding
+verification methods.
+
+\begin{table}[H]
+    \centering
+    \caption{Planned evaluation criteria and
+        verification methods.}
+    \label{tab:evaluation_criteria}
+    \begingroup
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.12}
+    \begin{spacing}{1.0}
+    \begin{tabularx}{\textwidth}{
+        @{} l
+        L{2.8cm}
+        Y
+        Y @{}
+    }
+        \toprule[1.2pt]
+        \textbf{ID} &
+        \textbf{Criterion} &
+        \textbf{Verification Method} &
+        \textbf{Evaluation Measure} \\
+        \midrule
+
+        \multicolumn{4}{@{}l}{
+            \textbf{Technical Verification}
+        } \\
+        \addlinespace[3pt]
+
+        TV-01 &
+        Rule correctness &
+        Comparison with independently derived
+        expected results. &
+        Expected-result agreement. \\
+        \addlinespace[2pt]
+
+        TV-02 &
+        Consistency and reproducibility &
+        Equivalent-input and repeated
+        calculation tests. &
+        Agreement across equivalent runs. \\
+        \addlinespace[2pt]
+
+        TV-03 &
+        Configurability &
+        Execution under alternative valid
+        policy configurations. &
+        Correct policy-dependent results
+        without rule-code changes. \\
+        \addlinespace[2pt]
+
+        TV-04 &
+        Dependency criticality &
+        Scenarios involving individual and
+        shared dependencies. &
+        Agreement with the specified
+        inheritance rule. \\
+        \addlinespace[2pt]
+
+        TV-05 &
+        Exception handling &
+        Boundary, incomplete-input, and
+        undetermined-result tests. &
+        Correct validation and
+        exception status. \\
+        \addlinespace[2pt]
+
+        TV-06 &
+        Decision traceability &
+        Inspection of calculation records
+        and decision explanations. &
+        Completeness of input and
+        rule references. \\
+
+        \midrule
+        \multicolumn{4}{@{}l}{
+            \textbf{User-Based Evaluation}
+        } \\
+        \addlinespace[3pt]
+
+        UE-01 &
+        Domain appropriateness &
+        Expert review of methodological
+        rules and representative results. &
+        Expert judgments and
+        identified limitations. \\
+        \addlinespace[2pt]
+
+        UE-02 &
+        Usability &
+        Scenario-based tasks and
+        structured questionnaires. &
+        Task completion and
+        usability ratings. \\
+        \addlinespace[2pt]
+
+        UE-03 &
+        Interpretability &
+        Result interpretation and
+        decision explanation tasks. &
+        Interpretation accuracy
+        and clarity ratings. \\
+        \addlinespace[2pt]
+
+        UE-04 &
+        Perceived usefulness &
+        Practitioner feedback on
+        decision-support capabilities. &
+        Usefulness ratings and
+        qualitative feedback. \\
+
+        \bottomrule[1.2pt]
+    \end{tabularx}
+    \end{spacing}
+    \endgroup
+\end{table}
+
+The evaluation will focus on methodological
+correctness, reproducibility, traceability,
+and prototype-level decision support. It will
+not establish improvements in actual incident
+recovery performance, which would require
+operational evidence beyond the scope of
+the proposed evaluation.
+
+
+\section{Chapter Summary}
+\label{sec:methodology_summary}
+
+This chapter presented the proposed Time-Dependent
+Recovery Prioritization (TDRP) methodology and the
+design of Masar as a web-based decision support system
+for business continuity. TDRP establishes a configurable
+and traceable approach to deriving service criticality,
+recovery-time requirements, relative recovery priorities,
+and dependency criticality from time-dependent business
+impact assessments.
+
+The proposed system architecture, unified data model,
+and decision-support interfaces provide the technical
+foundation for implementing the methodology while
+maintaining the separation between decision logic,
+data management, and presentation. The planned evaluation
+combines technical verification and user-based assessment
+to examine methodological correctness, reproducibility,
+configurability, traceability, and practical usefulness.
+
+Together, these elements establish a structured foundation
+for the subsequent implementation and evaluation of the
+proposed artifacts. The following chapter concludes the
+report and outlines directions for future work.

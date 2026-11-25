@@ -9,6 +9,7 @@
 \usepackage{float}             % [H] placement specifier
 \usepackage{caption}
 \usepackage{subcaption}
+\usepackage{svg}
 
 % Tables
 \usepackage{booktabs}
@@ -17,11 +18,23 @@
 \usepackage{multirow}
 \usepackage{tabularx}
 \usepackage{rotating}    % sidewaystable
+
+% TikZ & Architecture Diagramming
 \usepackage{tikz}        % schematic figures
+\usetikzlibrary{positioning, shapes.geometric, arrows.meta, fit, backgrounds, shadows, calc}
+
+% Custom Color Definitions for TikZ Software Architecture Diagrams
+\definecolor{navyblue}{HTML}{1A365D}
+\definecolor{aliceblue}{HTML}{EBF8FF}
+\definecolor{tealblue}{HTML}{2B6CB0}
+\definecolor{softcyan}{HTML}{E6FFFA}
+\definecolor{darkslate}{HTML}{2D3748}
+\definecolor{bordergray}{HTML}{CBD5E0}
 
 % Mathematics
 \usepackage{amsmath}
 \usepackage{amssymb}
+\usepackage{amsfonts}
 \usepackage{nicefrac}    % \nicefrac{1}{320}
 
 % Algorithms & code
@@ -30,6 +43,7 @@
 
 % Colours & hyperlinks
 \usepackage{xcolor}
+
 \usepackage[colorlinks=true,
             linkcolor=black,
             citecolor=blue,
@@ -43,7 +57,6 @@
 
 % Misc
 \usepackage{pdfpages}
-
 \usepackage{enumitem}
 
 % Custom commands

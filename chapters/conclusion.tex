@@ -1,8 +1,118 @@
+
+
 \chapter{Conclusion and Future Work}
-\label{ch:conclusion-future-work}
+\label{ch:conclusion}
+
+This chapter summarizes the research contributions and
+limitations of the proposed TDRP methodology and Masar
+system and outlines directions for their subsequent
+implementation, evaluation, and development.
 
 \section{Conclusion}
+\label{sec:conclusion}
 
+This research addresses the challenge of translating
+time-dependent business impact assessments into
+consistent and explainable recovery priorities.
+Although existing business continuity frameworks
+emphasize impact analysis, recovery requirements,
+and dependency identification, they do not prescribe
+a single computational procedure for integrating
+these elements into recovery-related decision support.
+
+The primary research contribution is Time-Dependent
+Recovery Prioritization (TDRP), a configurable,
+service-centric methodology that applies explicit
+rules to evaluate disruption impacts, estimate the
+maximum tolerable period of disruption (MTPD),
+determine service criticality and recovery time
+objectives (RTOs), and establish relative recovery
+priorities. The methodology also assigns criticality
+to supporting dependencies according to the criticality
+of the services they enable. Separating decision rules
+from organizational policy parameters supports
+consistent calculations while accommodating different
+continuity requirements.
+
+To operationalize TDRP, this research proposes Masar,
+a web-based decision support system that integrates
+policy configuration, business impact assessment,
+dependency management, recovery prioritization, and
+decision-support visualization. Its modular architecture
+and unified relational data model support maintainability,
+reproducibility, and decision traceability through the
+separation of methodological logic from infrastructure
+concerns and the preservation of versioned inputs and
+calculation results.
+
+The anticipated value of the proposed approach lies
+in improving the consistency and transparency of
+recovery-related decisions while preserving professional
+judgment. However, its results depend on assessment
+quality and policy appropriateness. Discrete assessment
+periods limit the temporal precision of MTPD estimation,
+and relative priorities and dependency criticality do
+not constitute an executable recovery schedule or a
+disruption propagation model.
+
+Together, TDRP and Masar establish a methodological
+and architectural foundation for critical service
+recovery prioritization. Their practical effectiveness
+remains subject to implementation, technical verification,
+domain expert review, and user-based evaluation.
 
 \section{Future Work}
+\label{sec:future_work}
 
+Future work will prioritize the implementation and
+evaluation of the proposed artifacts, followed by
+methodological refinement and broader organizational
+validation.
+
+\paragraph{Implementation and Prototype Development.}
+The immediate next step is to implement Masar and
+its TDRP engine as reusable and testable software
+components. Development will emphasize data integrity,
+access control, policy versioning, decision traceability,
+and the integration of assessment and decision-support
+functions.
+
+\paragraph{Methodological and Empirical Evaluation.}
+Controlled scenarios, independently derived expected
+results, domain expert review, and representative
+user tasks will be used to examine methodological
+correctness, consistency, reproducibility, configurability,
+usability, and interpretability. The findings will
+inform iterative refinement of both artifacts.
+
+\paragraph{Methodological Refinement and Sensitivity Analysis.}
+Further research may examine the sensitivity of
+recovery requirements and priorities to assessment
+periods, impact thresholds, criticality boundaries,
+and recovery-time mappings. Alternative aggregation
+rules and approaches to assessment uncertainty may
+also be investigated while preserving interpretability.
+
+\paragraph{Advanced Dependency Analysis.}
+Future extensions may consider multi-level dependencies,
+alternative resources, redundancy, capacity constraints,
+and single points of failure. Modeling cascading
+disruptions and recovery constraints would require
+additional data, analytical rules, and independent
+validation.
+
+\paragraph{Enterprise Integration and System Scalability.}
+Masar may be extended to integrate with enterprise
+service catalogs, configuration management databases,
+and business continuity platforms. Further evaluation
+may examine performance, scalability, interoperability,
+and security under larger organizational workloads.
+
+\paragraph{Operational Validation and Organizational Adoption.}
+Longer-term studies may investigate the applicability
+of TDRP and Masar across organizations with different
+continuity requirements. Business continuity exercises
+and, where feasible, actual disruption records could
+support practical validation, while longitudinal
+studies may examine their contribution to recovery
+performance and organizational resilience.
