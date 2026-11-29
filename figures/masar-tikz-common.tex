@@ -1,0 +1,156 @@
+% ==================================================================
+% Shared palette, styles, and vector icons for the Masar figures.
+% Input by the standalone figure sources in this directory.
+% ==================================================================
+
+\usepackage{amssymb}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usetikzlibrary{
+    positioning, fit, calc, arrows.meta, backgrounds,
+    shapes.geometric, shapes.symbols, decorations.pathmorphing
+}
+
+% ---------------------------- Palette ----------------------------
+\definecolor{ink}{HTML}{2D3748}
+\definecolor{muted}{HTML}{718096}
+\definecolor{navy}{HTML}{1A365D}
+\definecolor{bordergray}{HTML}{CBD5E0}
+
+\definecolor{clientBorder}{HTML}{64748B}
+\definecolor{clientFill}{HTML}{F1F5F9}
+\definecolor{uiBorder}{HTML}{24799C}
+\definecolor{uiFill}{HTML}{E1F1F8}
+\definecolor{appBorder}{HTML}{47845C}
+\definecolor{appFill}{HTML}{E5F3E9}
+\definecolor{engineBorder}{HTML}{B68A39}
+\definecolor{engineFill}{HTML}{FFF3D9}
+\definecolor{dbBorder}{HTML}{AD6D79}
+\definecolor{dbFill}{HTML}{F9E8EA}
+
+\definecolor{critical}{HTML}{C0392B}
+\definecolor{criticalFill}{HTML}{FADBD8}
+\definecolor{high}{HTML}{D68910}
+\definecolor{highFill}{HTML}{FDEBD0}
+\definecolor{medium}{HTML}{B7950B}
+\definecolor{mediumFill}{HTML}{FCF3CF}
+\definecolor{low}{HTML}{2E8B57}
+\definecolor{lowFill}{HTML}{D5F5E3}
+
+% ----------------------------- Styles ----------------------------
+\tikzset{
+    chip/.style={
+        draw, fill=white, rounded corners=3pt, line width=.7pt,
+        align=center, text=ink, font=\footnotesize, inner sep=3pt
+    },
+    panel/.style={
+        draw, rounded corners=5pt, line width=.9pt, inner sep=0pt
+    },
+    layerTitle/.style={
+        anchor=north west, font=\footnotesize\bfseries, inner sep=0pt
+    },
+    flow/.style={
+        -{Latex[length=2.2mm,width=1.6mm]}, draw=ink, line width=1pt
+    },
+    exchange/.style={
+        {Latex[length=2.2mm,width=1.6mm]}-{Latex[length=2.2mm,width=1.6mm]},
+        draw=ink, line width=1pt
+    },
+    smallflow/.style={
+        -{Latex[length=1.8mm,width=1.3mm]}, draw=muted, line width=.8pt
+    }
+}
+
+% ----------------------------- Icons -----------------------------
+% Every icon is drawn around the origin, roughly 0.6 cm square, and
+% takes its colour from the colour named "icc" (set with \colorlet).
+
+\tikzset{
+    pics/user/.style={code={
+        \draw[icc, fill=icc!15, line width=.7pt] (0,.12) circle (.14);
+        \draw[icc, fill=icc!15, line width=.7pt]
+            (-.26,-.27) .. controls (-.26,-.02) and (.26,-.02) .. (.26,-.27) -- cycle;
+    }},
+    pics/database/.style={code={
+        \draw[icc, fill=icc!15, line width=.7pt] (-.24,.2) -- (-.24,-.2)
+            arc (180:360:.24 and .08) -- (.24,.2) arc (0:-180:.24 and .08) -- cycle;
+        \draw[icc, fill=icc!30, line width=.7pt] (0,.2) ellipse (.24 and .08);
+        \draw[icc, line width=.7pt] (-.24,0) arc (180:360:.24 and .08);
+    }},
+    pics/gear/.style={code={
+        \node[star, star points=8, star point ratio=1.22, minimum size=.5cm,
+              inner sep=0pt, draw=icc, fill=icc!20, line width=.7pt] at (0,0) {};
+        \draw[icc, fill=white, line width=.7pt] (0,0) circle (.1);
+    }},
+    pics/chart/.style={code={
+        \draw[icc, line width=.7pt] (-.26,.26) -- (-.26,-.24) -- (.28,-.24);
+        \draw[icc, fill=icc!25, line width=.6pt] (-.16,-.24) rectangle (-.04,-.02);
+        \draw[icc, fill=icc!25, line width=.6pt] (.02,-.24) rectangle (.14,.12);
+        \draw[icc, fill=icc!25, line width=.6pt] (.2,-.24) rectangle (.32,.2);
+    }},
+    pics/document/.style={code={
+        \draw[icc, fill=icc!10, line width=.7pt]
+            (-.2,-.26) rectangle (.2,.26);
+        \draw[icc, line width=.6pt] (-.1,.12) -- (.1,.12);
+        \draw[icc, line width=.6pt] (-.1,.02) -- (.1,.02);
+        \draw[icc, line width=.6pt] (-.1,-.08) -- (.02,-.08);
+        \draw[icc, line width=.9pt] (.0,-.17) -- (.06,-.22) -- (.16,-.1);
+    }},
+    pics/sliders/.style={code={
+        \foreach \y/\x in {.17/-.1,0/.12,-.17/-.02}{
+            \draw[icc, line width=.7pt] (-.25,\y) -- (.25,\y);
+            \draw[icc, fill=white, line width=.7pt] (\x,\y) circle (.06);
+        }
+    }},
+    pics/network/.style={code={
+        \draw[icc, line width=.7pt] (0,.18) -- (-.2,-.15);
+        \draw[icc, line width=.7pt] (0,.18) -- (.2,-.15);
+        \draw[icc, line width=.7pt] (-.2,-.15) -- (.2,-.15);
+        \foreach \p in {(0,.18),(-.2,-.15),(.2,-.15)}{
+            \draw[icc, fill=icc!30, line width=.7pt] \p circle (.075);
+        }
+    }},
+    pics/layers/.style={code={
+        \foreach \y/\f in {-.12/10,0/20,.12/30}{
+            \draw[icc, fill=icc!\f, line width=.7pt]
+                (0,\y+.12) -- (.26,\y) -- (0,\y-.12) -- (-.26,\y) -- cycle;
+        }
+    }},
+    pics/shield/.style={code={
+        \draw[icc, fill=icc!15, line width=.7pt]
+            (0,.26) -- (.22,.18) -- (.22,-.02) .. controls (.22,-.16) and (.08,-.23) .. (0,-.28)
+            .. controls (-.08,-.23) and (-.22,-.16) .. (-.22,-.02) -- (-.22,.18) -- cycle;
+        \draw[icc, line width=.9pt] (-.09,0) -- (-.02,-.08) -- (.1,.08);
+    }},
+    pics/history/.style={code={
+        \draw[icc, fill=icc!10, line width=.7pt] (0,0) circle (.24);
+        \draw[icc, line width=.8pt] (0,.13) -- (0,0) -- (.1,-.07);
+        \draw[icc, line width=.7pt, -{Latex[length=1.2mm]}] (-.22,.1) -- (-.25,.2);
+    }},
+    pics/browser/.style={code={
+        \draw[icc, fill=icc!8, line width=.7pt, rounded corners=1.5pt]
+            (-.28,-.22) rectangle (.28,.22);
+        \draw[icc, line width=.7pt] (-.28,.1) -- (.28,.1);
+        \foreach \x in {-.2,-.12,-.04}{ \fill[icc] (\x,.16) circle (.016); }
+        \draw[icc, fill=icc!25, line width=.5pt] (-.2,-.14) rectangle (-.02,.02);
+        \draw[icc, fill=icc!25, line width=.5pt] (.04,-.14) rectangle (.2,.02);
+    }},
+    pics/clock/.style={code={
+        \draw[icc, line width=.7pt] (0,0) circle (.2);
+        \draw[icc, line width=.7pt] (0,.11) -- (0,0) -- (.08,-.04);
+    }},
+    pics/check/.style={code={
+        \draw[icc, line width=1pt] (-.12,0) -- (-.03,-.1) -- (.14,.1);
+    }},
+    pics/warning/.style={code={
+        \draw[icc, fill=icc!15, line width=.7pt, rounded corners=1pt]
+            (0,.24) -- (.26,-.2) -- (-.26,-.2) -- cycle;
+        \draw[icc, line width=.9pt] (0,.1) -- (0,-.04);
+        \fill[icc] (0,-.12) circle (.025);
+    }}
+}
+
+% Place an icon in a given colour: \icon{colour}{x,y}{name}
+\newcommand{\icon}[3]{{\colorlet{icc}{#1}\pic at (#2) {#3};}}

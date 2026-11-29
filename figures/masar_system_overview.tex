@@ -1,0 +1,95 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{masar-tikz-common}
+
+% \modchip{x}{y-bottom}{colour}{icon}{label}: a module card with an icon on top.
+\newcommand{\modchip}[5]{%
+    \node[chip, draw=#3, minimum width=1.6cm, minimum height=1.28cm,
+          anchor=south] at (#1,#2) {};
+    \icon{#3}{#1,{#2+.93}}{#4}
+    \node[chip, draw=none, fill=none, text width=1.55cm, anchor=south,
+          inner sep=0pt, font=\scriptsize] at (#1,{#2+.07}) {#5};
+}
+
+\begin{document}
+\begin{tikzpicture}[font=\small]
+
+% ---------------------------------------------------------------
+% Users (left)
+% ---------------------------------------------------------------
+\node[panel, draw=clientBorder, fill=clientFill,
+      minimum width=3.1cm, minimum height=7.2cm, anchor=south west]
+      (users) at (0,0) {};
+\node[layerTitle, text=clientBorder] at ($(users.north west)+(.2,-.15)$) {Users};
+
+\foreach \y/\label in {5.7/{Continuity\\manager}, 4.25/{Service\\owner},
+                       2.8/{Assessment\\reviewer}, 1.35/{Decision\\maker}} {
+    \node[chip, draw=clientBorder, minimum width=2.7cm, minimum height=1.15cm,
+          anchor=west] at (.2,\y) {};
+    \icon{clientBorder}{.68,\y}{user}
+    \node[anchor=west, font=\footnotesize, text=ink, align=left, inner sep=0pt]
+          at (1.12,\y) {\label};
+}
+
+% ---------------------------------------------------------------
+% Masar application (centre)
+% ---------------------------------------------------------------
+\node[panel, draw=navy, dashed, minimum width=8.1cm, minimum height=7.2cm,
+      anchor=south west] (app) at (4.1,0) {};
+\icon{navy}{4.55,6.82}{browser}
+\node[anchor=west, font=\small\bfseries, text=navy] at (4.9,6.82) {Masar web application};
+
+% Layer 1: web interface
+\node[panel, draw=uiBorder, fill=uiFill, minimum width=7.7cm, minimum height=1.8cm,
+      anchor=south west] (L1) at (4.3,4.6) {};
+\node[layerTitle, text=uiBorder] at ($(L1.north west)+(.15,-.1)$) {Web interface};
+\modchip{5.2}{4.72}{uiBorder}{chart}{Decision\\dashboard}
+\modchip{6.95}{4.72}{uiBorder}{document}{Assessment\\forms}
+\modchip{8.7}{4.72}{uiBorder}{sliders}{Policy\\settings}
+\modchip{10.45}{4.72}{uiBorder}{network}{Dependency\\views}
+
+% Layer 2: application services
+\node[panel, draw=appBorder, fill=appFill, minimum width=7.7cm, minimum height=1.8cm,
+      anchor=south west] (L2) at (4.3,2.5) {};
+\node[layerTitle, text=appBorder] at ($(L2.north west)+(.15,-.1)$) {Application services};
+\modchip{5.2}{2.62}{appBorder}{layers}{Service\\management}
+\modchip{6.95}{2.62}{appBorder}{document}{Assessment\\workflow}
+\modchip{8.7}{2.62}{appBorder}{shield}{Access\\control}
+\modchip{10.45}{2.62}{appBorder}{history}{Audit and\\versioning}
+
+% Layer 3: domain logic
+\node[panel, draw=engineBorder, fill=engineFill, minimum width=7.7cm, minimum height=2.0cm,
+      anchor=south west] (L3) at (4.3,.2) {};
+\node[layerTitle, text=engineBorder] at ($(L3.north west)+(.15,-.1)$) {Domain logic};
+\node[chip, draw=engineBorder, minimum width=2.2cm, minimum height=1.15cm,
+      anchor=south west] (eng) at (4.45,.32) {};
+\icon{engineBorder}{5.55,1.12}{gear}
+\node[chip, draw=none, fill=none, font=\footnotesize\bfseries, inner sep=0pt, anchor=south]
+      at (5.55,.4) {TDRP engine};
+\foreach \x/\y/\txt in {8.3/1.28/{Service criticality}, 10.55/1.28/{MTPD and RTO},
+                        8.3/.62/{Recovery priority}, 10.55/.62/{Dependency criticality}} {
+    \node[chip, draw=engineBorder, minimum width=2.25cm, minimum height=.52cm,
+          font=\scriptsize] at (\x,\y) {\txt};
+}
+\draw[smallflow, engineBorder] (6.65,.95) -- (7.1,.95);
+
+% Vertical flows between layers
+\draw[flow] (8.15,4.6) -- (8.15,4.3);
+\draw[flow] (8.15,2.5) -- (8.15,2.2);
+
+% ---------------------------------------------------------------
+% Database (right)
+% ---------------------------------------------------------------
+\node[cylinder, shape border rotate=90, aspect=.35, draw=dbBorder, fill=dbFill,
+      line width=.9pt, minimum width=2.1cm, minimum height=2.6cm, anchor=west]
+      (db) at (13.3,3.6) {};
+\node[font=\small\bfseries, text=ink, align=center] at (db.center) {Relational\\database};
+\node[font=\scriptsize, text=muted, align=center, text width=2.4cm] at (14.35,1.75)
+      {Services, assessments, policies, and results};
+
+% Arrows between blocks
+\draw[exchange] (users.east |- 0,3.6) -- node[above, font=\scriptsize, text=muted]{HTTPS}
+                (app.west |- 0,3.6);
+\draw[exchange] (app.east |- 0,3.6) -- (db.west);
+
+\end{tikzpicture}
+\end{document}

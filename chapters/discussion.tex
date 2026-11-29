@@ -1,0 +1,83 @@
+\chapter{Discussion and Anticipated Applications}
+\label{ch:discussion}
+
+This chapter describes the system that this project proposes to build and discusses how it is expected to be used. Section~\ref{sec:disc_overview} presents the anticipated form of Masar, Section~\ref{sec:disc_interface} illustrates its main interface, Section~\ref{sec:disc_applications} outlines its anticipated applications, and Section~\ref{sec:disc_discussion} discusses the expected benefits and limits of the approach.
+
+\section{Anticipated System Overview}
+\label{sec:disc_overview}
+
+Masar is envisioned as a web-based decision support system that continuity staff reach through a browser. Authorized users record business services, their time-dependent impact assessments, and the dependencies that support each service. The system then applies the TDRP rules introduced in Chapter~\ref{ch:introduction} and presents the resulting recovery information on a dashboard.
+
+Figure~\ref{fig:system_overview} shows the expected overall form of the system. Users work through a web interface that offers the dashboard, assessment forms, policy settings, and dependency views. Behind it, application services manage service records, the assessment and approval workflow, access control, and the audit history of changes. The domain logic, the TDRP engine, turns approved assessments into service criticality, MTPD, RTO, recovery priority, and dependency criticality. All records and results are kept in a relational database. Keeping these parts separate means that the recovery rules and organizational settings can change without redesigning the screens or the data store.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{masar_system_overview.pdf}
+    \caption{Anticipated overall form of the Masar system.}
+    \label{fig:system_overview}
+\end{figure}
+
+\section{Anticipated User Interface}
+\label{sec:disc_interface}
+
+The operational dashboard is expected to be the main screen of the system. Figure~\ref{fig:dashboard_mockup} gives a rough mock-up of it, using sample data only. A side menu leads to the main areas of the system: services, assessments, dependencies, and policy settings. Summary cards at the top show how many services have been assessed, how many fall into each criticality class, and how many assessments await review. The central table lists services in recovery-priority order together with their criticality, MTPD, and RTO, and it can be filtered by organizational unit or criticality. Selecting a service opens a side panel that shows the dependencies supporting it, each with its inherited criticality, and a short view of how the assessed impact grows over time.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{masar_dashboard_mockup.pdf}
+    \caption{Mock-up of the anticipated operational dashboard (sample data).}
+    \label{fig:dashboard_mockup}
+\end{figure}
+
+The assessment forms and policy settings are expected to follow the same simple style. Service owners enter impact scores for the time periods defined by their organization, reviewers approve them, and administrators maintain the impact criteria and recovery thresholds. Results that cannot yet be determined, for example because an assessment is incomplete, are shown as such rather than being replaced by default values.
+
+\section{Anticipated Applications}
+\label{sec:disc_applications}
+
+Masar is expected to support the five activities of a continuity programme summarized in Table~\ref{tab:applications}. They follow the order in which an organization would normally use the system, from collecting assessments to consulting the results during a disruption.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Anticipated applications of Masar.}
+    \label{tab:applications}
+    \small
+    \begin{spacing}{1.0}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\textwidth}{@{}L{3.6cm} L{3.4cm} Y@{}}
+        \toprule
+        \textbf{Application} & \textbf{Main users} & \textbf{Expected support} \\
+        \midrule
+        Preparing impact assessments &
+        Service owners, reviewers &
+        Record time-based impacts for each service in one structured place and review them before approval. \\
+        \addlinespace[2pt]
+        Setting recovery priorities &
+        Continuity managers &
+        Obtain criticality, MTPD, RTO, and a ranked list of services from the same approved assessments. \\
+        \addlinespace[2pt]
+        Understanding dependencies &
+        Continuity managers, technical teams &
+        See which supporting dependencies serve each service and how critical they are as a result. \\
+        \addlinespace[2pt]
+        Supporting decisions during a disruption &
+        Decision makers &
+        Consult the recorded priorities and dependencies of the affected services. \\
+        \addlinespace[2pt]
+        Reviewing and reporting &
+        Reviewers, management &
+        Trace each result back to its assessments and to the settings that were in force. \\
+        \bottomrule
+    \end{tabularx}
+    \end{spacing}
+\end{table}
+
+These applications are intended for organizations that manage priority services, such as government entities that follow national continuity guidance \cite{nrcnationalframework,dga2025bcm}, as well as other public and private organizations. Because impact criteria, assessment periods, and recovery thresholds are configurable, each organization can apply its own approved values. Masar is not meant to replace the continuity platforms that organizations already use to hold their assessment data. It is meant to complement them by adding an explicit and inspectable way to derive recovery priorities.
+
+A short scenario shows how the applications fit together. Consider an organization whose services include digital identity verification, electronic payment, and document management. Service owners enter the impact of a disruption to each service at the time periods the organization has defined, and reviewers approve the entries. Masar then lists identity verification first, because its impact becomes unacceptable within four hours, followed by electronic payment and document management, as in the mock-up of Figure~\ref{fig:dashboard_mockup}. When a disruption later affects the network connectivity that all three services use, the continuity manager opens the dependency view and sees that this resource inherits the highest criticality among the services it supports. The decision makers therefore see at once which services are exposed, how urgent their recovery requirements are, and why the shared resource matters. The values in this scenario are illustrative only.
+
+\section{Discussion}
+\label{sec:disc_discussion}
+
+Four benefits are anticipated. First, applying the same rules to every service should give consistent and explainable priorities, because each result can be traced to the assessments behind it. Second, a single shared view of services, priorities, and dependencies should let continuity managers, service owners, and decision makers work from the same information instead of separate documents. Third, configurable settings should allow organizations with different criteria to adopt the system without changing it. Fourth, linking each dependency to the criticality of the services it supports should help technical teams see why a given resource matters to the business.
+
+The approach also has limits. The results depend on the quality of the assessments and on how appropriate the organization's settings are. Because impact is assessed at discrete time points, MTPD is an estimate and not an exact figure. The priority list and dependency criticality are decision-support information, not a recovery schedule, and Masar does not simulate incidents, recommend recovery procedures, or carry out recovery actions. Those remain the responsibility of authorized personnel. Finally, this stage presents the proposed system only, so its usefulness in real incidents has not yet been tested. Building the prototype and evaluating it are the work of the next stage, described in Chapter~\ref{ch:conclusion}.
