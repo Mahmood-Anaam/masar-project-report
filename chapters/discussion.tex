@@ -38,7 +38,7 @@ The assessment forms and system settings are expected to follow the same simple 
 
 Masar is expected to support the five activities of a continuity programme summarized in Table~\ref{tab:applications}. They follow the order in which an organization would normally use the system, from collecting assessments to consulting the results during a disruption.
 
-\begin{table}[!htbp]
+\begin{table}[H]
     \centering
     \caption{Anticipated applications of Masar.}
     \label{tab:applications}
@@ -73,7 +73,7 @@ Masar is expected to support the five activities of a continuity programme summa
     \end{spacing}
 \end{table}
 
-These applications are intended for organizations that manage priority services, such as government entities that follow national continuity guidance \cite{nrcnationalframework,dga2025bcm}, as well as other public and private organizations. Because the system settings are configurable, each organization can apply its own approved values. Masar is not meant to replace the continuity platforms that organizations already use to hold their assessment data. It is meant to complement them by adding an explicit and inspectable way to derive recovery priorities.
+These applications are intended for organizations that manage priority services, such as government entities that follow national continuity guidance, as well as other public and private organizations. Because the system settings are configurable, each organization can apply its own approved values. Masar is not meant to replace the continuity platforms that organizations already use to hold their assessment data. It is meant to complement them by adding an explicit and inspectable way to derive recovery priorities.
 
 A short scenario shows how the applications fit together. Consider an organization whose services include digital identity verification, electronic payment, and document management. Service owners enter the impact of a disruption to each service at the time periods the organization has defined, and continuity managers approve the entries. Masar then lists identity verification first, because its impact becomes unacceptable within four hours, followed by electronic payment and document management, as in the mock-up of Figure~\ref{fig:dashboard_mockup}. When a disruption later affects the network infrastructure that all three services use, the continuity manager opens the technical systems view and sees that this system inherits the highest criticality among the services it supports. The decision makers therefore see at once which services are exposed, how urgent their recovery requirements are, and why the shared system matters. The values in this scenario are illustrative only.
 
