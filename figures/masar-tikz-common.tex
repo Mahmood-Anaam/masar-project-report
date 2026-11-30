@@ -137,6 +137,15 @@
         \draw[icc, fill=icc!25, line width=.5pt] (-.2,-.14) rectangle (-.02,.02);
         \draw[icc, fill=icc!25, line width=.5pt] (.04,-.14) rectangle (.2,.02);
     }},
+    pics/matrix/.style={code={
+        \foreach \i/\f in {0/10,1/25,2/40}{
+            \foreach \j in {0,1,2}{
+                \pgfmathtruncatemacro{\k}{\i+\j}
+                \draw[icc, fill=icc!\the\numexpr10+\k*12\relax, line width=.5pt]
+                    (-.24+\i*.16,-.24+\j*.16) rectangle (-.08+\i*.16,-.08+\j*.16);
+            }
+        }
+    }},
     pics/clock/.style={code={
         \draw[icc, line width=.7pt] (0,0) circle (.2);
         \draw[icc, line width=.7pt] (0,.11) -- (0,0) -- (.08,-.04);
@@ -154,3 +163,32 @@
 
 % Place an icon in a given colour: \icon{colour}{x,y}{name}
 \newcommand{\icon}[3]{{\colorlet{icc}{#1}\pic at (#2) {#3};}}
+
+% Application window with top bar and sidebar.
+% \appframe{active item 1-6}{user label}{address}
+\newcommand{\appframe}[3]{%
+    \node[panel, draw=clientBorder, fill=white, minimum width=15.4cm, minimum height=9.0cm,
+          anchor=south west] at (0,0) {};
+    \fill[clientFill, rounded corners=5pt] (0,8.35) rectangle (15.4,9.0);
+    \fill[clientFill] (0,8.35) rectangle (15.4,8.6);
+    \draw[clientBorder, line width=.5pt] (0,8.35) -- (15.4,8.35);
+    \foreach \c/\x in {critical/.35, high/.62, low/.89}{ \fill[\c!70] (\x,8.675) circle (.09); }
+    \node[draw=clientBorder, fill=white, rounded corners=6pt, minimum width=5.6cm,
+          minimum height=.4cm, font=\scriptsize, text=muted, anchor=west]
+          at (1.4,8.675) {#3};
+    \icon{navy}{12.9,8.675}{user}
+    \node[font=\scriptsize, text=ink, anchor=west] at (13.15,8.675) {#2};
+    \fill[navy] (0,0) -- (0,8.35) -- (3.4,8.35) -- (3.4,0) -- cycle;
+    \node[font=\bfseries\normalsize, text=white, anchor=west] at (.3,7.85) {Masar};
+    \node[font=\scriptsize, text=white!75!navy, anchor=west] at (.3,7.5) {Decision support};
+    \foreach \y/\ic/\txt/\n in {6.7/chart/Dashboard/1, 5.85/layers/Services/2,
+                                5.0/document/Assessments/3, 4.15/database/{Technical systems}/4,
+                                3.3/matrix/{Risk matrix}/5, 2.45/sliders/{System settings}/6} {
+        \ifnum\n=#1
+            \fill[uiBorder, rounded corners=3pt] (.12,\y-.36) rectangle (3.28,\y+.36);
+        \fi
+        \fill[white, rounded corners=3pt] (.3,\y-.25) rectangle (.8,\y+.25);
+        \icon{navy}{.55,\y}{\ic}
+        \node[font=\footnotesize, text=white, anchor=west] at (1.0,\y) {\txt};
+    }
+}
