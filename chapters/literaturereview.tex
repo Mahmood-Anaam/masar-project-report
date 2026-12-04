@@ -128,20 +128,6 @@ A relative priority is not an operational recovery schedule. Scheduling requires
 
 Rule-based prioritization offers advantages for the present project. It can be inspected, tested against examples, and changed when an organization approves new criteria. The same inputs processed under the same configuration should produce the same result. However, consistency alone is not evidence that the policy is appropriate. Thresholds, mappings, and tie-breaking rules require review by continuity specialists and service owners.
 
-\subsection{The TDRP Reasoning Flow}
-\label{sec:lr_tdrp_flow}
-
-Figure~\ref{fig:tdrp_workflow} summarizes the proposed reasoning boundary. Organizational configuration defines impact dimensions, assessment periods, thresholds, and recovery mappings. Service owners provide assessment evidence for successive periods. Declared rules derive criticality, MTPD, and RTO; the resulting values then determine relative priorities. The result includes both the output and the rule path that produced it.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{tdrp-workflow.pdf}
-    \caption{Conceptual flow of the Time-Dependent Recovery Prioritization methodology.}
-    \label{fig:tdrp_workflow}
-\end{figure}
-
-Explainability is necessary because recovery requirements affect plans, resources, and accountability. A result should show the decisive impact level and time period, the applicable threshold, the recovery mapping, and any tie-breaking rule. This enables a reviewer to distinguish a correctly executed rule from an appropriate organizational decision. It also supports controlled scenario analysis: when a configuration changes, the system can show why outputs changed rather than only replacing the previous ranking.
-
 \section{Dependency Modeling and Supporting-Resource Criticality}
 \label{sec:lr_dependencies}
 
