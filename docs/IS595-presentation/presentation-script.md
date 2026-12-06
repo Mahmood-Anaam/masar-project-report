@@ -35,7 +35,7 @@ Deck: `Masar-IS595-Presentation.pptx` (25 slides). The same wording is stored in
 | 24 | Conclusion and next stage | 1:00 | 105 |
 | 25 | Questions | Q&A | 53 |
 
-Speaking time is about 25 minutes (2731 words at roughly 130 words per minute), leaving about 5 minutes for questions in a 30-minute slot.
+The script is 2,731 words, about 21 minutes at roughly 130 words per minute. Pauses, slide changes and gestures bring it to the planned 25 minutes, leaving about 5 minutes for questions in a 30-minute slot.
 
 ## Delivery notes
 
