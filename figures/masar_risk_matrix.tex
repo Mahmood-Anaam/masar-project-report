@@ -1,0 +1,51 @@
+\documentclass[tikz,border=4pt]{standalone}
+\input{masar-tikz-common}
+
+\definecolor{sev1}{HTML}{1E7B4B}\definecolor{sev1f}{HTML}{D4EDDF}
+\definecolor{sev2}{HTML}{7CB342}\definecolor{sev2f}{HTML}{E6F2D5}
+\definecolor{sev3}{HTML}{F2C830}\definecolor{sev3f}{HTML}{FDF3C4}
+\definecolor{sev4}{HTML}{F0952B}\definecolor{sev4f}{HTML}{FCE3C5}
+\definecolor{sev5}{HTML}{D0453A}\definecolor{sev5f}{HTML}{F7D4D0}
+
+\hyphenpenalty=10000 \tolerance=9999
+\begin{document}
+\begin{tikzpicture}[font=\small]
+
+\appframe{5}{Continuity manager}{masar.example.org/risk-matrix}
+
+\node[font=\footnotesize\bfseries, text=ink, anchor=west] at (3.65,7.95) {Risk matrix};
+\node[font=\scriptsize, text=muted, anchor=west] at (3.65,7.55)
+      {Impact criteria that service owners use to rate the impact of a disruption to their services};
+
+% header
+\node[font=\scriptsize\bfseries, text=ink, anchor=west] at (3.75,6.95) {Impact};
+\foreach \i/\txt/\tc in {0/{Very low}/white, 1/{Low}/ink, 2/{Medium}/ink, 3/{High}/white, 4/{Very high}/white} {
+    \pgfmathsetmacro{\x}{5.55+\i*1.91}
+    \pgfmathtruncatemacro{\k}{\i+1}
+    \fill[sev\k] (\x+.03,6.65) rectangle (\x+1.88,7.25);
+    \node[font=\scriptsize\bfseries, text=\tc] at (\x+.955,6.95) {\txt};
+}
+
+% rows
+\foreach \r/\cat/\a/\b/\c/\d/\e in {
+    0/{Service delivery}/{Minor delay}/{Short interruption}/{Partial outage}/{Major outage}/{Total stoppage},
+    1/{Financial}/{Under 1\% of budget}/{1 to 3\%}/{3 to 5\%}/{5 to 10\%}/{Over 10\%},
+    2/{Legal and regulatory}/{No impact}/{Minor notice}/{Formal warning}/{Penalties}/{Legal action},
+    3/{Reputation}/{Unnoticed}/{Few complaints}/{Public concern}/{Media attention}/{Loss of trust}} {
+    \pgfmathsetmacro{\y}{6.6-\r*1.35}
+    \fill[clientFill] (3.65,\y-1.32) rectangle (5.52,\y-.03);
+    \node[font=\scriptsize\bfseries, text=ink, anchor=west, text width=1.75cm, align=left]
+          at (3.75,\y-.675) {\cat};
+    \foreach \i/\t in {0/\a, 1/\b, 2/\c, 3/\d, 4/\e} {
+        \pgfmathsetmacro{\x}{5.55+\i*1.91}
+        \pgfmathtruncatemacro{\k}{\i+1}
+        \fill[sev\k f] (\x+.03,\y-1.32) rectangle (\x+1.88,\y-.03);
+        \node[font=\scriptsize, text=ink, text width=1.65cm, align=center]
+              at (\x+.955,\y-.675) {\t};
+    }
+}
+
+\node[font=\scriptsize, text=muted, anchor=west] at (3.65,.7) {Illustrative sample data.};
+
+\end{tikzpicture}
+\end{document}
