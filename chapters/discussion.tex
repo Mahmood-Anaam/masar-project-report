@@ -1,14 +1,14 @@
-\chapter{Discussion and Anticipated Applications}
+\chapter{Discussion and Anticipated Apps}
 \label{ch:discussion}
 
-This chapter describes the system that the project proposes to build, the data it will use, its expected screens and applications, how the proposal will be evaluated, and the contribution and limits of the approach.
+This chapter describes the system we plan to build, the data it will use, its expected screens and applications, how the proposal will be evaluated, and the strengths and limits of the approach.
 
-\section{System Overview}
+\section{Anticipated System Overview}
 \label{sec:disc_overview}
 
-Masar is envisioned as a web-based decision support system. Service owners record the time-dependent impact of a disruption to their business services and the technical systems that support each service (the supporting dependencies discussed in the previous chapters). The system applies the TDRP rules introduced in Chapter~\ref{ch:introduction} and presents the resulting recovery information on a dashboard. An administrator in each organization defines the system settings, namely the impact criteria, assessment periods, thresholds, and recovery rules, so that the same system can serve organizations with different requirements.
+Masar is planned as a web-based decision support system. In it, service owners record how the impact of a disruption to their business services changes over time, along with the technical systems behind each service (the supporting dependencies discussed in earlier chapters). The system then applies the TDRP rules introduced in Chapter~\ref{ch:introduction} and shows the recovery information that results on a dashboard. Each organization has an administrator who sets up the system settings, that is, the impact criteria, assessment periods, thresholds, and recovery rules, which means one system can serve organizations whose requirements differ.
 
-Figure~\ref{fig:tdrp_workflow} summarizes how TDRP turns assessment evidence into recovery priorities. The organization configures its settings, service owners provide assessment evidence for successive periods, declared rules derive criticality, MTPD, and RTO from that evidence, and these values determine the relative priorities. Every result is shown with the rule path that produced it: the decisive impact level and period, the applicable threshold, the recovery mapping, and any tie-breaking rule. This enables a reviewer to distinguish a correctly executed rule from an appropriate organizational decision, and it lets Masar show why outputs changed when the settings change, instead of only replacing the previous ranking.
+Figure~\ref{fig:tdrp_workflow} gives an overview of how TDRP moves from assessment evidence to recovery priorities. The organization sets its configuration, service owners supply assessment evidence for each period in turn, stated rules use that evidence to work out criticality, MTPD, and RTO, and these values then fix the relative priorities. Each result appears together with the chain of rules that led to it, meaning the impact level and period that decided it, the threshold applied, the recovery mapping, and any rule used to break a tie. A reviewer can therefore tell whether a rule was simply applied correctly or whether the organization's decision itself was sound, and when the settings are changed Masar can explain why the outputs moved instead of just overwriting the old ranking.
 
 \begin{figure}[H]
     \centering
@@ -17,7 +17,7 @@ Figure~\ref{fig:tdrp_workflow} summarizes how TDRP turns assessment evidence int
     \label{fig:tdrp_workflow}
 \end{figure}
 
-Explainability is necessary because recovery requirements affect plans, resources, and accountability. A result should show the decisive impact level and time period, the applicable threshold, the recovery mapping, and any tie-breaking rule. This enables a reviewer to distinguish a correctly executed rule from an appropriate organizational decision. It also supports controlled scenario analysis: when the settings change, Masar can show why outputs changed instead of only replacing the previous ranking.
+Explainability is necessary because recovery requirements affect plans, resources, and accountability. Each result needs to show which impact level and time period decided it, which threshold was applied, the recovery mapping used, and any tie-breaking rule. This enables a reviewer to distinguish a correctly executed rule from an appropriate organizational decision. It also makes controlled scenario analysis possible, because when the settings are changed Masar can explain why the outputs changed and not simply replace the old ranking.
 
 \section{Data Sources}
 \label{sec:disc_data}
@@ -33,34 +33,26 @@ Masar does not create the facts it works with, so its priorities are only as sou
     \renewcommand{\arraystretch}{1.15}
     \begin{tabularx}{\textwidth}{@{}L{4.2cm} L{5.2cm} Y@{}}
         \toprule
-        \textbf{Data} & \textbf{Source} & \textbf{Provided and approved by} \\
-        \midrule
-        System settings (impact criteria, periods, thresholds, recovery mappings) &
-        The organization's approved risk and BIA criteria, or the criteria that national guidance asks it to define &
-        Entered by the administrator; approved by continuity management \\
-        \addlinespace[2pt]
-        Business services &
-        The organization's service catalogue or BIA register &
-        Administrator or continuity manager \\
-        \addlinespace[2pt]
-        Impact assessments &
-        BIA workshops, interviews, or questionnaires with service owners &
-        Entered by service owners; approved by continuity managers \\
-        \addlinespace[2pt]
-        Technical systems and their links to services &
-        The organization's application and infrastructure inventory, and technical teams &
-        Entered by service owners and technical teams; confirmed by continuity managers \\
-        \bottomrule
+\textbf{Data} & \textbf{Source} & \textbf{Provided and approved by} \\
+\midrule
+System settings (impact criteria, periods, thresholds, recovery mappings) & The organization's approved risk and BIA criteria, or the criteria that national guidance asks it to define & Entered by the administrator; approved by continuity management \\
+\addlinespace[2pt]
+Business services & The organization's service catalogue or BIA register & Administrator or continuity manager \\
+\addlinespace[2pt]
+Impact assessments & BIA workshops, interviews, or questionnaires with service owners & Entered by service owners; approved by continuity managers \\
+\addlinespace[2pt]
+Technical systems and their links to services & The organization's application and infrastructure inventory, and technical teams & Entered by service owners and technical teams; confirmed by continuity managers \\
+\bottomrule
     \end{tabularx}
     \end{spacing}
 \end{table}
 
-The impact assessments are the most important input. They are obtained as the guidance reviewed in Chapter~\ref{ch:literaturereview} describes for BIA, through workshops, interviews, or questionnaires in which service owners judge, period by period, how serious a disruption would become. Masar does not replace that exercise; it gives its results a structured place, in which each rating is recorded against the organization's own risk matrix together with its justification. Three controls protect the quality of the data. First, only assessments approved by a continuity manager are used to derive priorities. Second, an incomplete assessment is shown as incomplete and is never replaced by a default value. Third, every result keeps a link to the assessments and the settings in force when it was derived, so that a later change in either can be identified.
+The impact assessments are the most important input. They are obtained as the guidance reviewed in Chapter~\ref{ch:literaturereview} describes for BIA, through workshops, interviews, or questionnaires in which service owners judge, period by period, how serious a disruption would become. Masar does not take the place of this work. Instead, it gives the results an organized home where each rating is stored against the organization's own risk matrix along with the reason for it. The quality of the data is protected in three ways. Priorities are derived only from assessments that a continuity manager has approved. An assessment that is incomplete is marked as incomplete and is never filled in with a default value. And each result stays linked to the assessments and settings that applied when it was produced, so any later change to either one can be spotted.
 
 \section{Anticipated User Interface}
 \label{sec:disc_interface}
 
-The operational dashboard is expected to be the main screen of the system. Figure~\ref{fig:dashboard_mockup} gives a rough mock-up of it, using sample data only. A side menu leads to the main areas of the system: services, assessments, technical systems, the risk matrix, and system settings. Summary cards at the top show how many services have been assessed, how many fall into each criticality class, and how many assessments await approval. The central table lists services in recovery-priority order together with their criticality, MTPD, RTO, and the number of technical systems that support them. It can be filtered by organizational unit or criticality.
+We expect the operational dashboard to be the system's main screen. Figure~\ref{fig:dashboard_mockup} shows a rough mock-up of this screen, filled with sample data only. A menu on the side opens the main parts of the system, which are services, assessments, technical systems, the risk matrix, and system settings. Cards along the top give the number of services assessed, the number in each criticality class, and the number of assessments still waiting for approval. The central table lists services in recovery-priority order together with their criticality, MTPD, RTO, and the number of technical systems that support them. It can be filtered by organizational unit or criticality.
 
 \begin{figure}[H]
     \centering
@@ -69,7 +61,7 @@ The operational dashboard is expected to be the main screen of the system. Figur
     \label{fig:dashboard_mockup}
 \end{figure}
 
-Service owners rate the impact of a disruption to their services against a risk matrix, which states the basis of the rating. As Figure~\ref{fig:risk_matrix} illustrates, the matrix defines impact categories, such as service delivery, financial, legal and regulatory, and reputation, and describes for each category what a very low, low, medium, high, or very high impact means. The organization defines these descriptions and thresholds in the system settings, and service owners use them when they enter their assessments.
+Service owners classify the criticality of their services against a risk matrix, which states the basis of the classification. As Figure~\ref{fig:risk_matrix} illustrates, the matrix defines impact categories, such as service delivery, financial, legal and regulatory, and reputation, and describes for each category what a very low, low, medium, high, or very high impact means. The organization defines these descriptions and thresholds in the system settings, and service owners use them when they enter their assessments.
 
 \begin{figure}[!htbp]
     \centering
@@ -78,12 +70,12 @@ Service owners rate the impact of a disruption to their services against a risk 
     \label{fig:risk_matrix}
 \end{figure}
 
-The assessment forms and system settings are expected to follow the same simple style. Service owners enter impact ratings for the time periods defined by their organization, continuity managers approve them, and administrators maintain the risk matrix and recovery thresholds. Results that cannot yet be determined, for example because an assessment is incomplete, are shown as such rather than being replaced by default values.
+The assessment forms and the settings screens should keep the same plain design. Service owners fill in impact ratings for the time periods their organization has set, continuity managers approve the ratings, and administrators look after the risk matrix and recovery thresholds. When a result cannot be worked out yet, for instance because an assessment is not complete, the screen says so instead of putting in default values.
 
 \section{Anticipated Applications}
 \label{sec:disc_applications}
 
-Masar is expected to support the four activities of a continuity program summarized in Table~\ref{tab:applications}. They follow the order in which an organization would normally use the system, from collecting assessments to consulting the results during a disruption.
+Masar is expected to support the four activities of a continuity programme summarized in Table~\ref{tab:applications}. They follow the order in which an organization would normally use the system, from collecting assessments to consulting the results during a disruption.
 
 \begin{table}[H]
     \centering
@@ -94,42 +86,34 @@ Masar is expected to support the four activities of a continuity program summari
     \renewcommand{\arraystretch}{1.2}
     \begin{tabularx}{\textwidth}{@{}L{3.6cm} L{3.4cm} Y@{}}
         \toprule
-        \textbf{Application} & \textbf{Main users} & \textbf{Expected support} \\
-        \midrule
-        Preparing impact assessments &
-        Service owners &
-        Rate the impact of a disruption to each service over time, using the organization's risk matrix. \\
-        \addlinespace[2pt]
-        Understanding technical systems &
-        Continuity managers, technical teams &
-        See which technical systems support each service and how critical they are as a result. \\
-        \addlinespace[2pt]
-        Supporting decisions during a disruption &
-        Decision makers &
-        Consult the recorded priorities and technical systems of the affected services. \\
-        \addlinespace[2pt]
-        Reviewing and reporting &
-        Management &
-        Trace each result back to its assessments and to the system settings in force. \\
-        \bottomrule
+\textbf{Application} & \textbf{Main users} & \textbf{Expected support} \\
+\midrule
+Preparing impact assessments & Service owners & Rate the impact of a disruption to each service over time, using the organization's risk matrix. \\
+\addlinespace[2pt]
+Understanding technical systems & Continuity managers, technical teams & See which technical systems support each service and how critical they are as a result. \\
+\addlinespace[2pt]
+Supporting decisions during a disruption & Decision makers & Consult the recorded priorities and technical systems of the affected services. \\
+\addlinespace[2pt]
+Reviewing and reporting & Management & Trace each result back to its assessments and to the system settings in force. \\
+\bottomrule
     \end{tabularx}
     \end{spacing}
 \end{table}
 
-These applications are intended for organizations that manage priority services, such as government entities that follow national continuity guidance, as well as other public and private organizations. Because the system settings are configurable, each organization can apply its own approved values. Masar is not meant to replace the continuity platforms that organizations already use to hold their assessment data. It is meant to complement them by adding an explicit and inspectable way to derive recovery priorities.
+These applications are intended for organizations that manage priority services, such as government entities that follow national continuity guidance, as well as other public and private organizations. Because the system settings are configurable, each organization can apply its own approved values. Masar is not meant to replace the continuity platforms that organizations already use to hold their assessment data. Its role is to work alongside them and add a clear, checkable way of arriving at recovery priorities.
 
-A short scenario shows how the applications fit together. Consider an organization whose services include digital identity verification, electronic payment, and document management. Service owners enter the impact of a disruption to each service at the time periods the organization has defined, and continuity managers approve the entries. Masar then lists identity verification first, because its impact becomes unacceptable within four hours, followed by electronic payment and document management, as in the mock-up of Figure~\ref{fig:dashboard_mockup}. When a disruption later affects the network infrastructure that all three services use, the continuity manager opens the technical systems view and sees that this system inherits the highest criticality among the services it supports. The decision makers therefore see at once which services are exposed, how urgent their recovery requirements are, and why the shared system matters. The values in this scenario are illustrative only.
+A brief scenario helps show how these applications work together. Imagine an organization that offers digital identity verification, electronic payment, and document management. For each service, the service owner records the impact of a disruption at the time periods set by the organization, and a continuity manager approves what was entered. Masar then puts identity verification at the top, since its impact reaches an unacceptable level within four hours, with electronic payment and document management after it, as shown in the mock-up of Figure~\ref{fig:tdrp_workflow}. Later, a disruption hits the network infrastructure shared by all three services. The continuity manager opens the technical systems view and can see that the network has taken on the highest criticality of the services it supports. The decision makers therefore see at once which services are exposed, how urgent their recovery requirements are, and why the shared system matters. The values in this scenario are illustrative only.
 
 \section{Evaluation Plan}
 \label{sec:disc_evaluation}
 
 The proposal will be evaluated in the next stage. The evaluation should not depend on access to confidential data about the continuity weaknesses of a real organization, so three kinds of data are planned.
 
-\begin{itemize}
-    \item \textbf{Constructed test cases.} Each case consists of impact assessments and settings together with the criticality, MTPD, RTO, and priority that should result, worked out independently before Masar is run. The cases cover the situations in which rules usually fail: an impact that exactly reaches a threshold, an impact that never reaches one, incomplete assessments, services with equal priority, technical systems shared by several services, and a change of settings.
-    \item \textbf{A scenario dataset.} It describes a fictional organization with a small set of services, such as those in Section~\ref{sec:disc_applications}, their technical systems, and a complete set of settings modeled on the illustrative examples in national continuity guidance (Section~\ref{sec:lr_saudi}). It is not the data of any real organization.
-    \item \textbf{Input from people.} Continuity practitioners review the rules and the scenario outputs, and intended users, such as service owners and continuity managers, carry out typical tasks. If an organization is willing to share anonymized assessment records, they can serve as an additional check, but the evaluation does not depend on them. Participation will be voluntary and will not identify individuals.
-\end{itemize}
+\textbf{Constructed test cases.} Each case consists of impact assessments and settings together with the criticality, MTPD, RTO, and priority that should result, worked out independently before Masar is run. The cases cover the situations in which rules usually fail: an impact that exactly reaches a threshold, an impact that never reaches one, incomplete assessments, services with equal priority, technical systems shared by several services, and a change of settings.
+
+\textbf{A scenario dataset.} It describes a fictional organization with a small set of services, such as those in Section~\ref{sec:disc_applications}, their technical systems, and a complete set of settings modeled on the illustrative examples in national continuity guidance (Section~\ref{sec:lr_saudi}). It is not the data of any real organization.
+
+\textbf{Input from people.} Continuity practitioners review the rules and the scenario outputs, and intended users, such as service owners and continuity managers, carry out typical tasks. If an organization is willing to share anonymized assessment records, they can serve as an additional check, but the evaluation does not depend on them. Participation will be voluntary and will not identify individuals.
 
 Table~\ref{tab:evaluation_plan} shows how these data are used to examine each aspect of the proposal.
 
@@ -142,28 +126,18 @@ Table~\ref{tab:evaluation_plan} shows how these data are used to examine each as
     \renewcommand{\arraystretch}{1.15}
     \begin{tabularx}{\textwidth}{@{}L{6.2cm} L{3.6cm} Y@{}}
         \toprule
-        \textbf{Aspect} & \textbf{Data} & \textbf{Evidence} \\
-        \midrule
-        Correctness: are the expected criticality, MTPD, RTO, and priority derived? &
-        Constructed test cases &
-        Outputs compared with the independently prepared expected values \\
-        \addlinespace[2pt]
-        Consistency: do the same inputs always give the same results? &
-        Scenario dataset under several valid settings &
-        Repeated runs compared with one another \\
-        \addlinespace[2pt]
-        Traceability: can each priority be traced to its assessments and settings? &
-        Scenario dataset &
-        Explanation checked for a sample of results \\
-        \addlinespace[2pt]
-        Appropriateness: are the thresholds, mappings, and shared-system rule reasonable? &
-        Rule documentation and scenario outputs &
-        Structured review by continuity practitioners \\
-        \addlinespace[2pt]
-        Usability: can users complete typical tasks and understand the results? &
-        Scenario tasks &
-        Task completion, observation, and a short questionnaire \\
-        \bottomrule
+\textbf{Aspect} & \textbf{Data} & \textbf{Evidence} \\
+\midrule
+Correctness: are the expected criticality, MTPD, RTO, and priority derived? & Constructed test cases & Outputs compared with the independently prepared expected values \\
+\addlinespace[2pt]
+Consistency: do the same inputs always give the same results? & Scenario dataset under several valid settings & Repeated runs compared with one another \\
+\addlinespace[2pt]
+Traceability: can each priority be traced to its assessments and settings? & Scenario dataset & Explanation checked for a sample of results \\
+\addlinespace[2pt]
+Appropriateness: are the thresholds, mappings, and shared-system rule reasonable? & Rule documentation and scenario outputs & Structured review by continuity practitioners \\
+\addlinespace[2pt]
+Usability: can users complete typical tasks and understand the results? & Scenario tasks & Task completion, observation, and a short questionnaire \\
+\bottomrule
     \end{tabularx}
     \end{spacing}
 \end{table}
@@ -176,22 +150,24 @@ This section discusses the anticipated benefits of Masar, the design decisions b
 \subsection{Benefits}
 \label{sec:disc_benefits}
 
-Four benefits are anticipated. First, the same rules applied to every service should give consistent priorities that can be examined rather than accepted on trust. Second, one shared view of services, priorities, and technical systems should let managers, service owners, and decision makers work from the same information. Third, configurable settings should let organizations with different criteria adopt the system without changing it, and let them see the effect of a settings change before approving it. Fourth, linking each technical system to the criticality of its services should help technical teams see why it matters to the business.
+Four benefits are anticipated. To begin with, using the same rules for every service should lead to consistent priorities that people can check for themselves instead of simply trusting them. A single shared view of services, priorities, and technical systems should also mean that managers, service owners, and decision makers are all working from the same information. In addition, because the settings can be configured, organizations with different criteria should be able to use the system as it is, and they can see what a change in the settings would do before they approve it. Lastly, tying each technical system to the criticality of the services it supports should help technical teams understand why that system is important to the business.
 
 \subsection{Design Decisions}
 \label{sec:disc_decisions}
 
-Four decisions shape the proposal, and each has a reason and a cost.
-\begin{itemize}
-    \item \textbf{Service first.} Criticality is established for the service, and technical systems inherit it, because organizations reason about the consequences of disruption for their services. The cost is that a system supporting no assessed service has no criticality, so complete service-to-system links matter.
-    \item \textbf{Highest criticality for shared systems.} A shared system takes the highest criticality among its services, since it cannot be recovered later than the most critical service that needs it. This cautious default may overstate the urgency of a widely shared system, so the evaluation will test it with practitioners (Table~\ref{tab:evaluation_plan}).
-    \item \textbf{Configurable settings.} Criteria, periods, and thresholds are maintained by an administrator and approved by the organization. This suits different organizations, but the results depend on the quality of the settings, which Masar can make visible but cannot judge.
-    \item \textbf{Human responsibility.} Assessments are approved by a continuity manager, the priority list is decision support, and the system does not recommend recovery actions. This keeps the scope achievable and accountability with the organization.
-\end{itemize}
+Four design decisions shape the proposal, and each of them has a reason and a cost.
+
+\textbf{Service first.} Criticality is defined for the service and then given to the technical systems, because organizations think about disruption through its effect on services. As a result, a system that is not linked to an assessed service will have no criticality, so the service-to-system links must be complete.
+
+\textbf{Highest criticality for shared systems.} A shared system takes the highest criticality of the services that use it, because it cannot be recovered after the most critical service that needs it. This careful default may overstate the urgency of a system used by many services, so practitioners will review it in the evaluation Table~\ref{tab:evaluation_plan}.
+
+\textbf{Configurable settings.} An administrator manages the criteria, periods, and thresholds after the organization approves them, which allows the system to be used by different organizations. However, the results depend on these settings, and Masar can only show them but cannot judge if they are correct.
+
+\textbf{Human responsibility.} A continuity manager approves the assessments, the priority list is only for decision support, and the system does not recommend recovery actions. This keeps the scope achievable and the organization remains accountable.
 
 \subsection{Limitations and Assumptions}
 \label{sec:disc_limitations}
 
-The results depend on the quality of the assessments and settings. Impact ratings are judgments that different service owners may make differently, and many time periods or categories can burden them, so the default settings should stay simple. Because impact is assessed at discrete time points, MTPD is an estimate. The priority list is decision-support information, not a recovery schedule: Masar does not simulate incidents or recommend recovery procedures, and a missing service-to-system link leads to that system being underestimated. Continuity assessments are sensitive, so the system will need role-based access, and using Masar does not by itself show conformity to a standard or to national guidance.
+The quality of the results depends on the quality of the assessments and settings. Since impact ratings are judgments, different service owners may rate the same case in different ways. Many periods or categories can also be a burden on them, so the default settings should be simple. The MTPD is only an estimate, because impact is assessed at separate time points. The priority list helps in decisions, but it is not a recovery schedule. Masar does not simulate incidents and does not suggest recovery procedures. If a link between a service and a system is missing, that system will be underestimated. Continuity assessments are sensitive, so role-based access is required. In addition, using Masar alone does not prove conformity with a standard or with national guidance.
 
-The proposal assumes that the organization already carries out, or is willing to carry out, a BIA and can define approved impact criteria. This stage presents the proposed system only, so its usefulness in real incidents has not yet been tested. Building the prototype and evaluating it with the data described in Section~\ref{sec:disc_evaluation} are the work of the next stage (Chapter~\ref{ch:conclusion}).
+The proposal assumes that the organization already conducts a BIA, or is ready to do so, and is able to define approved impact criteria. This stage only presents the proposed system, so its usefulness in real incidents is not tested yet. Building the prototype and evaluating it with the data described in Section~\ref{sec:disc_evaluation} will be done in the next stage.
